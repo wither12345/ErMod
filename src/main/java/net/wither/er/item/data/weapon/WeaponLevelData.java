@@ -64,6 +64,16 @@ public final class WeaponLevelData {
         return new WeaponLevelData(level, ascension, 0, 0);
     }
 
+    public WeaponLevelData byLevel(int level) {
+        this.ascension = 0;
+        this.level = level;
+        for (; ascension < 6; ascension++) {
+            if (getMaxLevel(ascension) >= level)
+                return this;
+        }
+        return this;
+    }
+
     public static int getMaxExp(int level, int star) {
         double multi = switch (star) {
             case 1 -> 0.2;

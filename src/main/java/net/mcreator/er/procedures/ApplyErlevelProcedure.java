@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.wither.er.item.data.weapon.WeaponLevelData;
 
 import java.util.UUID;
 
@@ -31,7 +32,9 @@ public class ApplyErlevelProcedure {
             }
 			for(EquipmentSlot slot : EquipmentSlot.values()){
 				ItemStack slotItem = living.getItemBySlot(slot) ;
-				slotItem.getOrCreateTag().putInt("erLevel", Math.min(90,level));
+				slotItem.getCapability(WeaponLevelData.WEAPON_LEVEL).ifPresent(data ->
+						data.byLevel(Math.min(90, level)));
+				//slotItem.getOrCreateTag().putInt("erLevel", Math.min(90,level));
 			}
 			living.setHealth(living.getMaxHealth());
 		}

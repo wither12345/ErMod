@@ -20,6 +20,7 @@
     "PlayerMixin",
     "ProjectileMixin",
     "ProjectileWeaponItemMixin",
+    "RangedAttackGoalAccessor",
     "RangedAttributeAccessor",
     "ServerPlayerMixin",
     "VillagerMixin",

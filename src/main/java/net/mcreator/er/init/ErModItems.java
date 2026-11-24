@@ -227,6 +227,7 @@ public class ErModItems {
 	public static final RegistryObject<Item> HYDRO_SWORD = REGISTRY.register("hydro_sword",
 			() -> new AbilitySword(ElementalTiers.HYDRO, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.HYDRO_INFUSION)));
 	public static final RegistryObject<Item> WOODEN_CLUB = REGISTRY.register("wooden_club", () -> new AbilitySword(Tiers.WOOD, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.WOODEN_CLUB)));
+	public static final RegistryObject<Item> KNIFE = REGISTRY.register("knife", KnifeItem::new);
 	//-normal swords
 	public static final RegistryObject<Item> DULL_BLADE = REGISTRY.register("dull_blade", () -> new SwordItem(ErTiers.STAR_1, 1, -2.4f, new Item.Properties()));
 	public static final RegistryObject<Item> SILVER_SWORD = REGISTRY.register("silver_sword", () -> new SwordItem(ErTiers.STAR_2, 2, -2.4f, new Item.Properties()));
@@ -263,6 +264,9 @@ public class ErModItems {
 	public static final RegistryObject<Item> FIRM_ARROWHEAD = REGISTRY.register("firm_arrowhead", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> SHARP_ARROWHEAD = REGISTRY.register("sharp_arrowhead", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> WEATHERED_ARROWHEAD = REGISTRY.register("weathered_arrowhead", () -> new Item(new Item.Properties()));
+	public static final RegistryObject<Item> TREASURE_HOARDER_INSIGNIA = REGISTRY.register("treasure_hoarder_insignia", () -> new Item(new Item.Properties()));
+	public static final RegistryObject<Item> SILVER_RAVEN_INSIGNIA = REGISTRY.register("silver_raven_insignia", () -> new Item(new Item.Properties()));
+	public static final RegistryObject<Item> GOLDEN_RAVEN_INSIGNIA = REGISTRY.register("golden_raven_insignia", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> PYRO_WHOPPERFLOWER_FRUIT = REGISTRY.register("pyro_whopperflower_fruit", () -> new WhopperflowerFruit(ShieldRegistry.PYRO_WHOPPERFLOWER));
 	public static final RegistryObject<Item> WHOPPERFLOWER_NECTAR = REGISTRY.register("whopperflower_nectar", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> SHIMMERING_NECTAR = REGISTRY.register("shimmering_nectar", () -> new Item(new Item.Properties()));
@@ -351,6 +355,7 @@ public class ErModItems {
 	public static final RegistryObject<Item> SEALED_SCROLL = REGISTRY.register("sealed_scroll", ErModItems::SimpeItem);
 	public static final RegistryObject<Item> FORBIDDEN_CURSE_SCROLL = REGISTRY.register("forbidden_curse_scroll", ErModItems::SimpeItem);
 	public static final RegistryObject<Item> HYDRO_SAMACHURL_SPAWN_EGG = REGISTRY.register("hydro_samachurl_spawn_egg", () -> new ForgeSpawnEggItem(ErModEntities.HYDRO_SAMACHURL, 0xffffff, 0xffffff, new Item.Properties()));
+	public static final RegistryObject<Item> TREASURE_HOARDERS_SPAWN_SPAWN_EGG = REGISTRY.register("treasure_hoarders_scout_spawn_egg", () -> new ForgeSpawnEggItem(ErModEntities.TREASURE_HOARDERS_SCOUT, 0xffffff, 0xffffff, new Item.Properties()));
 
 	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 	public static class BowItemsClientSideHandler {

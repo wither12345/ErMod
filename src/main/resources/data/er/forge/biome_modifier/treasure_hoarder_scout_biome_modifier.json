@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": {
+    "type": "forge:any"
+  },
+  "spawners": {
+    "type": "er:treasure_hoarders_scout",
+    "weight": 15,
+    "minCount": 3,
+    "maxCount": 4
+  }
+}
