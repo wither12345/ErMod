@@ -9,6 +9,7 @@ import net.wither.er.entity.reaction.BloomEntity;
 import net.wither.er.entity.samachurl.HydroSamachurl;
 import net.wither.er.entity.slimes.AnemoSlime;
 import net.wither.er.entity.slimes.ElementalSlime;
+import net.wither.er.entity.treasurehoarders.TreasureHoarder;
 import net.wither.er.entity.whopperflower.CryoWhopperflower;
 import net.wither.er.entity.whopperflower.PyroWhopperflower;
 
@@ -29,5 +30,6 @@ public class RegisterAttributes {
         event.put(ErModEntities.ELECTRO_HYPOSTASIS_CUBE.get(),  HypostasisCube.createAttributes().build());
         event.put(ErModEntities.ELECTRO_CUBE_CRYSTAL.get(),  HypostasisCube.createAttributes().build());
         event.put(ErModEntities.HYDRO_SAMACHURL.get(),  HydroSamachurl.createAttributes().build());
+        event.put(ErModEntities.TREASURE_HOARDERS_SCOUT.get(),  TreasureHoarder.createAttributes().build());
     }
 }

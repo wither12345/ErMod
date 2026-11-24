@@ -146,6 +146,9 @@ public class ExtraTabs {
             tabData.accept(FIRM_ARROWHEAD);
             tabData.accept(SHARP_ARROWHEAD);
             tabData.accept(WEATHERED_ARROWHEAD);
+            tabData.accept(TREASURE_HOARDER_INSIGNIA);
+            tabData.accept(SILVER_RAVEN_INSIGNIA);
+            tabData.accept(GOLDEN_RAVEN_INSIGNIA);
             tabData.accept(WHOPPERFLOWER_NECTAR);
             tabData.accept(SHIMMERING_NECTAR);
             tabData.accept(ENERGY_NECTAR);
@@ -181,9 +184,11 @@ public class ExtraTabs {
             tabData.accept(PYRO_FLOWER_SPAWN_EGG);
             tabData.accept(CRYO_FLOWER_SPAWN_EGG);
             tabData.accept(HYDRO_SAMACHURL_SPAWN_EGG);
+            tabData.accept(TREASURE_HOARDERS_SPAWN_SPAWN_EGG);
 		}else if(tabData.getTabKey() == ErModTabs.ER_WEAPON.getKey()) {
             tabData.accept(WOODEN_CLUB);
             tabData.accept(RAIN_PRAYER);
+            tabData.accept(KNIFE);
             tabData.accept(PYRO_SWORD);
             tabData.accept(HYDRO_SWORD);
             tabData.accept(ANEMO_SWORD);

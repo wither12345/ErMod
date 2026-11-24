@@ -84,28 +84,6 @@
           ]
         }
       ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "value": "er:entities/hilichurl_arrowhead",
-          "conditions": [
-            {
-              "condition": "minecraft:entity_properties",
-              "entity": "this",
-              "predicate": {
-                "equipment": {
-                  "mainhand": {
-                    "items": "#minecraft:enchantable/crossbow"
-                  }
-                }
-              }
-            }
-          ]
-        }
-      ]
     }
   ],
   "random_sequence": "er:entities/hydro_samachurl"

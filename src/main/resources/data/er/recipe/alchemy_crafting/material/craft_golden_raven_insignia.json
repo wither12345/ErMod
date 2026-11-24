@@ -1,0 +1,14 @@
+{
+  "type": "er:alchemy_crafting",
+  "ingredients": [
+    {
+      "id": "er:silver_raven_insignia",
+      "count": 3
+    }
+  ],
+  "output": {
+    "id": "er:golden_raven_insignia",
+    "count": 1
+  },
+  "mora": 50
+}

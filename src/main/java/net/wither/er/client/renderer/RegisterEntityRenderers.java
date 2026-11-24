@@ -15,6 +15,8 @@ import net.wither.er.client.renderer.samachurl.FlowEntityRenderer;
 import net.wither.er.client.renderer.samachurl.HydroSamachurlRenderer;
 import net.wither.er.client.renderer.samachurl.RainCloudRenderer;
 import net.wither.er.client.renderer.slime.*;
+import net.wither.er.client.renderer.treasurehoarders.ThrownKnifeRenderer;
+import net.wither.er.client.renderer.treasurehoarders.TreasureHoardersScoutRenderer;
 import net.wither.er.client.renderer.whopperflower.*;
 
 @EventBusSubscriber(value = {Dist.CLIENT})
@@ -50,6 +52,8 @@ public class RegisterEntityRenderers {
         event.registerEntityRenderer(ErModEntities.HYDRO_SAMACHURL.get(), HydroSamachurlRenderer::new);
         event.registerEntityRenderer(ErModEntities.RAIN_CLOUD.get(), RainCloudRenderer::new);
         event.registerEntityRenderer(ErModEntities.FLOW_ENTITY.get(), FlowEntityRenderer::new);
+        event.registerEntityRenderer(ErModEntities.TREASURE_HOARDERS_SCOUT.get(), TreasureHoardersScoutRenderer::new);
+        event.registerEntityRenderer(ErModEntities.THROWN_KNIFE.get(), ThrownKnifeRenderer::new);
 
 
         event.registerBlockEntityRenderer(ErModBlockEntities.LINK_MECHANISM_ENTITY.get(), LinkMechanismBaseRenderer::new);

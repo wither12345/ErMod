@@ -4,6 +4,7 @@
 package net.mcreator.er.init;
 
 import net.wither.er.entity.whopperflower.*;
+import net.wither.er.entity.treasurehoarders.TreasureHoardersScout;
 import net.wither.er.entity.slimes.*;
 import net.wither.er.entity.samachurl.RainCloud;
 import net.wither.er.entity.samachurl.HydroSamachurl;
@@ -12,11 +13,7 @@ import net.wither.er.entity.reaction.*;
 import net.wither.er.entity.hypostasiscube.ElectroHypostasisCube;
 import net.wither.er.entity.hypostasiscube.ElectroCubeProjectile;
 import net.wither.er.entity.hypostasiscube.ElectroCubeCrystal;
-import net.wither.er.entity.SpeedOrbEntity;
-import net.wither.er.entity.LinkMechanismTelpher;
-import net.wither.er.entity.HealOrbEntity;
-import net.wither.er.entity.EnergyOrb;
-import net.wither.er.entity.EnergyBuffOrbEntity;
+import net.wither.er.entity.*;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -131,6 +128,10 @@ public class ErModEntities {
 			EntityType.Builder.<RainCloud>of(RainCloud::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).noSave().setTrackingRange(32).setUpdateInterval(3).sized(4f, 2f));
 	public static final DeferredHolder<EntityType<?>, EntityType<FlowEntity>> FLOW_ENTITY = register("flow_entity",
 			EntityType.Builder.<FlowEntity>of(FlowEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).noSave().setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 1.5f));
+	public static final DeferredHolder<EntityType<?>, EntityType<TreasureHoardersScout>> TREASURE_HOARDERS_SCOUT = register("treasure_hoarders_scout",
+			EntityType.Builder.of(TreasureHoardersScout::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 1.5f));
+	public static final DeferredHolder<EntityType<?>, EntityType<ThrownKnife>> THROWN_KNIFE = register("thrown_knife",
+			EntityType.Builder.<ThrownKnife>of(ThrownKnife::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
 
 	// End of user code block custom entities
 	private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {

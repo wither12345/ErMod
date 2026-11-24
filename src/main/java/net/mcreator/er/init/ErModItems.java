@@ -230,6 +230,7 @@ public class ErModItems {
 			new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.HYDRO_INFUSION)).attributes(SwordItem.createAttributes(ElementalTiers.HYDRO, 5f, -2.4f))));
 	public static final DeferredItem<Item> WOODEN_CLUB = REGISTRY.register("wooden_club",
 			() -> new SwordItem(Tiers.WOOD, new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.WOODEN_CLUB)).attributes(SwordItem.createAttributes(Tiers.WOOD, 5f, -2.4f))));
+	public static final DeferredItem<Item> KNIFE = REGISTRY.register("knife", KnifeItem::new);
 	//-normal sword
 	public static final DeferredItem<Item> DULL_BLADE = REGISTRY.register("dull_blade", () -> new SwordItem(ErTiers.STAR_1, new Item.Properties().attributes(SwordItem.createAttributes(ErTiers.STAR_1, 3f, -2.4f))));
 	public static final DeferredItem<Item> SILVER_SWORD = REGISTRY.register("silver_sword", () -> new SwordItem(ErTiers.STAR_2, new Item.Properties().attributes(SwordItem.createAttributes(ErTiers.STAR_2, 3f, -2.4f))));
@@ -272,6 +273,9 @@ public class ErModItems {
 	public static final DeferredItem<Item> FIRM_ARROWHEAD = REGISTRY.register("firm_arrowhead", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> SHARP_ARROWHEAD = REGISTRY.register("sharp_arrowhead", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> WEATHERED_ARROWHEAD = REGISTRY.register("weathered_arrowhead", () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> TREASURE_HOARDER_INSIGNIA = REGISTRY.register("treasure_hoarder_insignia", () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> SILVER_RAVEN_INSIGNIA = REGISTRY.register("silver_raven_insignia", () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> GOLDEN_RAVEN_INSIGNIA = REGISTRY.register("golden_raven_insignia", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> PYRO_WHOPPERFLOWER_FRUIT = REGISTRY.register("pyro_whopperflower_fruit", () -> new WhopperflowerFruit(ShieldRegistry.PYRO_WHOPPERFLOWER));
 	public static final DeferredItem<Item> WHOPPERFLOWER_NECTAR = REGISTRY.register("whopperflower_nectar", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> SHIMMERING_NECTAR = REGISTRY.register("shimmering_nectar", () -> new Item(new Item.Properties()));
@@ -358,6 +362,7 @@ public class ErModItems {
 	public static final DeferredItem<Item> SEALED_SCROLL = REGISTRY.register("sealed_scroll", ErModItems::SimpeItem);
 	public static final DeferredItem<Item> FORBIDDEN_CURSE_SCROLL = REGISTRY.register("forbidden_curse_scroll", ErModItems::SimpeItem);
 	public static final DeferredItem<Item> HYDRO_SAMACHURL_SPAWN_EGG = REGISTRY.register("hydro_samachurl_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.HYDRO_SAMACHURL, 0xffffff, 0xffffff, new Item.Properties()));
+	public static final DeferredItem<Item> TREASURE_HOARDERS_SPAWN_SPAWN_EGG = REGISTRY.register("treasure_hoarders_scout_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.TREASURE_HOARDERS_SCOUT, 0xffffff, 0xffffff, new Item.Properties()));
 
 	@EventBusSubscriber(value = Dist.CLIENT)
 	public static class BowItemsClientSideHandler {
