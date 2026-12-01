@@ -5,27 +5,21 @@
       "type": "minecraft:zombie",
       "count": 3,
       "icon": "minecraft:rotten_flesh",
-      "modifiers": {
-        "er:helmet": {
-          "item": "minecraft:diamond_helmet"
-        },
-        "er:chestplate": {
-          "item": "minecraft:diamond_chestplate"
-        },
-        "er:leggings": {
-          "item": "minecraft:diamond_leggings"
-        },
-        "er:boots": {
-          "item": "minecraft:diamond_boots"
-        },
-        "er:main_hand": {
-          "item": "minecraft:diamond_sword"
-        }
+      "tag": {
+        "HandItems": [
+          {"id": "diamond_sword", "Count": 1}
+        ],
+        "ArmorItems": [
+          {"id": "diamond_boots", "Count": 1},
+          {"id": "diamond_leggings", "Count": 1},
+          {"id": "diamond_chestplate", "Count": 1},
+          {"id": "diamond_helmet", "Count": 1}
+        ]
       }
     }
   ],
-  "global_modifiers": [
-    "melee",
-    "equipment_user"
+  "categories": [
+    "global",
+    "armor"
   ]
 }

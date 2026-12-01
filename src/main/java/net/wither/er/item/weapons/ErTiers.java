@@ -5,9 +5,9 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
 
 public enum ErTiers implements Tier {
-    STAR_1(250, 2.0F, 0.0F, 10),
-    STAR_2(250, 2.0F, 1.5F, 15),
-    STAR_3(250, 2.0F, 3F, 15);
+    STAR_1(131, 2.0F, 0.0F, 10),
+    STAR_2(250, 4.0F, 1.5F, 15),
+    STAR_3(250, 6.0F, 3F, 15);
 
     private final int uses;
     private final float speed;

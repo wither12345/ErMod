@@ -1,0 +1,16 @@
+{
+  "type": "er:attribute_giver",
+  "attribute": "minecraft:generic.movement_speed",
+  "modifier": {
+    "id": {
+      "most": 1545512532251,
+      "least": 75812905757
+    },
+    "operation": 1,
+    "name": "er:outcrop.speed.20",
+    "amount": 0.2
+  },
+  "quality": 30,
+  "category": "global",
+  "flag": "attr.speed"
+}

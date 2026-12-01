@@ -4,28 +4,21 @@
     {
       "type": "minecraft:zombie",
       "count": 3,
-      "icon": "minecraft:rotten_flesh",
-      "modifiers": {
-        "er:helmet": {
-          "item": "minecraft:iron_helmet"
-        },
-        "er:chestplate": {
-          "item": "minecraft:iron_chestplate"
-        },
-        "er:leggings": {
-          "item": "minecraft:iron_leggings"
-        },
-        "er:boots": {
-          "item": "minecraft:iron_boots"
-        },
-        "er:main_hand": {
-          "item": "minecraft:iron_sword"
-        }
+      "tag": {
+        "HandItems": [
+          {"id": "iron_sword", "Count": 1}
+        ],
+        "ArmorItems": [
+          {"id": "iron_boots", "Count": 1},
+          {"id": "iron_leggings", "Count": 1},
+          {"id": "iron_chestplate", "Count": 1},
+          {"id": "iron_helmet", "Count": 1}
+        ]
       }
     }
   ],
-  "global_modifiers": [
-    "melee",
-    "equipment_user"
+  "categories": [
+    "global",
+    "armor"
   ]
 }

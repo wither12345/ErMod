@@ -13,7 +13,6 @@ import net.minecraftforge.network.NetworkEvent;
 import java.util.function.Supplier;
 
 public record LeyLineLeapData(int x, int y, int z) {
-
 	public LeyLineLeapData(FriendlyByteBuf buffer) {
 		this(buffer.readInt(), buffer.readInt(), buffer.readInt());
 	}

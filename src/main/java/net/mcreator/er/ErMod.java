@@ -8,6 +8,7 @@ import net.wither.er.loottables.RegisterLootModifier;
 import net.wither.er.loottables.RegisterLootFunction;
 import net.wither.er.loottables.LootConditionRegister;
 import net.wither.er.init.*;
+import net.wither.er.entity.outcrop.GlobalModifiers;
 
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.network.NetworkRegistry;
@@ -63,7 +64,6 @@ public class ErMod {
 		RegisterLootModifier.GLOBAL_LOOT_MODIFIER_SERIALIZERS.register(bus);
 		RegisterLootFunction.LOOT_FUNCTION_TYPES.register(bus);
 		ShieldRegistry.SHIELDS.register(bus);
-		AdditionalRegistries.MODIFIERS.register(bus);
 		ElementRegistry.ELEMENTS.register(bus);
 		AdditionalRegistries.ARTIFACT_EFFECTS.register(bus);
 		ElementalAttributesRegister.EFFECT_REGISTRY.register(bus);
@@ -77,6 +77,7 @@ public class ErMod {
 		SerializerRegister.SERIALIZERS.register(bus);
 		LootConditionRegister.LOOT_CONDITION_TYPES.register(bus);
 		WeaponAbilityRegister.ABILITIES.register(bus);
+		GlobalModifiers.MODIFIERS.register(bus);
 		context.registerConfig(ModConfig.Type.CLIENT, ERClientConfig.SPEC);
 		context.registerConfig(ModConfig.Type.COMMON, ERConfig.SPEC);
 		// End of user code block mod init

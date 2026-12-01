@@ -3,11 +3,7 @@
   "pools": [
     {
       "type": "minecraft:creeper",
-      "count": 2,
-      "icon": "minecraft:gun_powder"
+      "count": 2
     }
-  ],
-  "global_modifiers": [
-    "explosion"
   ]
 }

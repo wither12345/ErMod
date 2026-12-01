@@ -3,11 +3,7 @@
   "pools": [
     {
       "type": "er:geo_slime",
-      "count": 4,
-      "icon": "er:slime_condensate"
+      "count": 4
     }
-  ],
-  "global_modifiers": [
-    "melee"
   ]
 }

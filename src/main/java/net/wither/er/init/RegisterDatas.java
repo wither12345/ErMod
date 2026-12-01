@@ -37,6 +37,8 @@ public class RegisterDatas {
         ErMod.addNetworkMessage(MoraSelectData.class, MoraSelectData::buffer, MoraSelectData::new, MoraSelectData::handle);
         ErMod.addNetworkMessage(LineMechanismMessage.class, LineMechanismMessage::buffer, LineMechanismMessage::new, LineMechanismMessage::handle);
         ErMod.addNetworkMessage(MuteShakeData.class, MuteShakeData::buffer, MuteShakeData::new, MuteShakeData::handle);
+        ErMod.addNetworkMessage(PreviewBlossomData.class, PreviewBlossomData::buffer, PreviewBlossomData::new, PreviewBlossomData::handle);
+        ErMod.addNetworkMessage(StartBlossom.class, StartBlossom::buffer, StartBlossom::new, StartBlossom::handle);
 	}
 
 	@SubscribeEvent

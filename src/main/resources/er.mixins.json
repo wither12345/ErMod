@@ -8,6 +8,7 @@
     "BlockBehaviorMixin",
     "BowItemMixin",
     "CombatRulesMixin",
+    "CreeperMixin",
     "CropBlockMixin",
     "CrossBowItemMixin",
     "DamageSourceMixin",
@@ -30,6 +31,7 @@
     "AgeableListModelMixin",
     "BakedGlyphMixin",
     "FontMixin",
+    "HumanoidModelMixin",
     "LocalPlayerMixin",
     "PlayerModelMixin"
   ],

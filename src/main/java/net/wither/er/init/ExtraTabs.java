@@ -226,6 +226,7 @@ public class ExtraTabs {
             tabData.accept(SWEET_FLOWER);
             tabData.accept(WHOPPERFLOWER_SEED);
         } else if (tabData.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            tabData.accept(LYELINE_SHOVEL);
             tabData.accept(PYRO_HOE);
             tabData.accept(PYRO_PICKAXE);
             tabData.accept(HYDRO_HOE);

@@ -1,13 +1,9 @@
 {
-  "quality": 1500,
+  "quality": 1000,
   "pools": [
     {
       "type": "minecraft:wither",
-      "count": 1,
-      "icon": "minecraft:nether_star"
+      "count": 1
     }
-  ],
-  "global_modifiers": [
-    "ranged"
   ]
 }

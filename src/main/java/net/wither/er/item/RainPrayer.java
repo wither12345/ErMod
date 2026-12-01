@@ -40,7 +40,7 @@ public class RainPrayer extends Item {
             level.addFreshEntity(cloud);
         }
         itemStack.hurtAndBreak(1, player, p -> {});
-        return InteractionResultHolder.consume(itemStack);
+        return InteractionResultHolder.success(itemStack);
     }
 
     @Override

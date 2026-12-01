@@ -4,27 +4,26 @@
     {
       "type": "minecraft:zombie",
       "count": 3,
-      "icon": "minecraft:rotten_flesh",
-      "modifiers": {
-        "er:helmet": {
-          "item": "minecraft:iron_helmet"
-        }
+      "tag": {
+        "ArmorItems": [
+          {},
+          {},
+          {},
+          {"id": "iron_helmet", "Count": 1}
+        ]
       }
     },
     {
       "type": "minecraft:skeleton",
       "count": 3,
-      "icon": "minecraft:bone",
-      "modifiers": {
-        "er:helmet": {
-          "item": "minecraft:iron_helmet"
-        }
+      "tag": {
+        "ArmorItems": [
+          {},
+          {},
+          {},
+          {"id": "iron_helmet", "Count": 1}
+        ]
       }
     }
-  ],
-  "global_modifiers": [
-    "ranged",
-    "melee",
-    "equipment_user"
   ]
 }

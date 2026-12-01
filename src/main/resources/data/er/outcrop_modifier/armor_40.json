@@ -1,0 +1,16 @@
+{
+  "type": "er:attribute_giver",
+  "attribute": "minecraft:generic.armor",
+  "modifier": {
+    "id": {
+      "most": 1247190122341,
+      "least": 8192573289512
+    },
+    "operation": 1,
+    "name": "er:outcrop.armor.40",
+    "amount": 0.4
+  },
+  "quality": 20,
+  "category": "global",
+  "flag": "attr.armor"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "er:attribute_giver",
+  "attribute": "minecraft:generic.attack_damage",
+  "modifier": {
+    "id": {
+      "most": 2134523425235,
+      "least": 532789783895
+    },
+    "operation": 1,
+    "name": "er:outcrop.attack.75",
+    "amount": 0.75
+  },
+  "quality": 60,
+  "category": "global",
+  "flag": "attr.attack"
+}

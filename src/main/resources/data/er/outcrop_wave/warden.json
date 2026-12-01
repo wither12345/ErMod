@@ -1,25 +1,18 @@
 {
-  "quality": 2500,
+  "quality": 1500,
   "pools": [
     {
       "type": "minecraft:warden",
       "count": 1,
       "icon": "minecraft:echo_shard",
-      "modifiers": [
-        {
-          "type": "er:attribute",
-          "attribute": "minecraft:generic.max_health",
-          "modifier": {
-            "UUID": [123479537, -941366613, -2012341895, -1205754760],
-            "Name": "er:reduce_health",
-            "Amount": -0.5,
-            "Operation": 2
+      "tag": {
+        "Attributes": [
+          {
+            "Base": 250,
+            "Name": "minecraft:generic.max_health"
           }
-        }
-      ]
+        ]
+      }
     }
-  ],
-  "global_modifiers": [
-    "melee"
   ]
 }

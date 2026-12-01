@@ -10,7 +10,7 @@ import net.wither.er.entity.treasurehoarders.TreasureHoardersScout;
 import org.jetbrains.annotations.NotNull;
 
 public class TreasureHoardersScoutRenderer<T extends TreasureHoardersScout> extends HumanoidMobRenderer<T, TreasureHoardersModel<T>> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ErMod.MODID, "textures/entities/treasure_hoarders_scout.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(ErMod.MODID, "textures/entities/treasure_hoarders_scout.png");
 
     public TreasureHoardersScoutRenderer(EntityRendererProvider.Context context) {
         super(context, new TreasureHoardersModel<>(context.bakeLayer(ModelLayers.DROWNED)), 0.5f);

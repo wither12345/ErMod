@@ -261,6 +261,15 @@ public class ErModItems {
 	public static final RegistryObject<Item> HYDRO_DELUSION = REGISTRY.register("hydro_delusion", () -> new Vision(Element.Category.HYDRO, new DelusionData.CapabilityProvider()));
 	public static final RegistryObject<Item> DENDRO_DELUSION = REGISTRY.register("dendro_delusion", () -> new Vision(Element.Category.DENDRO, new DelusionData.CapabilityProvider()));
 	public static final RegistryObject<Item> ELECTRO_DELUSION = REGISTRY.register("electro_delusion", () -> new Vision(Element.Category.ELECTRO, new DelusionData.CapabilityProvider()));
+	//tools
+	public static final RegistryObject<Item> LYELINE_SHOVEL = REGISTRY.register("leyline_shovel", LeylineShovel::new);
+	public static final RegistryObject<Item> PYRO_HOE = REGISTRY.register("pyro_hoe", () -> new ElementalHoe(Element.Category.PYRO));
+	public static final RegistryObject<Item> ELECTRO_HOE = REGISTRY.register("electro_hoe", () -> new ElementalHoe(Element.Category.ELECTRO));
+	public static final RegistryObject<Item> CRYO_HOE = REGISTRY.register("cryo_hoe", () -> new ElementalHoe(Element.Category.CRYO));
+	public static final RegistryObject<Item> GEO_HOE = REGISTRY.register("geo_hoe", () -> new ElementalHoe(Element.Category.GEO));
+	public static final RegistryObject<Item> ANEMO_HOE = REGISTRY.register("anemo_hoe", () -> new ElementalHoe(Element.Category.ANEMO));
+	public static final RegistryObject<Item> DENDRO_HOE = REGISTRY.register("dendro_hoe", () -> new ElementalHoe(Element.Category.DENDRO));
+	public static final RegistryObject<Item> HYDRO_HOE = REGISTRY.register("hydro_hoe", () -> new ElementalHoe(Element.Category.HYDRO));
 	public static final RegistryObject<Item> FIRM_ARROWHEAD = REGISTRY.register("firm_arrowhead", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> SHARP_ARROWHEAD = REGISTRY.register("sharp_arrowhead", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> WEATHERED_ARROWHEAD = REGISTRY.register("weathered_arrowhead", () -> new Item(new Item.Properties()));
@@ -273,13 +282,6 @@ public class ErModItems {
 	public static final RegistryObject<Item> ENERGY_NECTAR = REGISTRY.register("energy_nectar", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> PYRO_FLOWER_SPAWN_EGG = REGISTRY.register("pyro_flower_spawn_egg", () -> new ForgeSpawnEggItem(ErModEntities.PYRO_WHOPPERFLOWER, 0xff0000, 0xff9900, new Item.Properties()));
 	public static final RegistryObject<Item> BURNING_DIRT = block(ErModBlocks.BURNING_DIRT);
-	public static final RegistryObject<Item> PYRO_HOE = REGISTRY.register("pyro_hoe", () -> new ElementalHoe(Element.Category.PYRO));
-	public static final RegistryObject<Item> ELECTRO_HOE = REGISTRY.register("electro_hoe", () -> new ElementalHoe(Element.Category.ELECTRO));
-	public static final RegistryObject<Item> CRYO_HOE = REGISTRY.register("cryo_hoe", () -> new ElementalHoe(Element.Category.CRYO));
-	public static final RegistryObject<Item> GEO_HOE = REGISTRY.register("geo_hoe", () -> new ElementalHoe(Element.Category.GEO));
-	public static final RegistryObject<Item> ANEMO_HOE = REGISTRY.register("anemo_hoe", () -> new ElementalHoe(Element.Category.ANEMO));
-	public static final RegistryObject<Item> DENDRO_HOE = REGISTRY.register("dendro_hoe", () -> new ElementalHoe(Element.Category.DENDRO));
-	public static final RegistryObject<Item> HYDRO_HOE = REGISTRY.register("hydro_hoe", () -> new ElementalHoe(Element.Category.HYDRO));
 	public static final RegistryObject<Item> SWEET_FLOWER = block(ErModBlocks.SWEET_FLOWER);
 	public static final RegistryObject<Item> WHOPPERFLOWER_SEED = REGISTRY.register("whopperflower_seed", WhopperflowerSeedItem::new);
 	public static final RegistryObject<Item> CRYO_WHOPPERFLOWER_FRUIT = REGISTRY.register("cryo_whopperflower_fruit", () -> new WhopperflowerFruit(ShieldRegistry.CRYO_WHOPPERFLOWER));

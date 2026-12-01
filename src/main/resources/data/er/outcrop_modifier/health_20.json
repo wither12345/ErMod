@@ -1,0 +1,16 @@
+{
+  "type": "er:attribute_giver",
+  "attribute": "minecraft:generic.max_health",
+  "modifier": {
+    "id": {
+      "most": 124719012241,
+      "least": 75812905757
+    },
+    "operation": 1,
+    "name": "er:outcrop.health.20",
+    "amount": 0.2
+  },
+  "quality": 10,
+  "category": "global",
+  "flag": "attr.health"
+}
