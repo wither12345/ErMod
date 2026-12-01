@@ -30,7 +30,7 @@ public class ApplyErlevelProcedure {
 				ItemStack slotItem = living.getItemBySlot(slot) ;
 				WeaponLevelData levelData = slotItem.getComponents().get(DataComponentsRegister.WEAPON_LEVEL.get()) ;
 				if(levelData != null)
-					slotItem.update(DataComponentsRegister.WEAPON_LEVEL.get(),levelData,d-> WeaponLevelData.create(Math.min(90,level))) ;
+					slotItem.set(DataComponentsRegister.WEAPON_LEVEL.get(), WeaponLevelData.create(Math.min(90,level))) ;
 			}
 			living.setHealth(living.getMaxHealth());
 		}

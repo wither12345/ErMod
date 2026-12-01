@@ -1,0 +1,25 @@
+{
+  "quality": 400,
+  "pools": [
+    {
+      "type": "minecraft:creeper",
+      "count": 3,
+      "tag": {
+        "ExplosionRadius": 4,
+        "powered": 1,
+        "Fuse": 10,
+        "explosionCount": 3,
+        "attributes": [
+          {
+            "id": "minecraft:generic.max_health",
+            "base": 40
+          },
+          {
+            "id": "minecraft:generic.knockback_resistance",
+            "base": 1
+          }
+        ]
+      }
+    }
+  ]
+}

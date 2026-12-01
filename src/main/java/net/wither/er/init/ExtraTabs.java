@@ -210,6 +210,7 @@ public class ExtraTabs {
             tabData.accept(BURNING_DIRT);
             tabData.accept(WHOPPERFLOWER_SEED);
         } else if (tabData.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            tabData.accept(LEYLINE_SHOVEL);
             tabData.accept(PYRO_HOE);
             tabData.accept(PYRO_PICKAXE);
             tabData.accept(HYDRO_HOE);

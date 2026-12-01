@@ -111,8 +111,8 @@ public class EntityDeathProcedure {
 	public static void testOutCrop(Entity entity) {
 		if (entity.level() instanceof ServerLevel serverLevel && entity.getPersistentData().contains("BlossomOwner")) {
             Entity ent_found = serverLevel.getEntity(entity.getPersistentData().getUUID("BlossomOwner"));
-            if (ent_found instanceof Blossom blossom)
-                blossom.DeclineMobLeft();
+            if (ent_found instanceof Blossom blossom && entity instanceof LivingEntity livingEntity)
+                blossom.declineMobLeft(livingEntity);
 		}
 	}
 }

@@ -6,6 +6,7 @@
     "AbstractSkeletonMixin",
     "BlockBehaviorMixin",
     "CombatRulesMixin",
+    "CreeperMixin",
     "CropBlockMixin",
     "DamageSourceMixin",
     "ExplosionDamageCalculatorMixin",
@@ -26,6 +27,7 @@
   "client": [
     "AgeableListModelMixin",
     "BakedGlyphMixin",
+    "HumanoidModelMixin",
     "PlayerModelMixin"
   ],
   "minVersion": "0.8"

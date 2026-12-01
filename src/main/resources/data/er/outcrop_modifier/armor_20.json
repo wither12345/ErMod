@@ -1,0 +1,12 @@
+{
+  "type": "er:attribute_giver",
+  "flag": "attr.armor",
+  "attribute": "minecraft:generic.armor",
+  "modifier": {
+    "id": "er:outcrop.armor.20",
+    "operation": "add_multiplied_base",
+    "amount": 0.2
+  },
+  "quality": 10,
+  "category": "global"
+}

@@ -10,7 +10,7 @@ import net.wither.er.loottables.RegisterLootFunction;
 import net.wither.er.loottables.LootConditionRegister;
 import net.wither.er.item.artifact_effect.ArtifactEffectRegistry;
 import net.wither.er.init.*;
-import net.wither.er.entity.outcrop.EntityModifierRegistry;
+import net.wither.er.entity.outcrop.GlobalModifiers;
 
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
@@ -65,7 +65,6 @@ public class ErMod {
 		RegisterLootModifier.GLOBAL_LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
 		RegisterLootFunction.LOOT_FUNCTION_TYPES.register(modEventBus);
 		ShieldRegistry.SHIELDS.register(modEventBus);
-		EntityModifierRegistry.MODIFIERS.register(modEventBus);
 		ElementRegistry.ELEMENTS.register(modEventBus);
 		ErCombatVariables.ATTACHMENT_TYPES.register(modEventBus);
 		ErItemVariables.ATTACHMENT_TYPES.register(modEventBus);
@@ -83,6 +82,7 @@ public class ErMod {
 		AdvancementTriggerRegister.TRIGGER_TYPES.register(modEventBus);
 		SerializerRegister.SERIALIZERS.register(modEventBus);
 		LootConditionRegister.LOOT_CONDITION_TYPES.register(modEventBus);
+		GlobalModifiers.MODIFIERS.register(modEventBus);
 		// End of user code block mod init
 	}
 

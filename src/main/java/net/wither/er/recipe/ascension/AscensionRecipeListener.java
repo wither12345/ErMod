@@ -25,6 +25,7 @@ public class AscensionRecipeListener extends SimpleJsonResourceReloadListener {
         super(GSON, "ascension");
     }
 
+    @Override
     protected void apply(Map<ResourceLocation, JsonElement> map, @NotNull ResourceManager manager, @NotNull ProfilerFiller filler) {
         WEAPON_ASCENSION_MAP.clear();
         FORTUNA_ASCENSION_MAP.clear();

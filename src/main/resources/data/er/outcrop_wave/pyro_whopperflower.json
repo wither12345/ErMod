@@ -3,11 +3,7 @@
   "pools": [
     {
       "type": "er:pyro_whopperflower",
-      "count": 2,
-      "icon": "er:whopperflower_nectar"
+      "count": 2
     }
-  ],
-  "global_modifiers": [
-    "melee"
   ]
 }

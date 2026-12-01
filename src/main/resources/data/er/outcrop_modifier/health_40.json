@@ -1,0 +1,12 @@
+{
+  "type": "er:attribute_giver",
+  "flag": "attr.health",
+  "attribute": "minecraft:generic.max_health",
+  "modifier": {
+    "id": "er:outcrop.health.40",
+    "operation": "add_multiplied_base",
+    "amount": 0.4
+  },
+  "quality": 20,
+  "category": "global"
+}

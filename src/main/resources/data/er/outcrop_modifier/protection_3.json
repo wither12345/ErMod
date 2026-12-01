@@ -1,0 +1,8 @@
+{
+  "type": "er:enchanter",
+  "flag": "enchant.prot",
+  "enchantment": "minecraft:protection",
+  "level": 3,
+  "quality": 40,
+  "category": "armor"
+}

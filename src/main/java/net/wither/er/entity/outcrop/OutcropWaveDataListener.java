@@ -1,12 +1,9 @@
 package net.wither.er.entity.outcrop;
 
-import com.google.common.collect.ImmutableMap;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
-import net.mcreator.er.ErMod;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.resources.RegistryOps;
+import com.mojang.serialization.JsonOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -20,35 +17,31 @@ import java.util.Map;
 
 public class OutcropWaveDataListener extends SimpleJsonResourceReloadListener{
     private static final Gson GSON = (new GsonBuilder()).create();
-    private static final ArrayList<OutcropWave> waves = new ArrayList<OutcropWave>();
-    private static final Map<ResourceLocation, OutcropWave> waveMap = new HashMap<>();
+    private static final ArrayList<OutcropWave> WAVES = new ArrayList<OutcropWave>();
+    private static final Map<ResourceLocation, OutcropWave> WAVE_MAP = new HashMap<>();
 
     public OutcropWaveDataListener() {
         super(GSON, "outcrop_wave");
     }
 
     protected void apply(Map<ResourceLocation, JsonElement> map, @NotNull ResourceManager manager, @NotNull ProfilerFiller filler) {
-        waves.clear();
-        waveMap.clear();
-        RegistryOps<JsonElement> registryops = this.makeConditionalOps();
-        ImmutableMap.Builder<ResourceLocation, AdvancementHolder> builder = ImmutableMap.builder();
+        WAVES.clear();
+        WAVE_MAP.clear();
         map.forEach((location, element) -> {
-            try {
-                OutcropWave wave = OutcropWave.read(element, location) ;
-                waves.add(wave) ;
-                waveMap.put(location, wave);
-            } catch (Exception var6) {
-                ErMod.LOGGER.error("Parsing error loading custom outcrop wave {}: {}", location, var6.getMessage());
-            }
+            element.getAsJsonObject().addProperty("location", location.toString());
+            OutcropWave.CODEC.parse(JsonOps.INSTANCE, element).ifSuccess(wave -> {
+                WAVES.add(wave);
+                WAVE_MAP.put(location, wave);
+            });
         });
-        waves.sort(Comparator.comparingInt(wave -> wave.quality));
+        WAVES.sort(Comparator.comparingInt(OutcropWave::quality));
     }
 
     public static ArrayList<OutcropWave> getAllWaves() {
-        return waves;
+        return WAVES;
     }
 
     public static OutcropWave getByLocation(ResourceLocation location){
-        return waveMap.get(location);
+        return WAVE_MAP.get(location);
     }
 }

@@ -14,7 +14,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
-import net.wither.er.client.model.IPlayerModel;
+import net.wither.er.client.model.IHumanoidModel;
 import net.wither.er.entity.IAnimation;
 import net.wither.er.network.ErCombatVariables;
 import net.wither.er.network.ErItemVariables;
@@ -30,9 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PlayerModel.class)
-public abstract class PlayerModelMixin<T extends LivingEntity> extends HumanoidModel<T> implements IPlayerModel {
-    @Unique
-    private ModelPart er$root;
+public abstract class PlayerModelMixin<T extends LivingEntity> extends HumanoidModel<T> implements IHumanoidModel {
     @Unique private ModelPart er$leftItem;
     @Unique private ModelPart er$rightItem;
     @Final @Shadow public ModelPart leftSleeve;
@@ -50,7 +48,6 @@ public abstract class PlayerModelMixin<T extends LivingEntity> extends HumanoidM
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void onInit(ModelPart root, boolean slim, CallbackInfo info) {
-        this.er$root = root;
         this.er$leftItem = root.getChild("left_arm").getChild("left_item");
         this.er$rightItem = root.getChild("right_arm").getChild("right_item");
     }
@@ -59,7 +56,7 @@ public abstract class PlayerModelMixin<T extends LivingEntity> extends HumanoidM
     private final HierarchicalModel<LivingEntity> er$animator = new HierarchicalModel<>() {
         @Override
         public @NotNull ModelPart root() {
-            return er$root;
+            return er$getRoot();
         }
 
         @Override
@@ -71,11 +68,6 @@ public abstract class PlayerModelMixin<T extends LivingEntity> extends HumanoidM
                 this.animate(((IAnimation) entity).er$getState(), SF.getAnimation(animationId), ageInTicks, SF.getSpeed(entity, animationId));
         }
     };
-
-    @Override
-    public ModelPart er$getRoot() {
-        return this.er$root;
-    }
 
     @Inject(method = "createMesh", at = @At("RETURN"), cancellable = true)
     private static void createMesh(CubeDeformation cubeDeformation, boolean slim, CallbackInfoReturnable<MeshDefinition> cir) {
@@ -91,7 +83,7 @@ public abstract class PlayerModelMixin<T extends LivingEntity> extends HumanoidM
 
     @Inject(method = "translateToHand", at = @At("HEAD"), cancellable = true)
     public void translateToHand(HumanoidArm arm, PoseStack poseStack, CallbackInfo ci) {
-        this.er$root.translateAndRotate(poseStack);
+        this.er$getRoot().translateAndRotate(poseStack);
         ModelPart modelpart = this.getArm(arm);
         if (this.slim) {
             float f = 0.5f * (arm == HumanoidArm.RIGHT ? 1 : -1);
@@ -121,9 +113,16 @@ public abstract class PlayerModelMixin<T extends LivingEntity> extends HumanoidM
             this.leftSleeve.copyFrom(this.leftArm);
             this.rightSleeve.copyFrom(this.rightArm);
             this.jacket.copyFrom(this.body);
+            this.hat.copyFrom(this.head);
             ci.cancel();
         }
         else {
+            this.er$getRoot().xRot = 0;
+            this.er$getRoot().yRot = 0;
+            this.er$getRoot().zRot = 0;
+            this.er$getRoot().x = 0;
+            this.er$getRoot().y = 0;
+            this.er$getRoot().z = 0;
             this.body.x = 0.0F;
             this.body.z = 0.0F;
             this.body.xRot = 0.0F;

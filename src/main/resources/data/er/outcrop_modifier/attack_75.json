@@ -1,0 +1,12 @@
+{
+  "type": "er:attribute_giver",
+  "flag": "attr.attack",
+  "attribute": "minecraft:generic.attack_damage",
+  "modifier": {
+    "id": "er:outcrop.attack.75",
+    "operation": "add_multiplied_base",
+    "amount": 0.75
+  },
+  "quality": 60,
+  "category": "global"
+}

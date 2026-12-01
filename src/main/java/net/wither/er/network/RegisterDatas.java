@@ -24,5 +24,7 @@ public class RegisterDatas {
         registrar.playBidirectional(MoraSelectData.TYPE, MoraSelectData.STREAM_CODEC, new DirectionalPayloadHandler<>(MoraSelectData::handle, MoraSelectData::handle));
 	    registrar.commonToServer(LineMechanismMessage.TYPE, LineMechanismMessage.STREAM_CODEC, LineMechanismMessage::handle);
 	    registrar.commonToClient(MuteShakeData.TYPE, MuteShakeData.STREAM_CODEC, MuteShakeData::handle);
+        registrar.playToClient(PreviewBlossomData.TYPE, PreviewBlossomData.STREAM_CODEC, PreviewBlossomData::handle);
+        registrar.commonToServer(StartBlossom.TYPE, StartBlossom.STREAM_CODEC, StartBlossom::handle);
     }
 }

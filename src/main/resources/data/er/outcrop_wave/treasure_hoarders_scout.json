@@ -1,0 +1,9 @@
+{
+  "quality": 50,
+  "pools": [
+    {
+      "type": "er:treasure_hoarders_scout",
+      "count": 3
+    }
+  ]
+}
