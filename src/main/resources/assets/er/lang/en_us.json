@@ -532,6 +532,7 @@
   "item.er.lightning_prism_upgrade": "Lightning Prism Upgrade",
   "entity.er.electro_hypostasis_cube": "Electro Hypostasis Cube",
   "entity.er.hydro_samachurl": "Hydro Samachurl",
+  "entity.er.blazing_axe_mitachurl": "Blazing Axe Mitachurl",
   "entity.er.treasure_hoarders_scout": "Treasure Hoarders - Scout",
   "item.er.treasure_hoarders_scout_spawn_egg": "Treasure Hoarders Scout Spawn Egg",
   "block.er.boss_spawner": "Boss Spawner",
@@ -626,6 +627,7 @@
   "item.er.sealed_scroll": "Sealed Scroll",
   "item.er.forbidden_curse_scroll": "Forbidden Curse Scroll",
   "item.er.hydro_samachurl_spawn_egg": "Hydro Samachurl Spawn Egg",
+  "item.er.blazing_axe_mitachurl_spawn_egg": "Blazing Axe Mitachurl Spawn Egg",
   "lore.constellation.er.memory_of_roving_gales.1": "Raging Vortex",
   "lore.constellation.er.memory_of_roving_gales.2": "Uprising Whirlwind",
   "lore.constellation.er.memory_of_roving_gales.3": "Sweeping Gust",
@@ -644,5 +646,9 @@
   "er.lore.disorder": "Leyline Disorder",
   "er.lore.outcrop.attribute": "Mob\u0027s %s is increased by %s",
   "er.lore.outcrop.enchanter": "Mob is enchanted by %s",
-  "item.er.leyline_shovel": "Leyline Shovel"
+  "item.er.leyline_shovel": "Leyline Shovel",
+  "item.er.great_axe": "Great Axe",
+  "item.er.heavy_horn": "Heavy Horn",
+  "item.er.black_bronze_horn": "Black Bronze Horn",
+  "item.er.black_crystal_horn": "Black Crystal Horn"
 }

@@ -7,13 +7,17 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.wither.er.init.DataComponentsRegister;
+import net.wither.er.item.data.ItemAuraContainer;
 import net.wither.er.item.data.artifactdata.ArtifactData;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
@@ -39,5 +43,10 @@ public abstract class ItemStackMixin {
         ArtifactData artifactData = this.getComponents().get(DataComponentsRegister.ARTIFACT.get()) ;
         if(artifactData != null && component instanceof MutableComponent mutableComponent)
             mutableComponent.withColor(artifactData.getColor());
+    }
+
+    @Inject(method = "inventoryTick", at = @At("HEAD"))
+    private void inventoryTick(Level level, Entity entity, int p_41669_, boolean p_41670_, CallbackInfo ci){
+        ItemAuraContainer.tick((ItemStack)(Object) this, entity);
     }
 }

@@ -1,96 +1,100 @@
 package net.wither.er.elements;
 
+import com.mojang.serialization.Codec;
 import net.mcreator.er.EntityHurtEvent;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.phys.Vec3;
 import net.wither.er.api.EventListener;
-import org.jetbrains.annotations.NotNull;
+import net.wither.er.init.AdditionalRegistries;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.Map;
 
 public class AuraContainer {
-    private final ArrayList<SingleElementalContainer> containersList ;
-    private final IAuraContainerOwner owner ;
+    public static final Codec<Element> ELEMENT_CODEC = AdditionalRegistries.ELEMENT_REGISTRY.byNameCodec();
+    public static final Codec<AuraContainer> CODEC = Codec.unboundedMap(Element.Category.CODEC, SingleElementalContainer.CODEC)
+            .xmap(AuraContainer::new, AuraContainer::containers);
 
-    public AuraContainer(IAuraContainerOwner owner){
-        this.owner = owner;
-        containersList = new ArrayList<>(Element.Category.values().length) ;
+
+    private final EnumMap<Element.Category, SingleElementalContainer> containers = new EnumMap<>(Element.Category.class);
+
+    public AuraContainer(){
         for(Element.Category category : Element.Category.values()){
-            containersList.add(new SingleElementalContainer(category));
+            containers.put(category, new SingleElementalContainer(category));
         }
     }
 
-    public void addAura(ElementSource auraToAdd){
-        addAura(auraToAdd, null,null);
+    private AuraContainer(Map<Element.Category, SingleElementalContainer> map){
+        containers.putAll(map);
     }
 
-    public void addAura(ElementSource auraToAdd, @Nullable EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier){
+    public Map<Element.Category, SingleElementalContainer> containers(){
+        return this.containers;
+    }
+    public void addAura(IAuraContainerOwner owner, ElementSource auraToAdd){
+        addAura(owner, auraToAdd, null,null);
+    }
+
+    public void addAura(IAuraContainerOwner owner, ElementSource auraToAdd, EntityHurtEvent.DamageModifier modifier){
+        addAura(owner, auraToAdd, modifier,null);
+    }
+
+    public void addAura(IAuraContainerOwner owner, ElementSource auraToAdd, @Nullable EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier){
         if(auraToAdd.getGauge() == 0)
             return;
-        if(auraToAdd.getElement().shouldReact(this, applier) && containersList.get(auraToAdd.getCategory().getId()).isAvailable(auraToAdd, applier)) {
-            for (SingleElementalContainer container : containersList) {
+        if(auraToAdd.getElement().shouldReact(owner, applier) && containers.get(auraToAdd.getCategory()).isAvailable(auraToAdd, applier)) {
+            for (SingleElementalContainer container : containers.values()) {
                 if (!container.isEmpty() && auraToAdd.getGauge() > 0 &&
-                        EventListener.onReactionPre(this, auraToAdd, container, damageModifier, applier))
-                    container.reactBy(this, auraToAdd, damageModifier, applier);
-                EventListener.onReactionPost(this, auraToAdd, container, damageModifier, applier);
+                        EventListener.onReactionPre(owner, auraToAdd, container, damageModifier, applier))
+                    container.reactBy(owner, auraToAdd, damageModifier, applier);
+                EventListener.onReactionPost(owner, auraToAdd, container, damageModifier, applier);
             }
             if (auraToAdd.isApplicable()) {
-                auraToAdd.getElement().start(this);
-                containersList.get(auraToAdd.getCategory().getId()).addAura(auraToAdd, applier);
+                auraToAdd.getElement().start(owner);
+                containers.get(auraToAdd.getCategory()).addAura(auraToAdd, applier);
             }
             if (damageModifier != null) {
                 damageModifier.locked = false;
             }
-            update();
+            owner.er$updateElements(this.toInt());
         }
     }
 
     public boolean hasElementCategory(Element.Category category){
-        return !this.containersList.get(category.getId()).isEmpty();
+        return !this.containers.get(category).isEmpty();
     }
 
-    public void update(){
-        if(owner instanceof IAuraContainerOwner auraOwner){
-            auraOwner.er$updateElements(this.toInt());
+    public void update(IAuraContainerOwner auraOwner){
+        auraOwner.er$updateElements(this.toInt());
+    }
+
+    public EnumMap<Element.Category, SingleElementalContainer> getAura() {
+        return containers;
+    }
+
+    public SingleElementalContainer getSingleContainer(Element.Category category){
+        return containers.get(category);
+    }
+
+    public boolean tick(IAuraContainerOwner owner){
+        boolean flag = false;
+        for(SingleElementalContainer container : this.containers.values()){
+            flag |= container.tick(owner);
         }
-    }
-
-    public ArrayList<SingleElementalContainer> getAura() {
-        return containersList;
-    }
-
-    public void tick(LevelAccessor accessor , double x , double y , double z){
-        for(SingleElementalContainer container : this.containersList){
-            container.tick(this,accessor,x,y,z);
-        }
-    }
-
-    public @NotNull IAuraContainerOwner getOwner() {
-        return owner;
-    }
-
-    public Level getLevel(){
-        return owner.er$getLevel();
-    }
-
-    public Vec3 getPosition(){
-        return owner.er$getPosition();
+        return flag;
     }
 
     public int toInt(){
         int elements = 0 ;
-        for(SingleElementalContainer container : this.containersList){
+        for(SingleElementalContainer container : this.containers.values()){
             elements = container.update(elements) ;
         }
         return elements;
     }
 
-    public void remove(Element element) {
-        this.containersList.get(element.getCategory().getId()).remove(element);
-        this.update();
+    public void remove(IAuraContainerOwner owner, Element element) {
+        this.containers.get(element.getCategory()).remove(element);
+        owner.er$updateElements(this.toInt());
     }
 
     public static class AuraCooldown{
@@ -101,5 +105,17 @@ public class AuraContainer {
             this.count = count ;
             this.time = time ;
         }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof AuraContainer that)) return false;
+        return this.containers.equals(that.containers);
+    }
+
+    @Override
+    public int hashCode() {
+        return this.containers.hashCode();
     }
 }

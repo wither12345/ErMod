@@ -24,7 +24,7 @@ public abstract class ElementalLivingEntity extends LivingEntity {
         super(entityType, level);
         this.element = element;
         if(this instanceof IAuraContainerOwner containerInterface)
-            containerInterface.er$getAuraContainer().addAura(new ElementSource(element, ELEMENTAL_LOCATION, 3, true, true));
+            containerInterface.er$getAuraContainer().addAura(containerInterface, new ElementSource(element, ELEMENTAL_LOCATION, 3, true, true));
     }
 
     protected Element getElement(){
@@ -35,7 +35,7 @@ public abstract class ElementalLivingEntity extends LivingEntity {
 
     protected float getAura(){
         if(this instanceof IAuraContainerOwner auraOwner) {
-            SingleElementalContainer container = auraOwner.er$getAuraContainer().getAura().get(getElement().getCategory().getId());
+            SingleElementalContainer container = auraOwner.er$getAuraContainer().getSingleContainer(getElement().getCategory());
             return container.getGauge(getElement());
         }
         return 0;

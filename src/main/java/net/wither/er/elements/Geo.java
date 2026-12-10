@@ -30,7 +30,7 @@ public class Geo extends Element{
         return Category.GEO;
     }
 
-    public static float pyro(AuraContainer auraContainer,
+    public static float pyro(IAuraContainerOwner auraContainer,
                              Element self,
                              ElementalAura boundAura,
                              ElementSource source,
@@ -40,13 +40,13 @@ public class Geo extends Element{
         return reacting(source , boundAura , 0.5f) ;
     }
 
-    public static float hydro(AuraContainer auraContainer,
+    public static float hydro(IAuraContainerOwner auraContainer,
                               Element self,
                               ElementalAura boundAura,
                               ElementSource source,
                               EntityHurtEvent.DamageModifier modifier,
                               @Nullable Entity applier){
-        if(isLunar(applier) && auraContainer.getOwner() instanceof Entity entity && entity.level() instanceof ServerLevel level) {
+        if(isLunar(applier) && auraContainer instanceof Entity entity && entity.level() instanceof ServerLevel level) {
             final Vec3 _center = entity.position();
             List<LunarCrystallize> crystallizes = level.getEntitiesOfClass(LunarCrystallize.class, new AABB(_center, _center).inflate(20), e -> true);
             if (crystallizes.isEmpty()) {
@@ -64,7 +64,7 @@ public class Geo extends Element{
         return reacting(source , boundAura , 0.5f) ;
     }
 
-    public static float cryo(AuraContainer auraContainer,
+    public static float cryo(IAuraContainerOwner auraContainer,
                              Element self,
                              ElementalAura boundAura,
                              ElementSource source,
@@ -74,7 +74,7 @@ public class Geo extends Element{
         return reacting(source , boundAura , 0.5f) ;
     }
 
-    public static float electro(AuraContainer auraContainer,
+    public static float electro(IAuraContainerOwner auraContainer,
                                 Element self,
                                 ElementalAura boundAura,
                                 ElementSource source,
@@ -84,8 +84,8 @@ public class Geo extends Element{
         return reacting(source , boundAura , 0.5f) ;
     }
 
-    public static void spawnCrystallize(EntityType<?> type, AuraContainer auraContainer, @Nullable Entity applier){
-        if (auraContainer.getOwner() instanceof Entity entity && entity.level() instanceof ServerLevel _level) {
+    public static void spawnCrystallize(EntityType<?> type, IAuraContainerOwner auraContainer, @Nullable Entity applier){
+        if (auraContainer instanceof Entity entity && entity.level() instanceof ServerLevel _level) {
             Entity entityToSpawn = type.spawn(_level, entity.getOnPos().above(), MobSpawnType.MOB_SUMMONED);
             if (entityToSpawn != null) {
                 if (applier != null) {

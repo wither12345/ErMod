@@ -10,6 +10,8 @@ import net.wither.er.entity.samachurl.RainCloud;
 import net.wither.er.entity.samachurl.HydroSamachurl;
 import net.wither.er.entity.samachurl.FlowEntity;
 import net.wither.er.entity.reaction.*;
+import net.wither.er.entity.mitachul.MitachurlThrownSlime;
+import net.wither.er.entity.mitachul.BlazingAxeMitachurl;
 import net.wither.er.entity.hypostasiscube.ElectroHypostasisCube;
 import net.wither.er.entity.hypostasiscube.ElectroCubeProjectile;
 import net.wither.er.entity.hypostasiscube.ElectroCubeCrystal;
@@ -132,6 +134,10 @@ public class ErModEntities {
 			EntityType.Builder.of(TreasureHoardersScout::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 1.5f));
 	public static final DeferredHolder<EntityType<?>, EntityType<ThrownKnife>> THROWN_KNIFE = register("thrown_knife",
 			EntityType.Builder.<ThrownKnife>of(ThrownKnife::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
+	public static final DeferredHolder<EntityType<?>, EntityType<BlazingAxeMitachurl>> BLAZING_AXE_MITACHURL = register("blazing_axe_mitachurl",
+			EntityType.Builder.of(BlazingAxeMitachurl::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 2f));
+	public static final DeferredHolder<EntityType<?>, EntityType<MitachurlThrownSlime>> MITACHURL_THROWN_SLIME = register("mitachurl_thrown_slime",
+			EntityType.Builder.<net.wither.er.entity.mitachul.MitachurlThrownSlime>of(MitachurlThrownSlime::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
 
 	// End of user code block custom entities
 	private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {

@@ -4,10 +4,12 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.mcreator.er.init.ErModAttributes;
 import net.mcreator.er.init.ErModItems;
 import net.minecraft.core.Holder;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.frog.Frog;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -16,6 +18,7 @@ import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.wither.er.init.DataComponentsRegister;
 import net.wither.er.item.artifact_effect.ArtifactEffect;
+import net.wither.er.item.data.ItemAuraContainer;
 import net.wither.er.item.data.ability.HealthFloatingAbility;
 import net.wither.er.item.data.ability.TickAbility;
 import net.wither.er.item.data.weapon.WeaponRefinement;
@@ -42,6 +45,15 @@ public class OnEvents {
             WeaponRefinement refinement = living.getMainHandItem().get(DataComponentsRegister.WEAPON_REFINEMENT.get());
             if(refinement != null && refinement.getAbility() instanceof TickAbility ability){
                 ability.tick(living, refinement.refineLevel());
+            }
+            if(!(entity instanceof Player)){
+                ItemStack itemStack = living.getItemInHand(InteractionHand.MAIN_HAND);
+                if(!itemStack.isEmpty())
+                    ItemAuraContainer.tick(itemStack, living);
+
+                ItemStack offItem = living.getItemInHand(InteractionHand.OFF_HAND);
+                if(!offItem.isEmpty())
+                    ItemAuraContainer.tick(offItem, living);
             }
         }
     }

@@ -31,12 +31,12 @@ public class Pyro extends Element{
     }
 
     @Override
-    public boolean shouldReact(AuraContainer container, @Nullable Entity applier) {
-        if(container.getOwner() instanceof BloomEntity bloom){
+    public boolean shouldReact(IAuraContainerOwner owner, @Nullable Entity applier) {
+        if(owner instanceof BloomEntity bloom){
             bloom.explode(12, applier);
             return false ;
         }
-        return super.shouldReact(container,applier) ;
+        return super.shouldReact(owner,applier) ;
     }
 
     @Override

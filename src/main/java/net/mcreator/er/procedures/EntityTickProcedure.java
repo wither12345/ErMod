@@ -25,10 +25,10 @@ import java.util.List;
 
 @EventBusSubscriber
 public class EntityTickProcedure {
-	public static final TagKey<EntityType<?>> pyro = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("er:permanent_pyro"));
-	public static final TagKey<EntityType<?>> electro = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("er:permanent_electro"));
-	public static final TagKey<EntityType<?>> hydro = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("er:permanent_hydro"));
-	public static final TagKey<EntityType<?>> cryo = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("er:permanent_cryo"));
+	public static final TagKey<EntityType<?>> P_PYRO = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("er:permanent_pyro"));
+	public static final TagKey<EntityType<?>> P_ELECTRO = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("er:permanent_electro"));
+	public static final TagKey<EntityType<?>> P_HYDRO = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("er:permanent_hydro"));
+	public static final TagKey<EntityType<?>> P_CRYO = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("er:permanent_cryo"));
 	@SubscribeEvent
 	public static void onEntityTick(EntityTickEvent.Pre event) {
 		execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getEntity());
@@ -57,21 +57,21 @@ public class EntityTickProcedure {
 				enti.er$syncShield();
 		}
 		if(!world.isClientSide() && entity instanceof IAuraContainerOwner auraOwner){
-			auraOwner.er$getAuraContainer().tick(world,x,y,z);
-			if (entity.getType().is(hydro) && auraOwner.er$getAuraContainer().getAura().get(Element.Category.HYDRO.getId()).isEmpty()) {
-				auraOwner.er$getAuraContainer().addAura(new ElementSource(ElementRegistry.HYDRO.get(), null, 2, true, true));
+			auraOwner.er$getAuraContainer().tick(auraOwner);
+			if (entity.getType().is(P_HYDRO) && auraOwner.er$getAuraContainer().getSingleContainer(Element.Category.HYDRO).isEmpty()) {
+				auraOwner.er$getAuraContainer().addAura(auraOwner, new ElementSource(ElementRegistry.HYDRO.get(), null, 2, true, true));
 			}
-			else if(entity.getType().is(pyro) && auraOwner.er$getAuraContainer().getAura().get(Element.Category.HYDRO.getId()).isEmpty()){
-				auraOwner.er$getAuraContainer().addAura(new ElementSource(ElementRegistry.PYRO.get(), null, 2, true, true));
+			else if(entity.getType().is(P_PYRO) && auraOwner.er$getAuraContainer().getSingleContainer(Element.Category.PYRO).isEmpty()){
+				auraOwner.er$getAuraContainer().addAura(auraOwner, new ElementSource(ElementRegistry.PYRO.get(), null, 2, true, true));
 			}
-			else if(entity.getType().is(electro) && auraOwner.er$getAuraContainer().getAura().get(Element.Category.HYDRO.getId()).isEmpty()){
-				auraOwner.er$getAuraContainer().addAura(new ElementSource(ElementRegistry.ELECTRO.get(), null, 2, true, true));
+			else if(entity.getType().is(P_ELECTRO) && auraOwner.er$getAuraContainer().getSingleContainer(Element.Category.ELECTRO).isEmpty()){
+				auraOwner.er$getAuraContainer().addAura(auraOwner, new ElementSource(ElementRegistry.ELECTRO.get(), null, 2, true, true));
 			}
-			else if(entity.getType().is(cryo) && auraOwner.er$getAuraContainer().getAura().get(Element.Category.HYDRO.getId()).isEmpty()){
-				auraOwner.er$getAuraContainer().addAura(new ElementSource(ElementRegistry.CRYO.get(), null, 2, true, true));
+			else if(entity.getType().is(P_CRYO) && auraOwner.er$getAuraContainer().getSingleContainer(Element.Category.CRYO).isEmpty()){
+				auraOwner.er$getAuraContainer().addAura(auraOwner, new ElementSource(ElementRegistry.CRYO.get(), null, 2, true, true));
 			}
 			else if(entity instanceof LivingEntity && entity.isInWaterRainOrBubble())
-				auraOwner.er$getAuraContainer().addAura(new ElementSource(ElementRegistry.HYDRO.get(), null, 2, true, true));
+				auraOwner.er$getAuraContainer().addAura(auraOwner, new ElementSource(ElementRegistry.HYDRO.get(), null, 2, true, true));
 		}
 		if (entity.getPersistentData().getInt("Electro_Charged_Cd") > 0) {
 			entity.getPersistentData().putInt("Electro_Charged_Cd", entity.getPersistentData().getInt("Electro_Charged_Cd") - 1);

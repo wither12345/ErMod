@@ -16,7 +16,7 @@ public class Quicken extends Dendro{
         ));
     }
 
-    private static float aggravate(AuraContainer auraContainer,
+    private static float aggravate(IAuraContainerOwner auraContainer,
                                    Element self,
                                    ElementalAura boundAura,
                                    ElementSource source,
@@ -29,7 +29,7 @@ public class Quicken extends Dendro{
         return 0 ;
     }
 
-    private static float spread(AuraContainer auraContainer,
+    private static float spread(IAuraContainerOwner auraContainer,
                                 Element self,
                                 ElementalAura boundAura,
                                 ElementSource source,

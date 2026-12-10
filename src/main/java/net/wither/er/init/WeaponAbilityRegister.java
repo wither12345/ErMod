@@ -15,7 +15,7 @@ public class WeaponAbilityRegister {
     public static final Holder<Object> CRYO_INFUSION = WEAPON_ABILITIES.register("cryo_infusion", () -> (InfusionAbility)(FunctionalAbilities::cryoInfusion));
     public static final Holder<Object> ELECTRO_INFUSION = WEAPON_ABILITIES.register("electro_infusion", () -> (InfusionAbility)(FunctionalAbilities::electroInfusion));
     public static final Holder<Object> GEO_INFUSION = WEAPON_ABILITIES.register("geo_infusion", () -> (InfusionAbility)(FunctionalAbilities::geoInfusion));
-    public static final Holder<Object> WOODEN_CLUB = WEAPON_ABILITIES.register("wooden_club", FunctionalAbilities.WoodenClub::new);
+    public static final Holder<Object> PYRO_CONTAINER = WEAPON_ABILITIES.register("pyro_container", () -> (InfusionAbility)(FunctionalAbilities::pyroContainerWeapon));
 
     public static final Holder<Object> COOL_STEEL = WEAPON_ABILITIES.register("bane_of_water_and_ice", () -> (DamageAbility) (FunctionalAbilities::coolSteel));
     public static final Holder<Object> DARK_IRON = WEAPON_ABILITIES.register("overloaded", () -> (ReactionAbility) (FunctionalAbilities::darkIronSword));

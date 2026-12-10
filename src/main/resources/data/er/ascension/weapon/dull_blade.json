@@ -11,6 +11,14 @@
         {
           "item": "minecraft:iron_ingot",
           "count": 1
+        },
+        {
+          "item": "er:heavy_horn",
+          "count": 1
+        },
+        {
+          "item": "er:firm_arrowhead",
+          "count": 1
         }
       ]
     },
@@ -20,6 +28,14 @@
         {
           "item": "minecraft:iron_ingot",
           "count": 3
+        },
+        {
+          "item": "er:heavy_horn",
+          "count": 4
+        },
+        {
+          "item": "er:firm_arrowhead",
+          "count": 2
         }
       ]
     },
@@ -29,6 +45,14 @@
         {
           "item": "minecraft:iron_ingot",
           "count": 6
+        },
+        {
+          "item": "er:black_bronze_horn",
+          "count": 2
+        },
+        {
+          "item": "er:sharp_arrowhead",
+          "count": 2
         }
       ]
     },
@@ -38,6 +62,14 @@
         {
           "item": "minecraft:iron_block",
           "count": 1
+        },
+        {
+          "item": "er:black_bronze_horn",
+          "count": 4
+        },
+        {
+          "item": "er:sharp_arrowhead",
+          "count": 3
         }
       ]
     }

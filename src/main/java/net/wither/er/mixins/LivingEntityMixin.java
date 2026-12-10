@@ -56,7 +56,7 @@ import java.util.Set;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity implements Attackable, IErEntity {
     @Unique private final ArrayList<ShieldStack> er$shields = new ArrayList<>();
-	@Unique private final AuraContainer er$auraContainer = new AuraContainer(this);
+	@Unique private final AuraContainer er$auraContainer = new AuraContainer();
     @Unique private float er$lastHealth ;
     @Unique private float er$lastMaxHealth ;
     @Unique private static final EntityDataAccessor<Integer> ER$ELEMENT = SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.INT);

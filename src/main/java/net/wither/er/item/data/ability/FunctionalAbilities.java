@@ -2,9 +2,6 @@ package net.wither.er.item.data.ability;
 
 import net.mcreator.er.EntityHurtEvent;
 import net.mcreator.er.ErMod;
-import net.wither.er.item.fortuna.StellaFortuna;
-import net.mcreator.er.init.ErModItems;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -16,10 +13,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
-import net.wither.er.elements.*;
+import net.wither.er.elements.AuraContainer;
+import net.wither.er.elements.Element;
+import net.wither.er.elements.ElementSource;
+import net.wither.er.elements.IAuraContainerOwner;
+import net.wither.er.init.DataComponentsRegister;
 import net.wither.er.init.EffectRegister;
 import net.wither.er.init.ElementRegistry;
+import net.wither.er.item.fortuna.StellaFortuna;
 
 public class FunctionalAbilities {
     private static final ResourceKey<DamageType> PHYSICAL = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(ErMod.MODID,"physical"));
@@ -60,7 +61,7 @@ public class FunctionalAbilities {
         }
     }
 
-    public static void darkIronSword(AuraContainer container, ElementSource elementToAdd, Element.Category elementReacted, EntityHurtEvent.DamageModifier damageModifier, Entity applier, int level){
+    public static void darkIronSword(IAuraContainerOwner container, ElementSource elementToAdd, Element.Category elementReacted, EntityHurtEvent.DamageModifier damageModifier, Entity applier, int level){
         if(applier instanceof LivingEntity livingEntity && (elementReacted == Element.Category.ELECTRO || elementToAdd.getCategory() == Element.Category.ELECTRO)){
             livingEntity.addEffect(new MobEffectInstance(EffectRegister.OVERLOADED, 240, level - 1));
         }
@@ -89,22 +90,9 @@ public class FunctionalAbilities {
             entity.addEffect(new MobEffectInstance(EffectRegister.VIGOROUS, 40, level - 1, false, false, false));
     }
 
-    public static class WoodenClub implements InfusionAbility, BeAttackedAbility{
-        @Override
-        public void beAttacked(LivingEntity self, DamageSource source, EntityHurtEvent.DamageModifier modifier, float dmgAmount, int level) {
-            if(source instanceof ElementSourceInterface sourceInterface && sourceInterface.er$getSource() != null && sourceInterface.er$getSource().getCategory() == Element.Category.PYRO){
-                if(self.getMainHandItem().is(ErModItems.WOODEN_CLUB.get()))CustomData.update(DataComponents.CUSTOM_DATA, self.getMainHandItem(), tag -> tag.putInt("Pyro", 7));
-            }
-        }
-
-        @Override
-        public ElementSource getInfusion(ItemStack itemstack, Entity entity, int level) {
-            int restPyro = itemstack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("Pyro");
-            if(restPyro > 0) {
-                CustomData.update(DataComponents.CUSTOM_DATA, itemstack, tag -> tag.putInt("Pyro", restPyro - 1));
-                return new ElementSource(ElementRegistry.PYRO.get(), ResourceLocation.parse("er:infusion"), 1 + level * 0.2f, true);
-            }
-            return null;
-        }
+    public static ElementSource pyroContainerWeapon(ItemStack itemstack, Entity entity, int level){
+        AuraContainer container = itemstack.get(DataComponentsRegister.AURA_CONTAINER);
+        if(container == null) return null;
+        return container.getSingleContainer(Element.Category.PYRO).isEmpty() ? null : new ElementSource(ElementRegistry.PYRO.get(), ResourceLocation.parse("er:infusion"), 1 + level * 0.2f, true);
     }
 }

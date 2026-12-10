@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -57,12 +56,9 @@ public class HydroSamachurlSensor extends Sensor<HydroSamachurl> {
 
         // 没有自己的敌人时，尝试沿用友军的攻击目标
         for (LivingEntity ally : allies) {
-            if (ally instanceof Mob mobAlly) {
-                Optional<LivingEntity> adopted = mobAlly.getBrain().getMemoryInternal(MemoryModuleType.ATTACK_TARGET);
-                if (adopted != null && adopted.isPresent() && adopted.get().isAlive()) {
-                    mob.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, adopted.get());
-                    return;
-                }
+            if(ally instanceof Mob mob1 && mob1.getTarget() != null) {
+                mob.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, mob1.getTarget());
+                return;
             }
         }
 

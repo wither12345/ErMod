@@ -1,14 +1,31 @@
 package net.wither.er.elements;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.entity.Entity;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 
 public class ElementalAura {
     private float reduce_rate ;
     private float gauge;
     public int tick ;
     private Entity applier ;
+
+    public static final Codec<ElementalAura> CODEC = RecordCodecBuilder.create(instance ->
+            instance.group(
+                    Codec.FLOAT.fieldOf("gauge").forGetter(ElementalAura::getGauge),
+                    Codec.FLOAT.fieldOf("reduce_rate").forGetter(ElementalAura::getReduceRate),
+                    Codec.INT.fieldOf("tick").forGetter(aura -> aura.tick)
+            ).apply(instance, ElementalAura::new)
+    );
+
+    private ElementalAura(float gauge, float reduceRate, int tick){
+        this.gauge = gauge;
+        this.reduce_rate = reduceRate;
+        this.tick = tick;
+    }
 
     ElementalAura(ElementSource source , @Nullable Entity applier) {
         this.gauge = source.getGauge() ;
@@ -50,6 +67,10 @@ public class ElementalAura {
         this.reduce_rate = f;
     }
 
+    public float getReduceRate(){
+        return reduce_rate;
+    }
+
     public void addReduceRate(float f){
         this.reduce_rate += f;
     }
@@ -60,5 +81,19 @@ public class ElementalAura {
 
     public Entity getApplier() {
         return applier;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof ElementalAura that)) return false;
+        return Float.compare(that.gauge, gauge) == 0
+                && Float.compare(that.reduce_rate, reduce_rate) == 0
+                && tick == that.tick;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(gauge, reduce_rate, tick);
     }
 }

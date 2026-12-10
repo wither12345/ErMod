@@ -45,8 +45,8 @@ public class Electro extends Element{
     }
 
     @Override
-    public boolean shouldReact(AuraContainer container, @Nullable Entity applier) {
-        if(container.getOwner() instanceof BloomEntity bloom){
+    public boolean shouldReact(IAuraContainerOwner owner, @Nullable Entity applier) {
+        if(owner instanceof BloomEntity bloom){
             if (bloom.level() instanceof ServerLevel _level) {
                 Hyperbloom hyperbloom = ErModEntities.HYPERBLOOM.get().spawn(_level, bloom.getOnPos().above(2), MobSpawnType.MOB_SUMMONED);
                 if(hyperbloom != null && applier != null) {
@@ -57,28 +57,30 @@ public class Electro extends Element{
             bloom.discard();
             return false ;
         }
-        return super.shouldReact(container,applier) ;
+        return super.shouldReact(owner,applier) ;
     }
 
     @Override
-    public void tick(AuraContainer container, ElementalAura aura, LevelAccessor accessor, double x, double y, double z, boolean naturalReduction) {
-        super.tick(container, aura, accessor, x, y, z, naturalReduction);
+    public void tick(IAuraContainerOwner owner, ElementalAura aura, boolean naturalReduction) {
+        super.tick(owner, aura, naturalReduction);
+        LevelAccessor accessor = owner.er$getLevel();
 
-        if(!container.getAura().get(Category.HYDRO.getId()).isEmpty()){
-            if(container.getOwner() instanceof LivingEntity entity && entity.getPersistentData().getInt("Electro_Charged_Cd") <= 0){
-                final Vec3 _center = new Vec3(x, y, z);
+
+        if(!owner.er$getAuraContainer().getSingleContainer(Category.HYDRO).isEmpty()){
+            if(owner instanceof LivingEntity entity && entity.getPersistentData().getInt("Electro_Charged_Cd") <= 0){
+                final Vec3 _center = owner.er$getPosition();
                 LivingEntity attacker = entity.getLastAttacker();
 
-                float gauge = (float) Math.min(Math.min(aura.getGauge(),container.getAura().get(Category.HYDRO.getId()).getGauge()),0.4);
-                if(container.getAura().get(Category.HYDRO.getId()).reduceAll(gauge))
-                    container.update();
+                float gauge = (float) Math.min(Math.min(aura.getGauge(), owner.er$getAuraContainer().getSingleContainer(Category.HYDRO).getGauge()),0.4);
+                if(owner.er$getAuraContainer().getSingleContainer(Category.HYDRO).reduceAll(gauge))
+                    owner.er$update();
                 if(aura.reduce(gauge)){
-                    container.update();
+                    owner.er$update();
                 }
                 entity.getPersistentData().putInt("Electro_Charged_Cd", 20);
 
-                List<LunarChargedCloud> clouds = accessor.getEntitiesOfClass(LunarChargedCloud.class, new AABB(_center, _center).inflate(20 / 2d), e -> true);
-                if(accessor instanceof ServerLevel level && !clouds.isEmpty()) {
+                List<LunarChargedCloud> clouds = owner.er$getLevel().getEntitiesOfClass(LunarChargedCloud.class, new AABB(_center, _center).inflate(20 / 2d), e -> true);
+                if(owner.er$getLevel() instanceof ServerLevel level && !clouds.isEmpty()) {
                     LunarChargedCloud cloud = clouds.getFirst();
                     ArcEntity entityToSpawn = ErModEntities.ARC.get().spawn(level, cloud.getOnPos(), MobSpawnType.MOB_SUMMONED);
                     if (entityToSpawn != null) {
@@ -101,7 +103,7 @@ public class Electro extends Element{
                             && entityiterator.getPersistentData().getInt("Electro_Charged_Cd") <= 0) {
                         entityiterator.getPersistentData().putInt("Electro_Charged_Cd", 10);
                         if (accessor instanceof ServerLevel _level) {
-                            ArcEntity entityToSpawn = ErModEntities.ARC.get().spawn(_level, BlockPos.containing(x, y + entity.getBbHeight() * 0.7, z), MobSpawnType.MOB_SUMMONED);
+                            ArcEntity entityToSpawn = ErModEntities.ARC.get().spawn(_level, BlockPos.containing(owner.er$getPosition().add(0, 0.7, 0)), MobSpawnType.MOB_SUMMONED);
                             if (entityToSpawn != null) {
                                 entityToSpawn.setActiveTarget(entityiterator.getId());
                                 entityToSpawn.setSource(attacker);
@@ -133,7 +135,7 @@ public class Electro extends Element{
             for (LivingEntity living : newfound) {
                 if (EntityHurtEvent.shouldHurt(attacker, living) && living.getPersistentData().getInt("Electro_Charged_Cd") <= 0 &&
                         living instanceof IAuraContainerOwner containerInterface &&
-                        containerInterface.er$getAuraContainer().getAura().get(Category.HYDRO.getId()).getGauge() > 0
+                        containerInterface.er$getAuraContainer().getSingleContainer(Category.HYDRO).getGauge() > 0
                 ) {
                     living.getPersistentData().putInt("Electro_Charged_Cd", 10);
                     if (world instanceof ServerLevel _level) {
@@ -144,8 +146,8 @@ public class Electro extends Element{
                         entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
                         }
                     }
-                    if (containerInterface.er$getAuraContainer().getAura().get(Category.HYDRO.getId()).reduceAll(Math.min(0.4f, containerInterface.er$getAuraContainer().getAura().get(Category.HYDRO.getId()).getGauge())))
-                        containerInterface.er$getAuraContainer().update();
+                    if (containerInterface.er$getAuraContainer().getSingleContainer(Category.HYDRO).reduceAll(Math.min(0.4f, containerInterface.er$getAuraContainer().getSingleContainer(Category.HYDRO).getGauge())))
+                        containerInterface.er$update();
                 }
             }
 

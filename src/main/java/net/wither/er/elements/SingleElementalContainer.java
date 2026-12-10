@@ -1,31 +1,52 @@
 package net.wither.er.elements;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.mcreator.er.EntityHurtEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.LevelAccessor;
 import net.wither.er.api.EventListener;
-import net.wither.er.item.artifact_effect.ArtifactEffect;
 import net.wither.er.entity.IErEntity;
 import net.wither.er.init.DataComponentsRegister;
 import net.wither.er.init.ElementRegistry;
+import net.wither.er.item.artifact_effect.ArtifactEffect;
 import net.wither.er.item.data.ability.ReactionAbility;
 import net.wither.er.item.data.weapon.WeaponRefinement;
 
 import javax.annotation.Nullable;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class SingleElementalContainer {
     private final Element.Category category ;
     private final Map<Element,ElementalAura> auras ;
     private final Map<ResourceLocation, AuraContainer.AuraCooldown> cooldownMap = new HashMap<>() ;
     private boolean naturalReduction = true ;
+
+    public static final Codec<SingleElementalContainer> CODEC = RecordCodecBuilder.create(instance ->
+            instance.group(
+                    Element.Category.CODEC.fieldOf("category").forGetter(SingleElementalContainer::getCategory),
+                    Codec.unboundedMap(AuraContainer.ELEMENT_CODEC, ElementalAura.CODEC).fieldOf("auras").forGetter(SingleElementalContainer::getAuras),
+                    Codec.BOOL.fieldOf("natural_reduction").forGetter(SingleElementalContainer::isNaturalReduction)
+            ).apply(instance, SingleElementalContainer::create)
+    );
+
+    private static SingleElementalContainer create(Element.Category category, Map<Element, ElementalAura> auras, boolean naturalReduction){
+        SingleElementalContainer container = new SingleElementalContainer(category);
+        container.auras.putAll(auras);
+        container.naturalReduction = naturalReduction;
+        return container;
+    }
+
+    public Map<Element, ElementalAura> getAuras() {
+        return auras;
+    }
+
+    public boolean isNaturalReduction() {
+        return naturalReduction;
+    }
 
     public SingleElementalContainer(Element.Category category) {
         this.category = category;
@@ -46,8 +67,7 @@ public class SingleElementalContainer {
         return auras.containsKey(element) ;
     }
 
-    public void reactBy(AuraContainer container ,ElementSource source, @Nullable EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier){
-
+    public void reactBy(IAuraContainerOwner owner ,ElementSource source, @Nullable EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier){
         float gauge_reducing = 0;
         for(Map.Entry<Element, ElementalAura> auraEntry : auras.entrySet()){
             Element ele = auraEntry.getKey();
@@ -56,40 +76,41 @@ public class SingleElementalContainer {
                     Object2IntMap<Holder<ArtifactEffect>> map = erEntity.er$getEffectMap();
                     for(Object2IntMap.Entry<Holder<ArtifactEffect>> effect : map.object2IntEntrySet()){
                         if(effect.getKey().value() instanceof ReactionAbility reactionAbility){
-                            reactionAbility.onReaction(container, source, this.category, damageModifier, applier, effect.getIntValue());
+                            reactionAbility.onReaction(owner, source, this.category, damageModifier, applier, effect.getIntValue());
                         }
                     }
                 }
                 if(applier instanceof LivingEntity living){
                     WeaponRefinement refinement = living.getMainHandItem().get(DataComponentsRegister.WEAPON_REFINEMENT.get());
                     if(refinement != null && refinement.getAbility() instanceof ReactionAbility reactionAbility)
-                        reactionAbility.onReaction(container, source, this.category, damageModifier, applier, refinement.refineLevel());
+                        reactionAbility.onReaction(owner, source, this.category, damageModifier, applier, refinement.refineLevel());
                 }
 
-                gauge_reducing = Math.max(gauge_reducing, ele.reactWith(container, auraEntry.getValue(), source, damageModifier, applier));
+                gauge_reducing = Math.max(gauge_reducing, ele.reactWith(owner, auraEntry.getValue(), source, damageModifier, applier));
 
-                EventListener.onReactionPost(container, source, this, damageModifier, applier);
+                EventListener.onReactionPost(owner, source, this, damageModifier, applier);
             }
         }
         source.reduce(gauge_reducing);
     }
 
 
-    public void tick(AuraContainer container, LevelAccessor accessor , double x , double y , double z) {
+    public boolean tick(IAuraContainerOwner owner) {
         cooldownMap.values().removeIf(cooldown -> cooldown.time-- <= 0);
         Iterator<Map.Entry<Element, ElementalAura>> iterator = auras.entrySet().iterator();
         while (iterator.hasNext()) {
             Map.Entry<Element, ElementalAura> ele = iterator.next();
             ElementalAura aura = ele.getValue();
             if (aura.getGauge() > 0) {
-                ele.getKey().tick(container, aura, accessor, x, y, z ,this.naturalReduction);
+                ele.getKey().tick(owner, aura, this.naturalReduction);
             }
             if (aura.getGauge() <= 0) {
                 iterator.remove();
-                ele.getKey().end(container);
-                container.update();
+                ele.getKey().end(owner);
+                owner.er$update();
             }
         }
+        return !this.isEmpty();
     }
 
     public void addAura(ElementSource source, @Nullable Entity applier){
@@ -234,7 +255,7 @@ public class SingleElementalContainer {
     public int update(int elements){
         for(Map.Entry<Element,ElementalAura> entry : auras.entrySet()){
             if(entry.getKey().getRenderId() != null){
-                int index = entry.getKey().getRenderId().getId();
+                int index = entry.getKey().getRenderId().ordinal();
                 int value = (elements >> (index << 1)) & 3 ;
                 int pos = 3 << (index << 1) ;
 
@@ -247,14 +268,14 @@ public class SingleElementalContainer {
                 }
 
                 if(entry.getKey() == ElementRegistry.FROZEN.get()){
-                    elements |= (3 << (Element.RenderId.CRYO.getId() << 1)) ;
+                    elements |= (3 << (Element.RenderId.CRYO.ordinal() << 1)) ;
                 }
                 if(entry.getKey() == ElementRegistry.QUICKEN.get()){
-                    elements |= (3 << (Element.RenderId.DENDRO.getId() << 1)) ;
+                    elements |= (3 << (Element.RenderId.DENDRO.ordinal() << 1)) ;
                 }
                 if(entry.getKey() == ElementRegistry.BURNING.get()){
-                    elements |= (3 << (Element.RenderId.DENDRO.getId() << 1)) ;
-                    elements |= (3 << (Element.RenderId.PYRO.getId() << 1)) ;
+                    elements |= (3 << (Element.RenderId.DENDRO.ordinal() << 1)) ;
+                    elements |= (3 << (Element.RenderId.PYRO.ordinal() << 1)) ;
                 }
             }
         }
@@ -263,5 +284,19 @@ public class SingleElementalContainer {
 
     public void remove(Element element) {
         this.auras.remove(element);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof SingleElementalContainer that)) return false;
+        return this.naturalReduction == that.naturalReduction
+                && this.category == that.category
+                && this.auras.equals(that.auras);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.category, this.auras, this.naturalReduction);
     }
 }

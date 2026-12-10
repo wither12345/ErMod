@@ -131,13 +131,13 @@ public class TravelerTornadoEntity extends Monster implements OwnableEntity {
                         int absorb = 0;
                         for (Entity entity : this.level().getEntitiesOfClass(Entity.class, this.getBoundingBox().inflate(3), e -> true)) {
                             if (entity instanceof IAuraContainerOwner auraOwner) {
-                                if (!auraOwner.er$getAuraContainer().getAura().get(Element.Category.ELECTRO.getId()).isEmpty())
+                                if (!auraOwner.er$getAuraContainer().getSingleContainer(Element.Category.ELECTRO).isEmpty())
                                     absorb = Math.max(absorb, 1);
-                                if (!auraOwner.er$getAuraContainer().getAura().get(Element.Category.HYDRO.getId()).isEmpty())
+                                if (!auraOwner.er$getAuraContainer().getSingleContainer(Element.Category.HYDRO).isEmpty())
                                     absorb = Math.max(absorb, 2);
-                                if (!auraOwner.er$getAuraContainer().getAura().get(Element.Category.PYRO.getId()).isEmpty())
+                                if (!auraOwner.er$getAuraContainer().getSingleContainer(Element.Category.PYRO).isEmpty())
                                     absorb = Math.max(absorb, 3);
-                                if (!auraOwner.er$getAuraContainer().getAura().get(Element.Category.CRYO.getId()).isEmpty())
+                                if (!auraOwner.er$getAuraContainer().getSingleContainer(Element.Category.CRYO).isEmpty())
                                     absorb = 4;
                             }
                         }

@@ -532,6 +532,7 @@
   "item.er.lightning_prism_upgrade": "雷光棱镜升级",
   "entity.er.electro_hypostasis_cube": "无相之雷",
   "entity.er.hydro_samachurl": "水丘丘萨满",
+  "entity.er.blazing_axe_mitachurl": "火斧丘丘暴徒",
   "entity.er.treasure_hoarders_scout": "盗宝团·斥候",
   "item.er.treasure_hoarders_scout_spawn_egg": "盗宝团·斥候刷怪蛋",
   "block.er.boss_spawner": "Boss生成器",
@@ -617,6 +618,7 @@
   "item.er.sealed_scroll": "封魔绘卷",
   "item.er.forbidden_curse_scroll": "禁咒绘卷",
   "item.er.hydro_samachurl_spawn_egg": "水丘丘萨满刷怪蛋",
+  "item.er.blazing_axe_mitachurl_spawn_egg": "火斧丘丘暴徒刷怪蛋",
   "lore.constellation.er.memory_of_roving_gales.1": "回转的怒风",
   "lore.constellation.er.memory_of_roving_gales.2": "革新的旋风",
   "lore.constellation.er.memory_of_roving_gales.3": "天地的刚风",
@@ -635,5 +637,9 @@
   "er.lore.disorder": "地脉异常",
   "er.lore.outcrop.attribute": "敌人%s提升%s",
   "er.lore.outcrop.enchanter": "敌人被赋予%s附魔",
-  "item.er.leyline_shovel": "地脉锹"
+  "item.er.leyline_shovel": "地脉锹",
+  "item.er.great_axe": "巨斧",
+  "item.er.heavy_horn": "沉重号角",
+  "item.er.black_bronze_horn": "黑铜号角",
+  "item.er.black_crystal_horn": "黑晶号角"
 }

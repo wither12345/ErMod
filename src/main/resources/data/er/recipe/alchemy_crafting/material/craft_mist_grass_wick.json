@@ -1,0 +1,14 @@
+{
+  "type": "er:alchemy_crafting",
+  "ingredients": [
+    {
+      "id": "er:mist_grass",
+      "count": 3
+    }
+  ],
+  "output": {
+    "id": "er:mist_grass_wick",
+    "count": 1
+  },
+  "mora": 125
+}

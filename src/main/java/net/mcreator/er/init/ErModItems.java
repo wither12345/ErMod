@@ -12,6 +12,7 @@ import net.wither.er.item.fortuna.EmptyFortuna;
 import net.wither.er.item.data.weapon.WeaponRefinement;
 import net.wither.er.item.data.weapon.WeaponLevelData;
 import net.wither.er.item.data.weapon.WeaponAttributeData;
+import net.wither.er.item.data.ItemAuraContainer;
 import net.wither.er.item.data.DelusionData;
 import net.wither.er.item.artifact_effect.ArtifactEffectRegistry;
 import net.wither.er.item.*;
@@ -33,7 +34,6 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.api.distmarker.Dist;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.resources.ResourceLocation;
@@ -166,16 +166,16 @@ public class ErModItems {
 	public static final DeferredItem<Item> WANDERERS_ADVICE = REGISTRY.register("wanderers_advice", () -> new ExperienceBook(new Item.Properties(), 40));
 	public static final DeferredItem<Item> ADVENTURES_EXPERIENCE = REGISTRY.register("adventurers_experience", () -> new ExperienceBook(new Item.Properties(), 200));
 	public static final DeferredItem<Item> HEROS_WIT = REGISTRY.register("heros_wit", () -> new ExperienceBook(new Item.Properties().rarity(Rarity.UNCOMMON), 800));
-	public static final DeferredItem<Item> LIZARD_TAIL = REGISTRY.register("lizard_tail", () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> FROG = REGISTRY.register("frog", () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> LIZARD_TAIL = REGISTRY.register("lizard_tail", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> FROG = REGISTRY.register("frog", ErModItems::SimpeItem);
 	public static final DeferredItem<Item> ENCHANTED_MYSTIC_ENHANCEMENT_ORE = REGISTRY.register("enchanted_mystic_enhancement_ore", () -> new Item(new Item.Properties().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
 	public static final DeferredItem<Item> LUCKY_DOGS_CLOVER = REGISTRY.register("lucky_dogs_clover", () -> new Artifact(ArtifactSlot.FLOWER_OF_LIFE, ArtifactEffectRegistry.LUCKY_DOG));
 	public static final DeferredItem<Item> LUCKY_DOGS_EAGLE_FEATHER = REGISTRY.register("lucky_dogs_eagle_feather", () -> new Artifact(ArtifactSlot.PLUME_OF_DEATH, ArtifactEffectRegistry.LUCKY_DOG));
 	public static final DeferredItem<Item> LUCKY_DOGS_HOURGLASS = REGISTRY.register("lucky_dogs_hourglass", () -> new Artifact(ArtifactSlot.SAND_OF_EON, ArtifactEffectRegistry.LUCKY_DOG));
 	public static final DeferredItem<Item> LUCKY_DOGS_GOBLET = REGISTRY.register("lucky_dogs_goblet", () -> new Artifact(ArtifactSlot.GOBLET_OF_EONOTHEM, ArtifactEffectRegistry.LUCKY_DOG));
 	public static final DeferredItem<Item> LUCKY_DOGS_SILVER_CIRCLET = REGISTRY.register("lucky_dogs_silver_circlet", () -> new Artifact(ArtifactSlot.CIRCLET_OF_LOGOS, ArtifactEffectRegistry.LUCKY_DOG));
-	public static final DeferredItem<Item> SANCTIFYING_UNCTION = REGISTRY.register("sanctifying_unction", () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> SANCTIFYING_ESSENCE = REGISTRY.register("sanctifying_essence", () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> SANCTIFYING_UNCTION = REGISTRY.register("sanctifying_unction", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> SANCTIFYING_ESSENCE = REGISTRY.register("sanctifying_essence", ErModItems::SimpeItem);
 	public static final DeferredItem<Item> ELECTRO_SLIME_SPAWN_EGG = REGISTRY.register("electro_slime_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.ELECTRO_SLIME, 0x9933ff, 0x6600cc, new Item.Properties()));
 	public static final DeferredItem<Item> PYRO_SLIME_SPAWN_EGG = REGISTRY.register("pyro_slime_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.PYRO_SLIME, 0xff6600, 0xcc0000, new Item.Properties()));
 	public static final DeferredItem<Item> GEO_SLIME_SPAWN_EGG = REGISTRY.register("geo_slime_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.GEO_SLIME, 0xcc9900, 0x996600, new Item.Properties()));
@@ -188,9 +188,9 @@ public class ErModItems {
 	public static final DeferredItem<Item> ADVENTURERS_POCKET_WATCH = REGISTRY.register("adventurers_pocket_watch", () -> new Artifact(ArtifactSlot.SAND_OF_EON, ArtifactEffectRegistry.ADVENTURER));
 	public static final DeferredItem<Item> ADVENTURERS_GOLDEN_GOBLET = REGISTRY.register("adventurers_golden_goblet", () -> new Artifact(ArtifactSlot.GOBLET_OF_EONOTHEM, ArtifactEffectRegistry.ADVENTURER));
 	public static final DeferredItem<Item> ADVENTURERS_BANDANA = REGISTRY.register("adventurers_bandana", () -> new Artifact(ArtifactSlot.CIRCLET_OF_LOGOS, ArtifactEffectRegistry.ADVENTURER));
-	public static final DeferredItem<Item> SLIME_CONDENSATE = REGISTRY.register("slime_condensate", () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> SLIME_SECRETIONS = REGISTRY.register("slime_secretions", () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> SLIME_CONCENTRATE = REGISTRY.register("slime_concentrate", () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> SLIME_CONDENSATE = REGISTRY.register("slime_condensate", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> SLIME_SECRETIONS = REGISTRY.register("slime_secretions", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> SLIME_CONCENTRATE = REGISTRY.register("slime_concentrate", ErModItems::SimpeItem);
 	public static final DeferredItem<Item> TRAVELING_DOCTORS_SILVER_LOTUS = REGISTRY.register("traveling_doctors_silver_lotus", () -> new Artifact(ArtifactSlot.FLOWER_OF_LIFE, ArtifactEffectRegistry.TRAVELING_DOCTOR));
 	public static final DeferredItem<Item> TRAVELING_DOCTORS_OWL_FEATHER = REGISTRY.register("traveling_doctors_owl_feather", () -> new Artifact(ArtifactSlot.PLUME_OF_DEATH, ArtifactEffectRegistry.TRAVELING_DOCTOR));
 	public static final DeferredItem<Item> TRAVELING_DOCTORS_POCKET_WATCH = REGISTRY.register("traveling_doctors_pocket_watch", () -> new Artifact(ArtifactSlot.SAND_OF_EON, ArtifactEffectRegistry.TRAVELING_DOCTOR));
@@ -229,8 +229,10 @@ public class ErModItems {
 	public static final DeferredItem<Item> HYDRO_SWORD = REGISTRY.register("hydro_sword", () -> new SwordItem(ElementalTiers.HYDRO,
 			new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.HYDRO_INFUSION)).attributes(SwordItem.createAttributes(ElementalTiers.HYDRO, 5f, -2.4f))));
 	public static final DeferredItem<Item> WOODEN_CLUB = REGISTRY.register("wooden_club",
-			() -> new SwordItem(Tiers.WOOD, new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.WOODEN_CLUB)).attributes(SwordItem.createAttributes(Tiers.WOOD, 5f, -2.4f))));
+			() -> new SwordItem(Tiers.WOOD, new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.PYRO_CONTAINER)).attributes(SwordItem.createAttributes(Tiers.WOOD, 5f, -2.4f))));
 	public static final DeferredItem<Item> KNIFE = REGISTRY.register("knife", KnifeItem::new);
+	public static final DeferredItem<Item> GREAT_AXE = REGISTRY.register("great_axe", () -> new AxeItem(ErTiers.STAR_3,
+			new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.PYRO_CONTAINER)).attributes(AxeItem.createAttributes(ErTiers.STAR_3, 6f, -3.4f))));
 	//-normal sword
 	public static final DeferredItem<Item> DULL_BLADE = REGISTRY.register("dull_blade", () -> new SwordItem(ErTiers.STAR_1, new Item.Properties().attributes(SwordItem.createAttributes(ErTiers.STAR_1, 3f, -2.4f))));
 	public static final DeferredItem<Item> SILVER_SWORD = REGISTRY.register("silver_sword", () -> new SwordItem(ErTiers.STAR_2, new Item.Properties().attributes(SwordItem.createAttributes(ErTiers.STAR_2, 3f, -2.4f))));
@@ -313,15 +315,15 @@ public class ErModItems {
 	public static final DeferredItem<Item> GAMBLERS_POCKET_WATCH = REGISTRY.register("gamblers_pocket_watch", () -> new Artifact(ArtifactSlot.SAND_OF_EON, ArtifactEffectRegistry.GAMBLER));
 	public static final DeferredItem<Item> GAMBLERS_DICE_CUP = REGISTRY.register("gamblers_dice_cup", () -> new Artifact(ArtifactSlot.GOBLET_OF_EONOTHEM, ArtifactEffectRegistry.GAMBLER));
 	public static final DeferredItem<Item> GAMBLERS_EARRINGS = REGISTRY.register("gamblers_earrings", () -> new Artifact(ArtifactSlot.CIRCLET_OF_LOGOS, ArtifactEffectRegistry.GAMBLER));
-	public static final DeferredItem<Item> FRAGILE_RESIN = REGISTRY.register("fragile_resin", () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> ORIGINAL_RESIN = REGISTRY.register("original_resin", () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> FRAGILE_RESIN = REGISTRY.register("fragile_resin", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> ORIGINAL_RESIN = REGISTRY.register("original_resin", ErModItems::SimpeItem);
 	public static final DeferredItem<Item> INSTRUCTORS_BROOCH = REGISTRY.register("instructors_brooch", () -> new Artifact(ArtifactSlot.FLOWER_OF_LIFE, ArtifactEffectRegistry.INSTRUCTOR));
 	public static final DeferredItem<Item> INSTRUCTORS_FEATHER_ACCESSORY = REGISTRY.register("instructors_feather_accessory", () -> new Artifact(ArtifactSlot.PLUME_OF_DEATH, ArtifactEffectRegistry.INSTRUCTOR));
 	public static final DeferredItem<Item> INSTRUCTORS_POCKET_WATCH = REGISTRY.register("instructors_pocket_watch", () -> new Artifact(ArtifactSlot.SAND_OF_EON, ArtifactEffectRegistry.INSTRUCTOR));
 	public static final DeferredItem<Item> INSTRUCTORS_TEA_CUP = REGISTRY.register("instructors_tea_cup", () -> new Artifact(ArtifactSlot.GOBLET_OF_EONOTHEM, ArtifactEffectRegistry.INSTRUCTOR));
 	public static final DeferredItem<Item> INSTRUCTORS_CAP = REGISTRY.register("instructors_cap", () -> new Artifact(ArtifactSlot.CIRCLET_OF_LOGOS, ArtifactEffectRegistry.INSTRUCTOR));
 	public static final DeferredItem<Item> LINK_MECHANISM = REGISTRY.register("link_mechanism", LinkMechanismItem::new);
-	public static final DeferredItem<Item> PRIME_ICE_RESOURCE = REGISTRY.register("prime_ice_resource", () -> new Item(new Item.Properties()));
+	public static final DeferredItem<Item> PRIME_ICE_RESOURCE = REGISTRY.register("prime_ice_resource", ErModItems::SimpeItem);
 	public static final DeferredItem<Item> STORAGE_DEVICE = REGISTRY.register("storage_device", StorageDeviceItem::new);
 	public static final DeferredItem<Item> AMBIENT_BOLLARD = block(ErModBlocks.AMBIENT_BOLLARD);
 	public static final DeferredItem<Item> MEDAL_OF_THE_BRAVE = REGISTRY.register("medal_of_the_brave", () -> new Artifact(ArtifactSlot.FLOWER_OF_LIFE, ArtifactEffectRegistry.BRAVE_HEART));
@@ -365,6 +367,10 @@ public class ErModItems {
 	public static final DeferredItem<Item> FORBIDDEN_CURSE_SCROLL = REGISTRY.register("forbidden_curse_scroll", ErModItems::SimpeItem);
 	public static final DeferredItem<Item> HYDRO_SAMACHURL_SPAWN_EGG = REGISTRY.register("hydro_samachurl_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.HYDRO_SAMACHURL, 0xffffff, 0xffffff, new Item.Properties()));
 	public static final DeferredItem<Item> TREASURE_HOARDERS_SPAWN_SPAWN_EGG = REGISTRY.register("treasure_hoarders_scout_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.TREASURE_HOARDERS_SCOUT, 0xffffff, 0xffffff, new Item.Properties()));
+	public static final DeferredItem<Item> BLAZING_AXE_MITACHURL_SPAWN_EGG = REGISTRY.register("blazing_axe_mitachurl_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.BLAZING_AXE_MITACHURL, 0xffffff, 0xffffff, new Item.Properties()));
+	public static final DeferredItem<Item> HEAVY_HORN = REGISTRY.register("heavy_horn", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> BLACK_BRONZE_HORN = REGISTRY.register("black_bronze_horn", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> BLACK_CRYSTAL_HORN = REGISTRY.register("black_crystal_horn", ErModItems::SimpeItem);
 
 	@EventBusSubscriber(value = Dist.CLIENT)
 	public static class BowItemsClientSideHandler {
@@ -382,6 +388,8 @@ public class ErModItems {
 			registerWeapon(SKYRIDER_SWORD.get());
 			registerWeapon(FILLET_BLADE.get());
 			registerWeapon(HARBINGER_OF_DAWN.get());
+			ItemProperties.register(GREAT_AXE.get(), ResourceLocation.parse("er:aura"), ItemAuraContainer::checkItem);
+			ItemProperties.register(WOODEN_CLUB.get(), ResourceLocation.parse("er:aura"), ItemAuraContainer::checkItem);
 			registerVision(UNOWNED_VISION.get());
 			registerVision(PYRO_VISION.get());
 			registerVision(CRYO_VISION.get());
@@ -400,7 +408,6 @@ public class ErModItems {
 			registerVision(DENDRO_DELUSION.get());
 			registerVision(ELECTRO_DELUSION.get());
 			registerVision(ANEMO_DELUSION.get());
-			ItemProperties.register(WOODEN_CLUB.get(), ResourceLocation.parse("er:wooden_club_pyro"), (item, level, living, itemEntityId) -> item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("Pyro"));
 		}
 
 		private static void registerVision(Item vision) {

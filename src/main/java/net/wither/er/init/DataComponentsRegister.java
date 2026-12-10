@@ -7,11 +7,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.wither.er.elements.AuraContainer;
 import net.wither.er.item.Vision;
-import net.wither.er.item.data.DelusionData;
-import net.wither.er.item.data.ErFoodData;
-import net.wither.er.item.data.FortunaData;
-import net.wither.er.item.data.NREData;
+import net.wither.er.item.data.*;
 import net.wither.er.item.data.artifactdata.ArtifactData;
 import net.wither.er.item.data.artifactdata.MainAffix;
 import net.wither.er.item.data.artifactdata.MinorAffix;
@@ -93,5 +91,16 @@ public class DataComponentsRegister {
             builder -> builder
                     .persistent(FortunaData.CODEC)
                     .networkSynchronized(FortunaData.STREAM_CODEC)
+    );
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<AuraContainer>> AURA_CONTAINER = REGISTRAR.registerComponentType(
+            "aura_container",
+            builder -> builder
+                    .persistent(AuraContainer.CODEC)
+    );
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> AURA_ELEMENTS = REGISTRAR.registerComponentType(
+            "aura_elements",
+            builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.INT)
     );
 }

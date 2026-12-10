@@ -33,7 +33,7 @@ public class Anemo extends Element{
         return Category.ANEMO;
     }
 
-    protected static float swirl(AuraContainer auraContainer,
+    protected static float swirl(IAuraContainerOwner auraContainer,
                                  Element self,
                                  ElementalAura boundAura,
                                  ElementSource source,
@@ -42,8 +42,8 @@ public class Anemo extends Element{
     {
         Category category = self.getCategory();
         float gauge = reacting(source, boundAura , 0.5f) ;
-        Vec3 pos = auraContainer.getPosition();
-        Level level = auraContainer.getLevel();
+        Vec3 pos = auraContainer.er$getPosition();
+        Level level = auraContainer.er$getLevel();
         if (level instanceof ServerLevel _level)
             _level.sendParticles(getParticle(category), (pos.x - 1.5), pos.y + 1, (pos.z - 1.5), 8, 1.5, 0, 1.5, 0);
 
@@ -53,7 +53,7 @@ public class Anemo extends Element{
         }
 
         Holder<DamageType> typeHolder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(SWIRL);
-        ReactionDisplay.trigger(Reaction.SWIRL, auraContainer.getOwner(), Category.ANEMO, RenderDamageAmount.Display.NORMAL);
+        ReactionDisplay.trigger(Reaction.SWIRL, auraContainer, Category.ANEMO, RenderDamageAmount.Display.NORMAL);
 
         level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(3)).stream()
                 .filter(e -> EntityHurtEvent.shouldHurt(applier, e))

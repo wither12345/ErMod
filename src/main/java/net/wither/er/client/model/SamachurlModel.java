@@ -87,7 +87,7 @@ public class SamachurlModel<T extends Samachurl> extends HumanoidModel<T> {
         switch (entity.getAction()){
             case CONJURE_CONSTANT -> {
                 animationCheck(entity, ageInTicks, entity.getAction());
-                float t = (int) (ageInTicks - entity.startTick);
+                float t = ageInTicks - entity.startTick;
                 float s = Math.min(1, t / 5);
                 this.rightArm.xRot = -ROT_90;
                 this.leftArm.xRot = -ROT_90;
@@ -176,16 +176,6 @@ public class SamachurlModel<T extends Samachurl> extends HumanoidModel<T> {
     @Override
     public void renderToBuffer(@NotNull PoseStack poseStack, @NotNull VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int rgb) {
         this.root.render(poseStack, vertexConsumer, packedLight, packedOverlay, rgb);
-        /*
-        this.head.render(poseStack, vertexConsumer, packedLight, packedOverlay, rgb);
-        this.body.render(poseStack, vertexConsumer, packedLight, packedOverlay, rgb);
-        this.hat.render(poseStack, vertexConsumer, packedLight, packedOverlay, rgb);
-        this.leftLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, rgb);
-        this.rightLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, rgb);
-        this.leftArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, rgb);
-        this.rightArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, rgb);
-
-         */
     }
 
 }

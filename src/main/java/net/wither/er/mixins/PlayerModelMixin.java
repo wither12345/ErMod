@@ -1,7 +1,6 @@
 package net.wither.er.mixins;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.wither.er.item.fortuna.StellaFortuna;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -16,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.wither.er.client.model.IHumanoidModel;
 import net.wither.er.entity.IAnimation;
+import net.wither.er.item.fortuna.StellaFortuna;
 import net.wither.er.network.ErCombatVariables;
 import net.wither.er.network.ErItemVariables;
 import org.jetbrains.annotations.NotNull;

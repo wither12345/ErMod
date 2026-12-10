@@ -19,6 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -36,10 +37,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.wither.er.client.renderer.damge.RenderDamageAmount;
 import net.wither.er.combat.DamageModifierInterface;
-import net.wither.er.elements.Element;
-import net.wither.er.elements.ElementSource;
-import net.wither.er.elements.ElementSourceInterface;
-import net.wither.er.elements.IAuraContainerOwner;
+import net.wither.er.elements.*;
 import net.wither.er.entity.IErEntity;
 import net.wither.er.entity.slimes.DendroSlime;
 import net.wither.er.init.AdvancementTriggerRegister;
@@ -50,6 +48,7 @@ import net.wither.er.item.Vision;
 import net.wither.er.item.artifact_effect.ArtifactEffect;
 import net.wither.er.item.data.DelusionData;
 import net.wither.er.item.data.FortunaData;
+import net.wither.er.item.data.ItemAuraContainer;
 import net.wither.er.item.data.ability.BeAttackedAbility;
 import net.wither.er.item.data.ability.DamageAbility;
 import net.wither.er.item.data.ability.InfusionAbility;
@@ -59,7 +58,6 @@ import net.wither.er.network.DamageDisplayMessage;
 import net.wither.er.network.ErItemVariables;
 import net.wither.er.network.MuteShakeData;
 import net.wither.er.shield.ShieldStack;
-import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -87,6 +85,7 @@ public class EntityHurtEvent {
     private static final TagKey<DamageType> LUNAR = TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse("er:lunar")) ;
 	private static final TagKey<DamageType> NORMAL_ATTACK = TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse("er:normal_attack")) ;
 
+
     /**
      * 实体受到伤害的核心处理入口（伤害计算前触发）。
      * <p>
@@ -113,54 +112,30 @@ public class EntityHurtEvent {
 			return;
 		DamageSource damagesource = event.getSource();
 		LivingEntity entity = event.getEntity();
-		Entity sourceentity = event.getSource().getEntity();
+		Entity sourceentity = damagesource.getEntity();
         float amount = event.getAmount();
 		modifyDamageSource(damagesource, entity) ;
         modifyReaction(damagesource);
 
 		if(damagesource instanceof DamageModifierInterface modifierInterface && damagesource instanceof ElementSourceInterface elementSourceInterface && entity instanceof IAuraContainerOwner auraOwner) {
             DamageModifier modifier = modifierInterface.er$getModifier();
-            if(sourceentity instanceof IErEntity erEntity){
-                Object2IntMap<Holder<ArtifactEffect>> map = erEntity.er$getEffectMap();
-                for(Object2IntMap.Entry<Holder<ArtifactEffect>> effect : map.object2IntEntrySet()){
-                    if(effect.getKey().value() instanceof DamageAbility damageAbility){
-                        damageAbility.onHurt(damagesource, entity, modifier, effect.getIntValue());
-                    }
-                }
-            }
-            if(sourceentity instanceof LivingEntity living) {
-                WeaponRefinement refinement = living.getMainHandItem().get(DataComponentsRegister.WEAPON_REFINEMENT.get());
-                if (refinement != null && refinement.getAbility() instanceof DamageAbility damageAbility)
-                    damageAbility.onHurt(damagesource, entity, modifier, refinement.refineLevel());
-            }
+
+            handleArtifactWeaponAttack(damagesource, entity, modifier);
 
             double elemental_mastery = 0 ;
 			if (sourceentity instanceof LivingEntity living && living.getAttribute(ErModAttributes.ELEMENTAL_MASTERY) != null)
 				elemental_mastery = living.getAttributeValue(ErModAttributes.ELEMENTAL_MASTERY);
             ElementSource source = elementSourceInterface.er$getSource();
 			if(source != null) {
-                auraOwner.er$getAuraContainer().addAura(source, modifier, sourceentity);
-                ApplyElementMultiply(source.getElement(), entity, sourceentity, modifier);
-                DelusionData data = Vision.getDelusion(sourceentity);
-                if(data != null && sourceentity instanceof LivingEntity living){
-                    modifier.crit_multiply += data.critMulti();
-                    modifier.common_multiply += data.dmgMulti();
-                    float dmg = amount * data.healthConsume();
-                    if(living instanceof ServerPlayer player) {
-                        PacketDistributor.sendToPlayer(player, new MuteShakeData());
-                        AdvancementTriggerRegister.DELUSION.get().trigger(player, dmg);
-                    }
-                    if(living.getHealth() >= dmg)
-                        living.setHealth(living.getHealth() - dmg);
-                    else
-                        living.hurt(new DamageSource(entity.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.WITHER)), living.getMaxHealth() * 20);
-                }
+                handleItemInHand(entity, source, modifier, InteractionHand.MAIN_HAND);
+                handleItemInHand(entity, source, modifier, InteractionHand.OFF_HAND);
+
+                auraOwner.er$getAuraContainer().addAura(auraOwner, source, modifier, sourceentity);
+                applyElementMultiply(source.getElement(), entity, sourceentity, modifier);
+                handleDelusion(sourceentity, entity, modifier, amount);
             }
             else {
-                if (entity.getAttribute(ErAttributeRegister.PHYSICAL_RES) != null)
-                    modifier.res_multiply *= (100f - (float) entity.getAttributeValue(ErAttributeRegister.PHYSICAL_RES)) / 100f;
-                if (sourceentity instanceof LivingEntity living && living.getAttribute(ErModAttributes.PHYSICAL_DMG_BONUS) != null)
-                    modifier.common_multiply += (float) living.getAttributeValue(ErModAttributes.PHYSICAL_DMG_BONUS) - 1;
+                applyElementMultiply(null, entity, sourceentity, modifier);
             }
             if(damagesource.is(StellaFortuna.SKILL) && sourceentity instanceof LivingEntity living && living.getAttribute(ErModAttributes.ELEMENTAL_SKILL_DMG) != null)
                 modifierInterface.er$getModifier().common_multiply += (float) living.getAttributeValue(ErModAttributes.ELEMENTAL_SKILL_DMG) - 1f;
@@ -174,20 +149,7 @@ public class EntityHurtEvent {
 				modifier.reaction_multiply = 0 ;
 
 			if (entity instanceof IErEntity anInterface) {
-                entity.getExistingData(ErItemVariables.PLAYER_VARIABLES).ifPresent(data -> {
-                    if(data.Stella_Fortuna.getItem() instanceof StellaFortuna fortuna)
-                        fortuna.beAttacked(entity, damagesource, modifier, amount, FortunaData.get(data.Stella_Fortuna));
-                });
-                Object2IntMap<Holder<ArtifactEffect>> map = anInterface.er$getEffectMap();
-                for(Object2IntMap.Entry<Holder<ArtifactEffect>> effect : map.object2IntEntrySet()){
-                    if(effect.getKey().value() instanceof BeAttackedAbility ability){
-                        ability.beAttacked(entity, damagesource, modifier, amount, effect.getIntValue());
-                    }
-                }
-                WeaponRefinement refinement = entity.getMainHandItem().get(DataComponentsRegister.WEAPON_REFINEMENT.get());
-                if (refinement != null && refinement.getAbility() instanceof BeAttackedAbility ability)
-                    ability.beAttacked(entity, damagesource, modifier, amount, refinement.refineLevel());
-
+                handleArtifactWeaponBeAttacked(damagesource, entity, modifier, amount);
 
                 float final_amount = modifier.calculate(amount, elemental_mastery);
 				List<ShieldStack> shields = anInterface.er$getShieldStacks();
@@ -205,6 +167,76 @@ public class EntityHurtEvent {
 		}
 		//PacketDistributor.sendToAllPlayers(new ErData(entity.getId(), entity.getPersistentData().getInt("Frozen")));
 	}
+
+    private static void handleItemInHand(LivingEntity entity, ElementSource elementSource, DamageModifier modifier, InteractionHand hand){
+        ItemStack itemStack = entity.getItemInHand(hand);
+        if(itemStack.is(ItemAuraContainer.TEMPORARY_AURA) || itemStack.has(DataComponentsRegister.AURA_CONTAINER.get())){
+            itemStack.update(DataComponentsRegister.AURA_CONTAINER.get(), new AuraContainer(), container -> {
+                container.addAura(new ItemAuraContainer(entity, container), elementSource, modifier);
+                return container;
+            });
+            AuraContainer aura = itemStack.get(DataComponentsRegister.AURA_CONTAINER.get());
+            if(aura != null)
+                itemStack.set(DataComponentsRegister.AURA_ELEMENTS.get(), aura.toInt());
+        }
+    }
+
+    /**
+     * 处理圣遗物，武器的能力。
+     * @param damagesource 伤害来源
+     * @param entity 受伤害实体
+     * @param modifier 伤害修改器
+     */
+    private static void handleArtifactWeaponAttack(DamageSource damagesource, LivingEntity entity, DamageModifier modifier){
+        Entity sourceentity = damagesource.getEntity();
+        Object2IntMap<Holder<ArtifactEffect>> map = ((IErEntity)entity).er$getEffectMap();
+        for(Object2IntMap.Entry<Holder<ArtifactEffect>> effect : map.object2IntEntrySet()){
+            if(effect.getKey().value() instanceof DamageAbility damageAbility){
+                damageAbility.onHurt(damagesource, entity, modifier, effect.getIntValue());
+            }
+        }
+        if(sourceentity instanceof LivingEntity living) {
+            WeaponRefinement refinement = living.getMainHandItem().get(DataComponentsRegister.WEAPON_REFINEMENT.get());
+            if (refinement != null && refinement.getAbility() instanceof DamageAbility damageAbility)
+                damageAbility.onHurt(damagesource, entity, modifier, refinement.refineLevel());
+        }
+    }
+
+    private static void handleArtifactWeaponBeAttacked(DamageSource damagesource, LivingEntity entity, DamageModifier modifier, float amount){
+        entity.getExistingData(ErItemVariables.PLAYER_VARIABLES).ifPresent(data -> {
+            if(data.Stella_Fortuna.getItem() instanceof StellaFortuna fortuna)
+                fortuna.beAttacked(entity, damagesource, modifier, amount, FortunaData.get(data.Stella_Fortuna));
+        });
+        Object2IntMap<Holder<ArtifactEffect>> map = ((IErEntity)entity).er$getEffectMap();
+        for(Object2IntMap.Entry<Holder<ArtifactEffect>> effect : map.object2IntEntrySet()){
+            if(effect.getKey().value() instanceof BeAttackedAbility ability){
+                ability.beAttacked(entity, damagesource, modifier, amount, effect.getIntValue());
+            }
+        }
+        WeaponRefinement refinement = entity.getMainHandItem().get(DataComponentsRegister.WEAPON_REFINEMENT.get());
+        if (refinement != null && refinement.getAbility() instanceof BeAttackedAbility ability)
+            ability.beAttacked(entity, damagesource, modifier, amount, refinement.refineLevel());
+    }
+
+    /**
+     * 处理邪眼增伤烧血
+     */
+    private static void handleDelusion(Entity sourceentity, LivingEntity entity, DamageModifier modifier, float amount){
+        DelusionData data = Vision.getDelusion(sourceentity);
+        if(data != null && sourceentity instanceof LivingEntity living){
+            modifier.crit_multiply += data.critMulti();
+            modifier.common_multiply += data.dmgMulti();
+            float dmg = amount * data.healthConsume();
+            if(living instanceof ServerPlayer player) {
+                PacketDistributor.sendToPlayer(player, new MuteShakeData());
+                AdvancementTriggerRegister.DELUSION.get().trigger(player, dmg);
+            }
+            if(living.getHealth() >= dmg)
+                living.setHealth(living.getHealth() - dmg);
+            else
+                living.hurt(new DamageSource(entity.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.WITHER)), living.getMaxHealth() * 20);
+        }
+    }
 
 	/**
      * 伤害结算后的处理入口。
@@ -336,7 +368,7 @@ public class EntityHurtEvent {
      *       （{@code res_multiply}）。</li>
      * </ul>
      *
-     * @param element      命中的元素
+     * @param element      命中的元素, 若为 null 则应用物理伤害增伤与抗性
      * @param entity       受击实体
      * @param sourceEntity 伤害来源（用于读取攻击者的元素增伤属性）
      * @param modifier     目标伤害修饰器
@@ -344,8 +376,16 @@ public class EntityHurtEvent {
      * @see Element#getResAttr()
      * @see Element#getImmuneTag()
      */
-    private static void ApplyElementMultiply(@NotNull Element element, LivingEntity entity, Entity sourceEntity , DamageModifier modifier){
-		element.getDamageAttr();
+    private static void applyElementMultiply(@Nullable Element element, LivingEntity entity, Entity sourceEntity , DamageModifier modifier){
+		if(element == null){
+            if (entity.getAttribute(ErAttributeRegister.PHYSICAL_RES) != null)
+                modifier.res_multiply *= (100f - (float) entity.getAttributeValue(ErAttributeRegister.PHYSICAL_RES)) / 100f;
+            if (sourceEntity instanceof LivingEntity living && living.getAttribute(ErModAttributes.PHYSICAL_DMG_BONUS) != null)
+                modifier.common_multiply += (float) living.getAttributeValue(ErModAttributes.PHYSICAL_DMG_BONUS) - 1;
+            return;
+        }
+
+        element.getDamageAttr();
 		if(sourceEntity instanceof LivingEntity living && element.getDamageAttr() != null && living.getAttribute(element.getDamageAttr()) != null)
 			modifier.common_multiply += (float) living.getAttributeValue(element.getDamageAttr()) - 1;
 		if(element.getImmuneTag() != null && entity.getType().is(element.getImmuneTag()))

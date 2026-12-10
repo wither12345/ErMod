@@ -9,6 +9,10 @@ public interface IAuraContainerOwner {
 
     int er$getElements();
 
+    default void er$update() {
+        er$updateElements(er$getAuraContainer().toInt());
+    }
+
     void er$updateElements(int elements) ;
 
     Vec3 er$getPosition();

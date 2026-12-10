@@ -1,0 +1,13 @@
+{
+  "quality": 160,
+  "pools": [
+    {
+      "type": "er:blazing_axe_mitachurl",
+      "count": 2
+    },
+    {
+      "type": "er:hydro_samachurl",
+      "count": 2
+    }
+  ]
+}
