@@ -89,7 +89,7 @@ public class MitachurlModel<T extends AbstractMitachurl> extends HumanoidModel<T
 				animationCheck(entity, ageInTicks, entity.getAction());
 				animateEnchant(t);
 			}
-			case THROW_AXE -> {
+			case THROW_SLIME -> {
 				animationCheck(entity, ageInTicks, entity.getAction());
 				animateThrowSlime(t);
 			}

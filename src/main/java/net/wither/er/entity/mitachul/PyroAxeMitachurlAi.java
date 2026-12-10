@@ -5,6 +5,7 @@ import com.google.common.collect.ImmutableSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.Brain;
@@ -29,8 +30,6 @@ import java.util.Optional;
  * </ul>
  */
 public class PyroAxeMitachurlAi {
-
-    /** 友军实体标签：{@code #er:hilichurl}，命中该标签的生物被视为友军。 */
     public static final TagKey<EntityType<?>> HILICHURL_TAG = TagKey.create(
         Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("er", "hilichurl")
     );
@@ -39,12 +38,16 @@ public class PyroAxeMitachurlAi {
     static final double SENSOR_RANGE = 24.0D;
 
     /** 二连劈触发距（格）。 */
-    public static final double SLASH_RANGE = 3.0D;
+    public static final double SLASH_RANGE_SQRT = 9;
     /** 旋转攻击触发距（格）。 */
     public static final double SPIN_RANGE = 4.5D;
     /** 获取史莱姆触发距（格）。 */
     public static final double GRAB_SLIME_RANGE = 12.0D;
 
+
+    public static final MemoryModuleType<Unit> SPIN_COOLDOWN = new MemoryModuleType<>(Optional.empty());
+    public static final MemoryModuleType<Unit> SLASH_COOLDOWN = new MemoryModuleType<>(Optional.empty());
+    public static final MemoryModuleType<Unit> SLIME_COOLDOWN = new MemoryModuleType<>(Optional.empty());
     /** 附近的友军（命中 HILICHURL_TAG 的存活实体）。 */
     public static final MemoryModuleType<List<LivingEntity>> NEARBY_ALLIES = new MemoryModuleType<>(Optional.empty());
 
@@ -58,7 +61,7 @@ public class PyroAxeMitachurlAi {
         MemoryModuleType.ATTACK_TARGET,
         MemoryModuleType.PATH,
         MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE,
-        NEARBY_ALLIES
+        NEARBY_ALLIES, SPIN_COOLDOWN, SLIME_COOLDOWN, SLASH_COOLDOWN
     );
 
     /** 向 Brain 注册的感知器集合。 */

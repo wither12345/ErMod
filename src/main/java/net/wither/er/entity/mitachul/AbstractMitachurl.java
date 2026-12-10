@@ -84,7 +84,7 @@ public abstract class AbstractMitachurl extends PathfinderMob implements Enemy {
         /** 附魔：给手中大斧灌注火元素。 */
         ENCHANT,
         /** 投掷：掷出火史莱姆（大斧始终在手上）。 */
-        THROW_AXE,
+        THROW_SLIME,
         /** 旋转攻击：持斧原地旋转挥砍。 */
         SPIN;
 

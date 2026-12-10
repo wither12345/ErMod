@@ -51,7 +51,7 @@ public class HydroSamachurlCallRainBehavior extends Behavior<HydroSamachurl> {
     }
 
     @Override
-    protected boolean canStillUse(@NotNull ServerLevel level, HydroSamachurl mob, long gameTime) {
+    protected boolean canStillUse(@NotNull ServerLevel level, @NotNull HydroSamachurl mob, long gameTime) {
         // 云已消失/提前结束 → 立即停止引导
         if (this.cloud == null || !this.cloud.isAlive()) {
             return false;
