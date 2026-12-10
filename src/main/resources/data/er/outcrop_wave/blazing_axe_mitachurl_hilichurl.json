@@ -1,0 +1,13 @@
+{
+  "quality": 100,
+  "pools": [
+    {
+      "type": "er:hilichurl",
+      "count": 4
+    },
+    {
+      "type": "er:hydro_samachurl",
+      "count": 1
+    }
+  ]
+}

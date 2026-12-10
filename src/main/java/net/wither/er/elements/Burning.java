@@ -3,25 +3,25 @@ package net.wither.er.elements;
 import net.mcreator.er.EntityHurtEvent;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.wither.er.init.ElementRegistry;
 
 import javax.annotation.Nullable;
-import java.util.List;
 import java.util.Map;
 
-public class Burning extends Pyro{
+public class Burning extends Element{
     public Burning() {
-        super(Map.of(
-                Category.HYDRO, Element::amplifying2,
-                Category.CRYO, Element::amplifying15
-        ));
+        super(Map.of());
+    }
+
+    @Override
+    public Category getCategory() {
+        return Category.PYRO;
     }
 
     @Override
@@ -30,32 +30,32 @@ public class Burning extends Pyro{
     }
 
     @Override
-    public void start(AuraContainer container){
+    public void start(IAuraContainerOwner container){
         super.start(container);
-        SingleElementalContainer dendroContainer = container.getAura().get(Category.DENDRO.getId());
+        SingleElementalContainer dendroContainer = container.er$getAuraContainer().getSingleContainer(Category.DENDRO);
         dendroContainer.disableNaturalReduction();
     }
 
     @Override
-    public void end(AuraContainer container) {
+    public void end(IAuraContainerOwner container) {
         super.end(container);
-        SingleElementalContainer dendroContainer = container.getAura().get(Category.DENDRO.getId());
+        SingleElementalContainer dendroContainer = container.er$getAuraContainer().getSingleContainer(Category.DENDRO);
         dendroContainer.enableNaturalReduction();
     }
 
     @Override
-    public void tick(AuraContainer container, ElementalAura aura, LevelAccessor accessor, double x, double y, double z, boolean naturalReduction) {
-        super.tick(container, aura, accessor, x, y, z, naturalReduction);
-        SingleElementalContainer dendroContainer = container.getAura().get(Category.DENDRO.getId());
+    public void tick(IAuraContainerOwner owner, ElementalAura aura, boolean naturalReduction) {
+        super.tick(owner, aura, naturalReduction);
+        SingleElementalContainer dendroContainer = owner.er$getAuraContainer().getSingleContainer(Category.DENDRO);
         if(dendroContainer.isEmpty()){
             aura.setGauge(-1);
         }
         else {
             if(dendroContainer.reduceAll(0.02f))
-                container.update();
+                owner.er$update();
             if(aura.tick % 5 == 0){
                 Entity applier = aura.getApplier() ;
-                burn(accessor, x, y, z, applier);
+                burn(owner, applier);
             }
         }
     }
@@ -65,23 +65,22 @@ public class Burning extends Pyro{
         return RenderId.BURNING ;
     }
 
-    public static void burn(LevelAccessor accessor, double x, double y, double z, @Nullable Entity applier){
-        final Vec3 _center = new Vec3(x, y, z);
-        List<LivingEntity> _entfound = accessor.getEntitiesOfClass(LivingEntity.class, new AABB(_center, _center).inflate(1), LivingEntity::isAlive).stream().toList();
+    public static void burn(IAuraContainerOwner container, @Nullable Entity applier){
+        LevelAccessor accessor = container.er$getLevel();
+
+        final Vec3 _center = container.er$getPosition();
         int level = EntityHurtEvent.getEntityLevel(applier) ;
         if (accessor instanceof ServerLevel _level)
-            _level.sendParticles(ParticleTypes.FLAME, x - 0.5, y, z - 0.5, 10, 1, 1, 1, 0);
+            _level.sendParticles(ParticleTypes.FLAME, _center.x - 0.5, _center.y, _center.z - 0.5, 10, 1, 1, 1, 0);
 
-        for (LivingEntity entityiterator : _entfound) {
-            if(applier == null) {
-                level = EntityHurtEvent.getEntityLevel(entityiterator) ;
-            }
-            entityiterator.hurt(
-                    ElementSource.createDamageSource(
-                            accessor.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(BURNING),
-                            applier,
-                            new ElementSource(ElementRegistry.PYRO.get(), new ResourceLocation("er.burning.reaction"), 0.8f, true)
-                    ), 1 * EntityHurtEvent.getLevelMultiply(level));
-        }
+        accessor.getEntitiesOfClass(LivingEntity.class, new AABB(_center, _center).inflate(1), LivingEntity::isAlive).forEach(e -> {
+            int level_ = level;
+            if(applier == null)
+                level_ = EntityHurtEvent.getEntityLevel(e) ;
+            e.hurt(new DamageSource(
+                    accessor.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(BURNING),
+                    applier), EntityHurtEvent.getLevelMultiply(level_)
+            );
+        });
     }
 }

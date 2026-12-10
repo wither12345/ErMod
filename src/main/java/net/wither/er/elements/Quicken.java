@@ -16,12 +16,12 @@ public class Quicken extends Dendro{
         ));
     }
 
-    private static float aggravate(AuraContainer auraContainer,
-                                Element self,
-                                ElementalAura boundAura,
-                                ElementSource source,
-                                EntityHurtEvent.DamageModifier modifier,
-                                @Nullable Entity applier){
+    private static float aggravate(IAuraContainerOwner auraContainer,
+                                   Element self,
+                                   ElementalAura boundAura,
+                                   ElementSource source,
+                                   EntityHurtEvent.DamageModifier modifier,
+                                   @Nullable Entity applier){
         float multiply = 1.15f + EntityHurtEvent.ReactionMultiply.CATALYZE.getMulti(applier);
         if (modifier != null && !modifier.locked) {
             modifier.additional_amount += 3 * multiply * EntityHurtEvent.getLevelMultiply(applier);
@@ -29,12 +29,12 @@ public class Quicken extends Dendro{
         return 0 ;
     }
 
-    private static float spread(AuraContainer auraContainer,
-                                    Element self,
-                                    ElementalAura boundAura,
-                                    ElementSource source,
-                                    EntityHurtEvent.DamageModifier modifier,
-                                    @Nullable Entity applier){
+    private static float spread(IAuraContainerOwner auraContainer,
+                                Element self,
+                                ElementalAura boundAura,
+                                ElementSource source,
+                                EntityHurtEvent.DamageModifier modifier,
+                                @Nullable Entity applier){
         float multiply = 1.25f + EntityHurtEvent.ReactionMultiply.CATALYZE.getMulti(applier);
         if (modifier != null && !modifier.locked) {
             modifier.additional_amount += 3 * multiply * EntityHurtEvent.getLevelMultiply(applier);
@@ -44,7 +44,7 @@ public class Quicken extends Dendro{
 
     @Override
     public Category getCategory() {
-        return super.getCategory();
+        return Category.DENDRO;
     }
 
 

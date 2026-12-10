@@ -2,8 +2,6 @@ package net.wither.er.item.data.ability;
 
 import net.mcreator.er.EntityHurtEvent;
 import net.mcreator.er.ErMod;
-import net.wither.er.item.fortuna.StellaFortuna;
-import net.mcreator.er.init.ErModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -15,9 +13,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import net.wither.er.elements.*;
+import net.wither.er.elements.Element;
+import net.wither.er.elements.ElementSource;
+import net.wither.er.elements.IAuraContainerOwner;
 import net.wither.er.init.ElementRegistry;
 import net.wither.er.init.MobEffectRegister;
+import net.wither.er.item.data.ItemAuraContainer;
+import net.wither.er.item.fortuna.StellaFortuna;
 
 public class FunctionalAbilities {
     private static final ResourceKey<DamageType> PHYSICAL = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ErMod.MODID, "physical"));
@@ -50,13 +52,10 @@ public class FunctionalAbilities {
         return new ElementSource(ElementRegistry.GEO.get(), new ResourceLocation("er:infusion"), 1 + level * 0.2f, false);
     }
 
-    public static ElementSource woodenClub(ItemStack itemstack, Entity entity, int level){
-        int restPyro = itemstack.getOrCreateTag().getInt("Pyro");
-        if(restPyro > 0) {
-            itemstack.getOrCreateTag().putInt("Pyro", restPyro - 1);
-            return new ElementSource(ElementRegistry.PYRO.get(), new ResourceLocation("er:infusion"), 1 + level * 0.2f, true);
-        }
-        return null;
+    public static ElementSource pyroContainerWeapon(ItemStack itemstack, Entity entity, int level){
+        return itemstack.getCapability(ItemAuraContainer.AURA_CONTAINER)
+                .map(data -> !data.er$getAuraContainer().getSingleContainer(Element.Category.PYRO).isEmpty())
+                .orElse(false) ? new ElementSource(ElementRegistry.PYRO.get(), new ResourceLocation("er:infusion"), 1 + level * 0.2f, true) : null;
     }
 
     public static void coolSteel(DamageSource source, LivingEntity entity, EntityHurtEvent.DamageModifier modifier, int level){
@@ -67,8 +66,8 @@ public class FunctionalAbilities {
         }
     }
 
-    public static void darkIronSword(AuraContainer container, ElementSource elementToAdd, Element elementReacted, EntityHurtEvent.DamageModifier damageModifier, Entity applier, int level){
-        if(applier instanceof LivingEntity livingEntity && (elementReacted.getCategory() == Element.Category.ELECTRO || elementToAdd.getCategory() == Element.Category.ELECTRO)){
+    public static void darkIronSword(IAuraContainerOwner owner, ElementSource elementToAdd, Element.Category elementReacted, EntityHurtEvent.DamageModifier damageModifier, Entity applier, int level){
+        if(applier instanceof LivingEntity livingEntity && (elementReacted == Element.Category.ELECTRO || elementToAdd.getCategory() == Element.Category.ELECTRO)){
             livingEntity.addEffect(new MobEffectInstance(MobEffectRegister.OVERLOADED.get(), 240, level - 1));
         }
     }
@@ -94,25 +93,5 @@ public class FunctionalAbilities {
         MobEffectInstance instance = entity.getEffect(MobEffectRegister.VIGOROUS.get());
         if((instance == null || instance.getDuration() < 5) && entity.getHealth() > 0.9 * entity.getMaxHealth())
             entity.addEffect(new MobEffectInstance(MobEffectRegister.VIGOROUS.get(), 40, level - 1, false, false, false));
-    }
-
-    public static class WoodenClub implements InfusionAbility, BeAttackedAbility{
-        @Override
-        public void beAttacked(LivingEntity self, DamageSource source, EntityHurtEvent.DamageModifier modifier, float dmgAmount, int level) {
-            if(source instanceof ElementSourceInterface sourceInterface && sourceInterface.er$getSource() != null && sourceInterface.er$getSource().getCategory() == Element.Category.PYRO){
-                if(self.getMainHandItem().is(ErModItems.WOODEN_CLUB.get()))
-                    self.getMainHandItem().getOrCreateTag().putInt("Pyro", 7);
-            }
-        }
-
-        @Override
-        public ElementSource getInfusion(ItemStack itemstack, Entity entity, int level) {
-            int restPyro = itemstack.getOrCreateTag().getInt("Pyro");
-            if(restPyro > 0) {
-                itemstack.getOrCreateTag().putInt("Pyro", restPyro - 1);
-                return new ElementSource(ElementRegistry.PYRO.get(), new ResourceLocation("er:infusion"), 1 + level * 0.2f, true);
-            }
-            return null;
-        }
     }
 }

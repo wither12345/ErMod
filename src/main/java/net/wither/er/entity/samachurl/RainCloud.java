@@ -84,7 +84,7 @@ public class RainCloud extends Entity implements TraceableEntity {
 
                     if (entity instanceof IAuraContainerOwner auraOwner) {
                         auraOwner.er$getAuraContainer()
-                                .addAura(new ElementSource(ElementRegistry.HYDRO.get(), null, 2, true, true));
+                                .addAura(auraOwner, new ElementSource(ElementRegistry.HYDRO.get(), null, 2, true, true));
                     }
                 });
             }

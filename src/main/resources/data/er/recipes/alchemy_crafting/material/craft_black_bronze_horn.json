@@ -1,0 +1,14 @@
+{
+  "type": "er:alchemy_crafting",
+  "ingredients": [
+    {
+      "item": "er:heavy_horn",
+      "count": 3
+    }
+  ],
+  "output": {
+    "item": "er:black_bronze_horn",
+    "count": 1
+  },
+  "mora": 50
+}

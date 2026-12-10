@@ -8,11 +8,13 @@ import net.wither.er.item.weapons.ErTiers;
 import net.wither.er.item.weapons.ElementalTiers;
 import net.wither.er.item.weapons.Claymore;
 import net.wither.er.item.weapons.AbilitySword;
+import net.wither.er.item.weapons.AbilityAxe;
 import net.wither.er.item.morabag.MoraBagItem;
 import net.wither.er.item.fortuna.MemoryOfRovingGalesItem;
 import net.wither.er.item.fortuna.EmptyFortuna;
 import net.wither.er.item.data.weapon.WeaponLevelData;
 import net.wither.er.item.data.weapon.WeaponAbilityData;
+import net.wither.er.item.data.ItemAuraContainer;
 import net.wither.er.item.data.DelusionData;
 import net.wither.er.item.artifact_effect.ArtifactEffectRegistry;
 import net.wither.er.item.*;
@@ -226,8 +228,10 @@ public class ErModItems {
 			() -> new AbilitySword(ElementalTiers.ANEMO, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.ANEMO_INFUSION)));
 	public static final RegistryObject<Item> HYDRO_SWORD = REGISTRY.register("hydro_sword",
 			() -> new AbilitySword(ElementalTiers.HYDRO, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.HYDRO_INFUSION)));
-	public static final RegistryObject<Item> WOODEN_CLUB = REGISTRY.register("wooden_club", () -> new AbilitySword(Tiers.WOOD, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.WOODEN_CLUB)));
+	public static final RegistryObject<Item> WOODEN_CLUB = REGISTRY.register("wooden_club", () -> new AbilitySword(Tiers.WOOD, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.PYRO_CONTAINER)));
 	public static final RegistryObject<Item> KNIFE = REGISTRY.register("knife", KnifeItem::new);
+	public static final RegistryObject<Item> GREAT_AXE = REGISTRY.register("great_axe", () -> new AbilityAxe(ErTiers.STAR_3, 6.0F, -3.4F, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.PYRO_CONTAINER)));
+	public static final RegistryObject<Item> BLAZING_AXE_MITACHURL_SPAWN_EGG = REGISTRY.register("blazing_axe_mitachurl_spawn_egg", () -> new ForgeSpawnEggItem(ErModEntities.BLAZING_AXE_MITACHURL, -1, -1, new Item.Properties()));
 	//-normal swords
 	public static final RegistryObject<Item> DULL_BLADE = REGISTRY.register("dull_blade", () -> new SwordItem(ErTiers.STAR_1, 1, -2.4f, new Item.Properties()));
 	public static final RegistryObject<Item> SILVER_SWORD = REGISTRY.register("silver_sword", () -> new SwordItem(ErTiers.STAR_2, 2, -2.4f, new Item.Properties()));
@@ -358,6 +362,9 @@ public class ErModItems {
 	public static final RegistryObject<Item> FORBIDDEN_CURSE_SCROLL = REGISTRY.register("forbidden_curse_scroll", ErModItems::SimpeItem);
 	public static final RegistryObject<Item> HYDRO_SAMACHURL_SPAWN_EGG = REGISTRY.register("hydro_samachurl_spawn_egg", () -> new ForgeSpawnEggItem(ErModEntities.HYDRO_SAMACHURL, 0xffffff, 0xffffff, new Item.Properties()));
 	public static final RegistryObject<Item> TREASURE_HOARDERS_SPAWN_SPAWN_EGG = REGISTRY.register("treasure_hoarders_scout_spawn_egg", () -> new ForgeSpawnEggItem(ErModEntities.TREASURE_HOARDERS_SCOUT, 0xffffff, 0xffffff, new Item.Properties()));
+	public static final RegistryObject<Item> HEAVY_HORN = REGISTRY.register("heavy_horn", ErModItems::SimpeItem);
+	public static final RegistryObject<Item> BLACK_BRONZE_HORN = REGISTRY.register("black_bronze_horn", ErModItems::SimpeItem);
+	public static final RegistryObject<Item> BLACK_CRYSTAL_HORN = REGISTRY.register("black_crystal_horn", ErModItems::SimpeItem);
 
 	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 	public static class BowItemsClientSideHandler {
@@ -391,7 +398,8 @@ public class ErModItems {
 			registerVision(HYDRO_DELUSION.get());
 			registerVision(DENDRO_DELUSION.get());
 			registerVision(ELECTRO_DELUSION.get());
-			ItemProperties.register(WOODEN_CLUB.get(), new ResourceLocation("er:wooden_club_pyro"), (itemStackToRender, clientWorld, entity, itemEntityId) -> itemStackToRender.getOrCreateTag().getInt("Pyro"));
+			ItemProperties.register(GREAT_AXE.get(), new ResourceLocation("er:aura"), ItemAuraContainer::checkItem);
+			ItemProperties.register(WOODEN_CLUB.get(), new ResourceLocation("er:aura"), ItemAuraContainer::checkItem);
 		}
 
 		private static void registerVision(Item vision) {

@@ -6,9 +6,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.wither.er.elements.AuraContainer;
 import net.wither.er.elements.Element;
 import net.wither.er.elements.ElementSource;
+import net.wither.er.elements.IAuraContainerOwner;
 import net.wither.er.init.MobEffectRegister;
 import net.wither.er.item.data.ability.ReactionAbility;
 import org.jetbrains.annotations.NotNull;
@@ -23,7 +23,7 @@ public class Instructor extends AttrArtifactEffect implements ReactionAbility {
     }
 
     @Override
-    public void onReaction(AuraContainer container, ElementSource elementToAdd, Element elementReacted, EntityHurtEvent.DamageModifier damageModifier, @NotNull Entity applier, int level) {
+    public void onReaction(IAuraContainerOwner container, ElementSource elementToAdd, Element.Category elementReacted, EntityHurtEvent.DamageModifier damageModifier, @NotNull Entity applier, int level) {
         if(level > 3)
             applier.level().getEntitiesOfClass(LivingEntity.class, applier.getBoundingBox().inflate(8), entity -> !EntityHurtEvent.shouldHurt(entity, applier))
                 .forEach(living -> living.addEffect(new MobEffectInstance(MobEffectRegister.INSTRUCTOR_BLESS.get(), 160)));

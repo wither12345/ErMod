@@ -534,6 +534,8 @@
   "entity.er.hydro_samachurl": "水丘丘萨满",
   "entity.er.treasure_hoarders_scout": "盗宝团·斥候",
   "item.er.treasure_hoarders_scout_spawn_egg": "盗宝团·斥候刷怪蛋",
+  "entity.er.blazing_axe_mitachurl": "火斧丘丘暴徒",
+  "item.er.blazing_axe_mitachurl_spawn_egg": "火斧丘丘暴徒刷怪蛋",
   "block.er.boss_spawner": "Boss生成器",
   "effect.er.tiny_miracle": "奇迹庇护",
   "item.er.seal_of_life": "生之印",
@@ -635,5 +637,9 @@
   "er.lore.disorder": "地脉异常",
   "er.lore.outcrop.attribute": "敌人%s提升%s",
   "er.lore.outcrop.enchanter": "敌人被赋予%s附魔",
-  "item.er.leyline_shovel": "地脉锹"
+  "item.er.leyline_shovel": "地脉锹",
+  "item.er.great_axe": "巨斧",
+  "item.er.heavy_horn": "沉重号角",
+  "item.er.black_bronze_horn": "黑铜号角",
+  "item.er.black_crystal_horn": "黑晶号角"
 }

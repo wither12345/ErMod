@@ -6,6 +6,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.wither.er.entity.reaction.BloomEntity;
 import net.wither.er.entity.hypostasiscube.HypostasisCube;
+import net.wither.er.entity.mitachul.AbstractMitachurl;
 import net.wither.er.entity.samachurl.HydroSamachurl;
 import net.wither.er.entity.slimes.AnemoSlime;
 import net.wither.er.entity.slimes.ElementalSlime;
@@ -30,6 +31,7 @@ public class RegisterAttributes {
         event.put(ErModEntities.ELECTRO_CUBE_CRYSTAL.get(), HypostasisCube.createAttributes().build());
         event.put(ErModEntities.HYDRO_SAMACHURL.get(),  HydroSamachurl.createAttributes().build());
         event.put(ErModEntities.TREASURE_HOARDERS_SCOUT.get(),  TreasureHoarder.createAttributes().build());
+        event.put(ErModEntities.BLAZING_AXE_MITACHURL.get(), AbstractMitachurl.createAttributes().build());
 
     }
 }

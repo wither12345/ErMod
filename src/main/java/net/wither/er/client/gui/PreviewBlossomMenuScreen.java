@@ -2,6 +2,7 @@ package net.wither.er.client.gui;
 
 import net.mcreator.er.ErMod;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -13,10 +14,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.wither.er.entity.outcrop.OutcropWave;
+import net.wither.er.network.PreviewBlossomData;
 import net.wither.er.network.StartBlossom;
 import org.jetbrains.annotations.NotNull;
 
@@ -63,6 +66,22 @@ public class PreviewBlossomMenuScreen extends Screen {
         this.waves.addAll(newWaves);
         this.scrollRow = 0;
         rebuildRows();
+    }
+
+    public static void handlePreviewPacket(PreviewBlossomData data) {
+        Minecraft minecraft = Minecraft.getInstance();
+        Player localPlayer = minecraft.player;
+        if (localPlayer == null) {
+            return;
+        }
+        if (localPlayer.getId() == data.triggerPlayerId()) {
+            minecraft.setScreen(new PreviewBlossomMenuScreen(data.entityId(), data.waves()));
+        } else {
+            Screen currentScreen = minecraft.screen;
+            if (currentScreen instanceof PreviewBlossomMenuScreen blossomScreen && blossomScreen.getBoundEntityId() == data.entityId()) {
+                blossomScreen.updateContent(data.waves());
+            }
+        }
     }
 
     private void rebuildRows() {

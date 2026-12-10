@@ -38,16 +38,16 @@ public class ItemAttrProcedure {
 				if (item.getItem() instanceof TieredItem tieredItem) {
 					Tier tier = tieredItem.getTier();
 					event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(WEAPON_LEVEL, "main", (tier.getAttackDamageBonus() + 3) * (0.1 * level + getAscensionAmount(ascension,star)), AttributeModifier.Operation.ADDITION));
-					WeaponAbilityData dataAttr = DataComponentsRegister.WEAPON_ATTR.getData(item);
-					if (dataAttr != null && dataAttr.attribute() != null) {
-						event.addModifier(dataAttr.attribute(), dataAttr.getModifier(WEAPON_SECONDARY, level));
-					}
+					item.getCapability(WeaponAbilityData.WEAPON_ABILITY).ifPresent(attr -> {
+						if(attr.attribute() != null)
+							event.addModifier(attr.attribute(), attr.getModifier(WEAPON_SECONDARY, level));
+					});
 				} else if (item.getItem() instanceof IProjectileWeapon projectileWeapon) {
 					event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_DAMAGE_UUID, "main", projectileWeapon.er$getDamage() * (0.1 * level + getAscensionAmount(ascension,star) + 1), AttributeModifier.Operation.ADDITION));
-					WeaponAbilityData dataAttr = DataComponentsRegister.WEAPON_ATTR.getData(item);
-					if (dataAttr != null && dataAttr.attribute() != null) {
-						event.addModifier(dataAttr.attribute(), dataAttr.getModifier(WEAPON_SECONDARY, level));
-					}
+					item.getCapability(WeaponAbilityData.WEAPON_ABILITY).ifPresent(attr -> {
+						if(attr.attribute() != null)
+							event.addModifier(attr.attribute(), attr.getModifier(WEAPON_SECONDARY, level));
+					});
 				}
                 applyInfusionEnchantment(item, event);
 
@@ -59,11 +59,10 @@ public class ItemAttrProcedure {
 				if(ascension > 0)
 					event.addModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(getArmorUUID(armor.getEquipmentSlot(), 1), "ascension", ascension * (armor.getToughness() + 1) * 0.1, AttributeModifier.Operation.ADDITION));
 
-				WeaponAbilityData dataAttr = DataComponentsRegister.WEAPON_ATTR.getData(item);
-				if(dataAttr != null && dataAttr.attribute() != null){
-					event.addModifier(dataAttr.attribute(),
-                            dataAttr.getModifier(getArmorUUID(armor.getEquipmentSlot(), 2), level));
-				}
+				item.getCapability(WeaponAbilityData.WEAPON_ABILITY).ifPresent(attr -> {
+					if(attr.attribute() != null)
+						event.addModifier(attr.attribute(), attr.getModifier(getArmorUUID(armor.getEquipmentSlot(), 2), level));
+				});
 
                 int hardLevel = item.getEnchantmentLevel(ErModEnchantments.HARD.get());
                 if(hardLevel > 0)

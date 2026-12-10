@@ -1,0 +1,107 @@
+{
+  "item" : "er:cool_steel",
+  "ascension" : [
+    {
+      "mora": 0,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 2
+        },
+        {
+          "item": "er:heavy_horn",
+          "count": 2
+        },
+        {
+          "item": "er:firm_arrowhead",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "mora": 5000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 6
+        },
+        {
+          "item": "er:heavy_horn",
+          "count": 8
+        },
+        {
+          "item": "er:firm_arrowhead",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "mora": 5000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 12
+        },
+        {
+          "item": "er:black_bronze_horn",
+          "count": 4
+        },
+        {
+          "item": "er:sharp_arrowhead",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "mora": 10000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_block",
+          "count": 2
+        },
+        {
+          "item": "er:black_bronze_horn",
+          "count": 8
+        },
+        {
+          "item": "er:sharp_arrowhead",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "mora": 25000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_block",
+          "count": 4
+        },
+        {
+          "item": "er:black_crystal_horn",
+          "count": 6
+        },
+        {
+          "item": "er:weathered_arrowhead",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "mora": 30000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_block",
+          "count": 9
+        },
+        {
+          "item": "er:black_crystal_horn",
+          "count": 12
+        },
+        {
+          "item": "er:weathered_arrowhead",
+          "count": 8
+        }
+      ]
+    }
+  ]
+}

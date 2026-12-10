@@ -45,7 +45,7 @@ public class AmbientBollard extends Block implements EntityBlock, SimpleWaterlog
         builder.add(BlockStateProperties.WATERLOGGED);
     }
 
-    public @NotNull InteractionResult use(@NotNull BlockState blockState, Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult hitResult) {
+        public @NotNull InteractionResult use(@NotNull BlockState blockState, Level level, @NotNull BlockPos blockPos, @NotNull Player player, @NotNull InteractionHand interactionHand, @NotNull BlockHitResult hitResult) {
         BlockEntity blockentity = level.getBlockEntity(blockPos);
         if (blockentity instanceof AmbientBollardEntity bollardEntity) {
             if(!level.isClientSide())

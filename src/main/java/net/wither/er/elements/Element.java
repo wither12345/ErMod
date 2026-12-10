@@ -2,6 +2,7 @@ package net.wither.er.elements;
 
 import net.mcreator.er.EntityHurtEvent;
 import net.mcreator.er.init.*;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -24,12 +26,14 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.RegistryObject;
+import net.wither.er.client.renderer.damage.ReactionDisplay;
+import net.wither.er.client.renderer.damage.RenderDamageAmount;
 import net.wither.er.entity.reaction.BloomEntity;
 import net.wither.er.entity.reaction.LunarChargedCloud;
+import net.wither.er.init.AdvancementTriggerRegister;
 import net.wither.er.init.ElementRegistry;
 import net.wither.er.init.ErAttributeRegister;
 import net.wither.er.item.Vision;
@@ -58,7 +62,6 @@ public abstract class Element {
     public abstract Category getCategory() ;
     public static final ArrayList<Element> types = new ArrayList<>();
     private static int count = 0;
-    private static int rendererCount = 0;
     protected final Map<Category, ReactionBehavior> map;
 
     protected Element(Map<Category, ReactionBehavior> map) {
@@ -69,33 +72,31 @@ public abstract class Element {
         return this.map.containsKey(source.getCategory());
     }
 
-    public float reactWith(AuraContainer auraContainer, ElementalAura boundAura, ElementSource source, EntityHurtEvent.DamageModifier modifier, @Nullable Entity applier){
-        return this.map.get(source.getCategory()).reactWith(auraContainer, this, boundAura, source, modifier, applier);
+    public float reactWith(IAuraContainerOwner owner, ElementalAura boundAura, ElementSource source, EntityHurtEvent.DamageModifier modifier, @Nullable Entity applier){
+        return this.map.get(source.getCategory()).reactWith(owner, this, boundAura, source, modifier, applier);
     }
 
     public TagKey<EntityType<?>> getImmuneTag(){
         return null;
     }
 
-    public boolean shouldReact(AuraContainer container, @Nullable Entity applier){
-        if(container.getOwner() instanceof Entity entity)
+    public boolean shouldReact(IAuraContainerOwner owner, @Nullable Entity applier){
+        if(owner instanceof Entity entity)
             return !entity.getType().is(INERT);
         return true;
     }
 
-    public void tick(AuraContainer container ,ElementalAura aura, LevelAccessor accessor , double x , double y , double z , boolean naturalReduction){
+    public void tick(IAuraContainerOwner owner , ElementalAura aura, boolean naturalReduction){
         if(naturalReduction && aura.reduce())
-            container.update();
+            owner.er$update();
         aura.tick ++ ;
     }
 
-    public void start(AuraContainer container){
+    public void start(IAuraContainerOwner owner){
     }
 
-    public void end(AuraContainer container){
-        if(container.getOwner() instanceof IAuraContainerOwner containerOwner){
-            containerOwner.er$updateElements(container.toInt());
-        }
+    public void end(IAuraContainerOwner owner){
+        owner.er$update();
     }
 
     public boolean independent(){
@@ -140,7 +141,7 @@ public abstract class Element {
         return reacting(source, aura,1) ;
     }
 
-    protected static float amplifying2(AuraContainer auraContainer,
+    protected static float amplifying2(IAuraContainerOwner owner,
                                        Element self,
                                        ElementalAura boundAura,
                                        ElementSource source,
@@ -154,7 +155,7 @@ public abstract class Element {
         return reacting(source , boundAura , 2) ;
     }
 
-    protected static float amplifying15(AuraContainer auraContainer,
+    protected static float amplifying15(IAuraContainerOwner owner,
                                        Element self,
                                        ElementalAura boundAura,
                                        ElementSource source,
@@ -168,73 +169,82 @@ public abstract class Element {
         return reacting(source , boundAura , 0.5f) ;
     }
 
-    protected static float electroCharged(AuraContainer auraContainer,
+    protected static float electroCharged(IAuraContainerOwner owner,
                                        Element self,
                                        ElementalAura boundAura,
                                        ElementSource source,
                                        EntityHurtEvent.DamageModifier modifier,
                                        @Nullable Entity applier){
-        if(auraContainer.getOwner() instanceof LivingEntity entity && entity.level() instanceof ServerLevel level){
+        if(owner instanceof LivingEntity entity && entity.level() instanceof ServerLevel level){
             if(isLunar(applier)){
+                ReactionDisplay.trigger(Reaction.LUNAR_CHARGED, owner, Category.ELECTRO, RenderDamageAmount.Display.LUNAR);
                 final Vec3 _center = entity.position();
                 List<LunarChargedCloud> clouds = level.getEntitiesOfClass(LunarChargedCloud.class, new AABB(_center, _center).inflate(20 / 2d), e -> true);
                 if(clouds.isEmpty())
                     ErModEntities.LUNAR_CLOUD.get().spawn(level, entity.getOnPos().above(5), MobSpawnType.MOB_SUMMONED);
                 else
                     clouds.forEach(LunarChargedCloud::refresh);
+                if(applier instanceof ServerPlayer player)
+                    AdvancementTriggerRegister.REACTION.trigger(player, "lunar_charged");
             }
         }
         return 0;
     }
 
-    protected static float frozen(AuraContainer auraContainer,
+    protected static float frozen(IAuraContainerOwner owner,
                                 Element self,
                                 ElementalAura boundAura,
                                 ElementSource source,
                                 EntityHurtEvent.DamageModifier modifier,
                                 @Nullable Entity applier){
         float gauge_reduction = reacting(source , boundAura) ;
-        if(source.getElement() != ElementRegistry.FROZEN.get())
-            auraContainer.addAura(new ElementSource(ElementRegistry.FROZEN.get(), null , gauge_reduction * 2, true) , null,applier);
+        if(source.getElement() != ElementRegistry.FROZEN.get()) {
+            ReactionDisplay.trigger(Reaction.FROZEN, owner, Category.CRYO, RenderDamageAmount.Display.NORMAL);
+            owner.er$getAuraContainer().addAura(owner, new ElementSource(ElementRegistry.FROZEN.get(), null , gauge_reduction * 2, true) , null,applier);
+        }
         return gauge_reduction;
     }
 
-    protected static float burning(AuraContainer auraContainer,
+    protected static float burning(IAuraContainerOwner owner,
                                        Element self,
                                        ElementalAura boundAura,
                                        ElementSource source,
                                        EntityHurtEvent.DamageModifier modifier,
                                        @Nullable Entity applier){
-        if(source.getElement() != ElementRegistry.BURNING.get())
-            auraContainer.addAura(new ElementSource(ElementRegistry.BURNING.get(), null , 1.6f, true) , null,applier);
+        if(source.getElement() != ElementRegistry.BURNING.get()) {
+            ReactionDisplay.trigger(Reaction.BURNING, owner, Category.PYRO, RenderDamageAmount.Display.NORMAL);
+            owner.er$getAuraContainer().addAura(owner, new ElementSource(ElementRegistry.BURNING.get(), null , 1.6f, true) , null,applier);
+        }
         return 0;
     }
 
-    protected static float quicken(AuraContainer auraContainer,
+    protected static float quicken(IAuraContainerOwner owner,
                                   Element self,
                                   ElementalAura boundAura,
                                   ElementSource source,
                                   EntityHurtEvent.DamageModifier modifier,
                                   @Nullable Entity applier){
         float gauge_reduction = reacting(source, boundAura) ;
-        auraContainer.addAura(new ElementSource(ElementRegistry.QUICKEN.get(), null , gauge_reduction, true) , null,applier);
+        ReactionDisplay.trigger(Reaction.QUICKEN, owner, Category.DENDRO, RenderDamageAmount.Display.NORMAL);
+        owner.er$getAuraContainer().addAura(owner, new ElementSource(ElementRegistry.QUICKEN.get(), null , gauge_reduction, true) , null,applier);
         return gauge_reduction;
     }
 
-    protected static float overLoad(AuraContainer auraContainer,
+    protected static float overLoad(IAuraContainerOwner owner,
                                        Element self,
                                        ElementalAura boundAura,
                                        ElementSource source,
                                        EntityHurtEvent.DamageModifier modifier,
                                        @Nullable Entity applier){
-        if (modifier != null && !modifier.locked && auraContainer.getOwner() instanceof Entity entity) {
-            Level level = entity.level();
-            Vec3 pos = entity.position();
+        if (modifier != null && !modifier.locked) {
+            Level level = owner.er$getLevel();
+            Vec3 pos = owner.er$getPosition();
+            ReactionDisplay.trigger(Reaction.OVERLOADED, owner, Category.PYRO, RenderDamageAmount.Display.NORMAL);
 
             if (level instanceof ServerLevel _level) {
                 _level.sendParticles(ParticleTypes.EXPLOSION, pos.x, pos.y, pos.z, 1, 0, 0,
                         0, 0);
-                _level.playSound(null, entity.getOnPos(), BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.generic.explode")), SoundSource.NEUTRAL, 1, 1);
+                _level.playSound(null, BlockPos.containing(pos), BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.generic.explode")), SoundSource.NEUTRAL, 1, 1);
             }
             level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(3), e -> true).stream()
                     .filter(e -> EntityHurtEvent.shouldHurt(e, applier))
@@ -242,53 +252,54 @@ public abstract class Element {
                             ElementSource.createDamageSource(
                                     level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(OVERLOAD),
                                     applier,
-                                    new ElementSource(ElementRegistry.PYRO.get(), new ResourceLocation("er.overloaded.reaction"), 0, true)
+                                    new ElementSource(ElementRegistry.PYRO.get(), new ResourceLocation("er:overloaded.reaction"), 0, true)
                             ), 11 * EntityHurtEvent.getLevelMultiply(applier)));
             modifier.locked = true;
         }
         return reacting(source , boundAura) ;
     }
 
-    protected static float bloom(AuraContainer auraContainer,
+    protected static float bloom(IAuraContainerOwner owner,
                                        Element self,
                                        ElementalAura boundAura,
                                        ElementSource source,
                                        EntityHurtEvent.DamageModifier modifier,
                                        @Nullable Entity applier){
-        if (auraContainer.getOwner() instanceof Entity entity && entity.level() instanceof ServerLevel serverLevel) {
-            BloomEntity entityToSpawn = ErModEntities.BLOOM_ENTITY.get().spawn(serverLevel, entity.getOnPos(), MobSpawnType.MOB_SUMMONED);
+        if (owner.er$getLevel() instanceof ServerLevel serverLevel) {
+            BlockPos pos = BlockPos.containing(owner.er$getPosition());
+            ReactionDisplay.trigger(Reaction.BLOOM, owner, Category.DENDRO, RenderDamageAmount.Display.NORMAL);
+            BloomEntity entityToSpawn = ErModEntities.BLOOM_ENTITY.get().spawn(serverLevel, pos, MobSpawnType.MOB_SUMMONED);
             if(entityToSpawn != null) {
                 entityToSpawn.setOwner(applier);
-                entityToSpawn.moveTo(entity.position().offsetRandom(RandomSource.create(), 1));
+                entityToSpawn.moveTo(owner.er$getPosition().offsetRandom(RandomSource.create(), 1));
             }
         }
         return reacting(source , boundAura , 0.5f) ;
     }
 
-    protected static float superconduct(AuraContainer auraContainer,
+    protected static float superconduct(IAuraContainerOwner owner,
                                        Element self,
                                        ElementalAura boundAura,
                                        ElementSource source,
                                        EntityHurtEvent.DamageModifier modifier,
                                        @Nullable Entity applier){
-        if(auraContainer.getOwner() instanceof Entity entity) {
-            final Vec3 pos = entity.position();
-            if (entity.level() instanceof ServerLevel serverLevel)
-                serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, (pos.x - 1.5), pos.y + 1, (pos.z - 1.5), 8, 1.5, 0, 1.5, 0);
+        final Vec3 pos = owner.er$getPosition();
+        Level level = owner.er$getLevel();
+        if (level instanceof ServerLevel serverLevel)
+            serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, (pos.x - 1.5), pos.y + 1, (pos.z - 1.5), 8, 1.5, 0, 1.5, 0);
 
+        ReactionDisplay.trigger(Reaction.SUPERCONDUCT, owner, Category.CRYO, RenderDamageAmount.Display.NORMAL);
 
-            Level level = entity.level();
-            level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(2), living -> !EntityHurtEvent.shouldHurt(living, entity)).forEach(living -> {
-                living.hurt(
-                        ElementSource.createDamageSource(
-                                level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(SUPERCONDUCT),
-                                applier,
-                                new ElementSource(ElementRegistry.CRYO.get(), new ResourceLocation("er:superconduct.reaction"), 0, true)
-                        ),
-                        2.4f * EntityHurtEvent.getLevelMultiply(applier));
-                living.addEffect(new MobEffectInstance(ErModMobEffects.SUPERCONDUCT.get(), 144, 0, false, false));
-            });
-        }
+        level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(2), living -> !EntityHurtEvent.shouldHurt(living, applier)).forEach(living -> {
+            living.hurt(
+                    ElementSource.createDamageSource(
+                            level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(SUPERCONDUCT),
+                            applier,
+                            new ElementSource(ElementRegistry.CRYO.get(), new ResourceLocation("er:superconduct.reaction"), 0, true)
+                    ),
+                    2.4f * EntityHurtEvent.getLevelMultiply(applier));
+            living.addEffect(new MobEffectInstance(ErModMobEffects.SUPERCONDUCT.get(), 144, 0, false, false));
+        });
         return reacting(source , boundAura) ;
     }
 
@@ -408,16 +419,10 @@ public abstract class Element {
         QUICKEN("er:textures/mob_effect/quicken.png") ,
         BURNING("er:textures/mob_effect/burning.png") ;
 
-        private final int id ;
         private final ResourceLocation location ;
 
         RenderId(String location){
-            this.id = rendererCount ++ ;
             this.location = new ResourceLocation(location) ;
-        }
-
-        public int getId() {
-            return id;
         }
 
         public ResourceLocation getLocation() {

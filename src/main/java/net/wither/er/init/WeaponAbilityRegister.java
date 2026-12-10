@@ -42,7 +42,7 @@ public class WeaponAbilityRegister {
     public static final RegistryObject<Object> CRYO_INFUSION = ABILITIES.register("cryo_infusion", () -> (InfusionAbility)(FunctionalAbilities::cryoInfusion));
     public static final RegistryObject<Object> ELECTRO_INFUSION = ABILITIES.register("electro_infusion", () -> (InfusionAbility)(FunctionalAbilities::electroInfusion));
     public static final RegistryObject<Object> GEO_INFUSION = ABILITIES.register("geo_infusion", () -> (InfusionAbility)(FunctionalAbilities::geoInfusion));
-    public static final RegistryObject<Object> WOODEN_CLUB = ABILITIES.register("wooden_club", FunctionalAbilities.WoodenClub::new);
+    public static final RegistryObject<Object> PYRO_CONTAINER = ABILITIES.register("pyro_container", () -> (InfusionAbility)(FunctionalAbilities::pyroContainerWeapon));
 
     public static final RegistryObject<Object> COOL_STEEL = ABILITIES.register("bane_of_water_and_ice", () -> (DamageAbility) (FunctionalAbilities::coolSteel));
     public static final RegistryObject<Object> DARK_IRON = ABILITIES.register("overloaded", () -> (ReactionAbility) (FunctionalAbilities::darkIronSword));

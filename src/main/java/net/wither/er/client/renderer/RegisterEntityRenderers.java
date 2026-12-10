@@ -11,6 +11,8 @@ import net.wither.er.client.renderer.block.StorageDeviceRenderer;
 import net.wither.er.client.renderer.hypostasiscube.ElectroCubeCrystalRenderer;
 import net.wither.er.client.renderer.hypostasiscube.ElectroCubeProjectileRenderer;
 import net.wither.er.client.renderer.hypostasiscube.ElectroHypostasisCubeRenderer;
+import net.wither.er.client.renderer.mitachul.MitachurlThrownSlimeRenderer;
+import net.wither.er.client.renderer.mitachul.PyroAxeMitachurlRenderer;
 import net.wither.er.client.renderer.samachurl.FlowEntityRenderer;
 import net.wither.er.client.renderer.samachurl.HydroSamachurlRenderer;
 import net.wither.er.client.renderer.samachurl.RainCloudRenderer;
@@ -55,6 +57,8 @@ public class RegisterEntityRenderers {
         event.registerEntityRenderer(ErModEntities.FLOW_ENTITY.get(), FlowEntityRenderer::new);
         event.registerEntityRenderer(ErModEntities.TREASURE_HOARDERS_SCOUT.get(), TreasureHoardersScoutRenderer::new);
         event.registerEntityRenderer(ErModEntities.THROWN_KNIFE.get(), ThrownKnifeRenderer::new);
+        event.registerEntityRenderer(ErModEntities.BLAZING_AXE_MITACHURL.get(), PyroAxeMitachurlRenderer::new);
+        event.registerEntityRenderer(ErModEntities.MITACHURL_THROWN_SLIME.get(), MitachurlThrownSlimeRenderer::new);
 
 
 

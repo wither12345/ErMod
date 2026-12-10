@@ -1,0 +1,14 @@
+{
+  "type": "er:alchemy_crafting",
+  "ingredients": [
+    {
+      "item": "er:mist_grass_pollen",
+      "count": 3
+    }
+  ],
+  "output": {
+    "item": "er:mist_grass",
+    "count": 1
+  },
+  "mora": 50
+}

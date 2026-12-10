@@ -19,6 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -50,6 +51,7 @@ import net.wither.er.init.ErAttributeRegister;
 import net.wither.er.item.Vision;
 import net.wither.er.item.artifact_effect.ArtifactEffect;
 import net.wither.er.item.data.FortunaData;
+import net.wither.er.item.data.ItemAuraContainer;
 import net.wither.er.item.data.ability.BeAttackedAbility;
 import net.wither.er.item.data.ability.DamageAbility;
 import net.wither.er.item.data.ability.InfusionAbility;
@@ -145,7 +147,9 @@ public class EntityHurtEvent {
                 elemental_mastery = living.getAttributeValue(ErModAttributes.ELEMENTAL_MASTERY.get());
             ElementSource source = elementSourceInterface.er$getSource();
             if(source != null && source.getElement() != null) {
-                containerOwner.er$getAuraContainer().addAura(source, modifier, sourceentity);
+                handleItemInHand(entity, source, modifier, InteractionHand.MAIN_HAND);
+                handleItemInHand(entity, source, modifier, InteractionHand.OFF_HAND);
+                containerOwner.er$getAuraContainer().addAura(containerOwner, source, modifier, sourceentity);
                 ApplyElementMultiply(source.getElement(), entity, sourceentity, modifier);
                 if(sourceentity instanceof LivingEntity living){
                     Vision.getOptDelusion(living).ifPresent(data -> {
@@ -242,6 +246,17 @@ public class EntityHurtEvent {
 		}
         ((ElementSourceInterface)source).er$setElement(null);
 	}
+
+    private static void handleItemInHand(LivingEntity entity, ElementSource elementSource, DamageModifier modifier, InteractionHand hand){
+        ItemStack itemStack = entity.getItemInHand(hand);
+        if(itemStack.is(ItemAuraContainer.TEMPORARY_AURA)){
+            itemStack.getCapability(ItemAuraContainer.AURA_CONTAINER).ifPresent(data -> {
+                data.setHandling(entity);
+                data.er$getAuraContainer().addAura(data, elementSource, modifier, entity);
+                data.er$getAuraContainer().update(data);
+            });
+        }
+    }
 
     /**
      * 初始化并修正伤害来源 ({@link DamageSource}) 的元素附着与修饰状态。

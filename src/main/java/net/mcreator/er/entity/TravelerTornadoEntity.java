@@ -138,13 +138,13 @@ public class TravelerTornadoEntity extends Monster implements OwnableEntity {
                         int absorb = 0;
                         for (Entity entity : this.level().getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList()) {
                             if (entity instanceof IAuraContainerOwner containerOwner) {
-                                if (!containerOwner.er$getAuraContainer().getAura().get(Element.Category.ELECTRO.getId()).isEmpty())
+                                if (!containerOwner.er$getAuraContainer().getSingleContainer(Element.Category.ELECTRO).isEmpty())
                                     absorb = Math.max(absorb, 1);
-                                if (!containerOwner.er$getAuraContainer().getAura().get(Element.Category.HYDRO.getId()).isEmpty())
+                                if (!containerOwner.er$getAuraContainer().getSingleContainer(Element.Category.HYDRO).isEmpty())
                                     absorb = Math.max(absorb, 2);
-                                if (!containerOwner.er$getAuraContainer().getAura().get(Element.Category.PYRO.getId()).isEmpty())
+                                if (!containerOwner.er$getAuraContainer().getSingleContainer(Element.Category.PYRO).isEmpty())
                                     absorb = Math.max(absorb, 3);
-                                if (!containerOwner.er$getAuraContainer().getAura().get(Element.Category.CRYO.getId()).isEmpty())
+                                if (!containerOwner.er$getAuraContainer().getSingleContainer(Element.Category.CRYO).isEmpty())
                                     absorb = 4;
                             }
                         }

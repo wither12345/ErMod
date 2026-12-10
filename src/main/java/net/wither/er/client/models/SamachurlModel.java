@@ -87,7 +87,7 @@ public class SamachurlModel<T extends Samachurl> extends HumanoidModel<T> {
         switch (entity.getAction()){
             case CONJURE_CONSTANT -> {
                 animationCheck(entity, ageInTicks, entity.getAction());
-                float t = (int) (ageInTicks - entity.startTick);
+                float t = ageInTicks - entity.startTick;
                 float s = Math.min(1, t / 5);
                 this.rightArm.xRot = -ROT_90;
                 this.leftArm.xRot = -ROT_90;

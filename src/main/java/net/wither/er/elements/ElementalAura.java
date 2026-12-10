@@ -1,5 +1,6 @@
 package net.wither.er.elements;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 
 import javax.annotation.Nullable;
@@ -9,6 +10,12 @@ public class ElementalAura {
     private float gauge;
     public int tick ;
     private Entity applier ;
+
+    ElementalAura(float gauge, float reduceRate, int tick) {
+        this.gauge = gauge;
+        this.reduce_rate = reduceRate;
+        this.tick = tick;
+    }
 
     ElementalAura(ElementSource source , @Nullable Entity applier) {
         this.gauge = source.getGauge() ;
@@ -44,6 +51,20 @@ public class ElementalAura {
             if(source.getElement().overrideReduceRate())
                 this.reduce_rate = source.isPermanent() ? 0 : source.getElement().getReduceRate(gauge) ;
         }
+    }
+
+    public void serializeNBT(CompoundTag tag){
+        tag.putFloat("gauge", gauge);
+        tag.putFloat("reduce_rate", reduce_rate);
+        tag.putInt("tick", tick);
+    }
+
+    public static ElementalAura deserializeNBT(CompoundTag tag){
+        return new ElementalAura(tag.getFloat("gauge"), tag.getFloat("reduce_rate"), tag.getInt("tick"));
+    }
+
+    public float getReduceRate() {
+        return reduce_rate;
     }
 
     public void setReduceRate(float f){

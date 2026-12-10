@@ -18,7 +18,7 @@ public abstract class ElementalShield extends ErShield{
     public void start(Entity owner) {
         super.start(owner);
         if(owner instanceof IAuraContainerOwner containerOwner){
-            containerOwner.er$getAuraContainer().addAura(new ElementSource(getElement(),null,getGauge(),true, this.permanent()));
+            containerOwner.er$getAuraContainer().addAura(containerOwner, new ElementSource(getElement(),null,getGauge(),true, this.permanent()));
         }
     }
 
@@ -26,11 +26,11 @@ public abstract class ElementalShield extends ErShield{
     public void end(Entity owner) {
         super.end(owner);
         if(owner instanceof IAuraContainerOwner containerOwner)
-            containerOwner.er$getAuraContainer().remove(this.getElement());
+            containerOwner.er$getAuraContainer().remove(containerOwner, this.getElement());
     }
 
     @Override
     public boolean tick(ShieldStack stack, Entity owner) {
-        return owner instanceof IAuraContainerOwner containerInterface && containerInterface.er$getAuraContainer().getAura().get(getElement().getCategory().getId()).hasElement(getElement()) ;
+        return owner instanceof IAuraContainerOwner containerInterface && containerInterface.er$getAuraContainer().getSingleContainer(getElement().getCategory()).hasElement(getElement()) ;
     }
 }

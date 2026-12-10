@@ -256,13 +256,13 @@ public class MemoryOfRovingGalesItem extends StellaFortuna {
                 if (absorption == 0) {
                     for (Entity ent : level.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(3), e -> true)) {
                         if (ent instanceof IAuraContainerOwner containerOwner) {
-                            if (!containerOwner.er$getAuraContainer().getAura().get(Element.Category.ELECTRO.getId()).isEmpty())
+                            if (!containerOwner.er$getAuraContainer().getSingleContainer(Element.Category.ELECTRO).isEmpty())
                                 absorption = Math.max(absorption, 1);
-                            if (!containerOwner.er$getAuraContainer().getAura().get(Element.Category.HYDRO.getId()).isEmpty())
+                            if (!containerOwner.er$getAuraContainer().getSingleContainer(Element.Category.HYDRO).isEmpty())
                                 absorption = Math.max(absorption, 2);
-                            if (!containerOwner.er$getAuraContainer().getAura().get(Element.Category.PYRO.getId()).isEmpty())
+                            if (!containerOwner.er$getAuraContainer().getSingleContainer(Element.Category.PYRO).isEmpty())
                                 absorption = Math.max(absorption, 3);
-                            if (!containerOwner.er$getAuraContainer().getAura().get(Element.Category.CRYO.getId()).isEmpty())
+                            if (!containerOwner.er$getAuraContainer().getSingleContainer(Element.Category.CRYO).isEmpty())
                                 absorption = 4;
                         }
                     }

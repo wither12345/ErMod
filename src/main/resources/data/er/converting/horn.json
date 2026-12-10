@@ -2,6 +2,7 @@
   "item": "er:dust_of_azoth",
   "count": 3,
   "convertibles": [
+    "er:heavy_horn",
     {
       "id": "minecraft:goat_horn",
       "Count": 1,

@@ -4,7 +4,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.LevelAccessor;
 
 import java.util.Map;
 import java.util.UUID;
@@ -25,8 +24,8 @@ public class Frozen extends Cryo{
     }
 
     @Override
-    public void start(AuraContainer container){
-        if(container.getOwner() instanceof LivingEntity living) {
+    public void start(IAuraContainerOwner owner){
+        if(owner instanceof LivingEntity living) {
             AttributeInstance speed = living.getAttribute(Attributes.MOVEMENT_SPEED);
             if(speed != null && !speed.hasModifier(SPEED))
                 speed.addTransientModifier(SPEED);
@@ -38,8 +37,8 @@ public class Frozen extends Cryo{
     }
 
     @Override
-    public void end(AuraContainer container){
-        if(container.getOwner() instanceof LivingEntity living) {
+    public void end(IAuraContainerOwner owner){
+        if(owner instanceof LivingEntity living) {
             living.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(FROZEN_SPEED);
             if(living.getAttribute(Attributes.JUMP_STRENGTH) != null)
                 living.getAttribute(Attributes.JUMP_STRENGTH).removeModifier(FROZEN_JUMP);
@@ -47,8 +46,8 @@ public class Frozen extends Cryo{
     }
 
     @Override
-    public void tick(AuraContainer container, ElementalAura aura, LevelAccessor accessor, double x, double y, double z, boolean naturalReduction) {
-        super.tick(container, aura, accessor, x, y, z, naturalReduction);
+    public void tick(IAuraContainerOwner owner, ElementalAura aura, boolean naturalReduction) {
+        super.tick(owner, aura, naturalReduction);
         aura.addReduceRate(0.05f);
     }
 

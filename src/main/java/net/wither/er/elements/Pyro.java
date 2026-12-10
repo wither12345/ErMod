@@ -24,9 +24,6 @@ public class Pyro extends Element{
         ));
     }
 
-    protected Pyro(Map<Category, ReactionBehavior> map){
-        super(map);
-    }
 
     @Override
     public Category getCategory() {
@@ -34,12 +31,12 @@ public class Pyro extends Element{
     }
 
     @Override
-    public boolean shouldReact(AuraContainer container, @Nullable Entity applier) {
-        if(container.getOwner() instanceof BloomEntity bloom){
-            bloom.explode(9f, applier);
+    public boolean shouldReact(IAuraContainerOwner owner, @Nullable Entity applier) {
+        if(owner instanceof BloomEntity bloom){
+            bloom.explode(12, applier);
             return false ;
         }
-        return super.shouldReact(container,applier) ;
+        return super.shouldReact(owner,applier) ;
     }
 
     @Override

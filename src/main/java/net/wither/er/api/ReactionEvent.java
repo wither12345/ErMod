@@ -5,19 +5,20 @@ import net.minecraft.world.entity.Entity;
 import net.minecraftforge.eventbus.api.Event;
 import net.wither.er.elements.AuraContainer;
 import net.wither.er.elements.ElementSource;
+import net.wither.er.elements.IAuraContainerOwner;
 import net.wither.er.elements.SingleElementalContainer;
 
 import javax.annotation.Nullable;
 
 public abstract class ReactionEvent extends Event {
-    private final AuraContainer container;
+    private final IAuraContainerOwner owner;
     private final ElementSource elementToAdd;
     private final SingleElementalContainer singleElementalContainer ;
     private final EntityHurtEvent.DamageModifier damageModifier ;
     private final @Nullable Entity applier;
 
-    protected ReactionEvent(AuraContainer container, ElementSource elementToAdd, SingleElementalContainer singleElementalContainer, EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier) {
-        this.container = container;
+    protected ReactionEvent(IAuraContainerOwner owner, ElementSource elementToAdd, SingleElementalContainer singleElementalContainer, EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier) {
+        this.owner = owner;
         this.elementToAdd = elementToAdd;
         this.singleElementalContainer = singleElementalContainer;
         this.damageModifier = damageModifier;
@@ -33,8 +34,8 @@ public abstract class ReactionEvent extends Event {
         return damageModifier;
     }
 
-    public AuraContainer getContainer() {
-        return container;
+    public AuraContainer getOwner() {
+        return owner.er$getAuraContainer();
     }
 
     public @Nullable Entity getApplier() {
@@ -46,8 +47,8 @@ public abstract class ReactionEvent extends Event {
     }
 
     public static class Pre extends ReactionEvent {
-        public Pre(AuraContainer container, ElementSource elementToAdd, SingleElementalContainer singleElementalContainer, EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier) {
-            super(container, elementToAdd, singleElementalContainer, damageModifier, applier);
+        public Pre(IAuraContainerOwner owner, ElementSource elementToAdd, SingleElementalContainer singleElementalContainer, EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier) {
+            super(owner, elementToAdd, singleElementalContainer, damageModifier, applier);
         }
 
         @Override
@@ -57,8 +58,8 @@ public abstract class ReactionEvent extends Event {
     }
 
     public static class Post extends ReactionEvent{
-        public Post(AuraContainer container, ElementSource elementToAdd, SingleElementalContainer singleElementalContainer, EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier) {
-            super(container, elementToAdd, singleElementalContainer, damageModifier, applier);
+        public Post(IAuraContainerOwner owner, ElementSource elementToAdd, SingleElementalContainer singleElementalContainer, EntityHurtEvent.DamageModifier damageModifier, @Nullable Entity applier) {
+            super(owner, elementToAdd, singleElementalContainer, damageModifier, applier);
         }
     }
 }

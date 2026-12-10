@@ -63,7 +63,7 @@ import java.util.Set;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity implements Attackable, IErEntity, IAuraContainerOwner {
 	@Unique private final ArrayList<ShieldStack> er$shields = new ArrayList<>();
-	@Unique private final AuraContainer er$container = new AuraContainer(this);
+	@Unique private final AuraContainer er$container = new AuraContainer();
     @Unique private float er$lastHealth ;
 	@Unique private static final EntityDataAccessor<Integer> ER$ELEMENT = SynchedEntityData.defineId(LivingEntity.class, EntityDataSerializers.INT);
 	@Unique private final NonNullList<ItemStack> er$artifactItem = NonNullList.withSize(5, ItemStack.EMPTY);

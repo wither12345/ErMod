@@ -7,6 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.frog.Frog;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -14,6 +15,7 @@ import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.wither.er.item.artifact_effect.ArtifactEffect;
+import net.wither.er.item.data.ItemAuraContainer;
 import net.wither.er.item.data.ability.HealthFloatingAbility;
 import net.wither.er.item.data.ability.TickAbility;
 import net.wither.er.item.data.weapon.WeaponAbilityData;
@@ -46,6 +48,15 @@ public class OnEvents {
                 ability.tick(entity, refinement);
             }
         });
+        if(!(entity instanceof Player)){
+            ItemStack mainHand = entity.getMainHandItem();
+            if(!mainHand.isEmpty())
+                ItemAuraContainer.tick(mainHand, entity);
+
+            ItemStack offHand = entity.getOffhandItem();
+            if(!offHand.isEmpty())
+                ItemAuraContainer.tick(offHand, entity);
+        }
     }
 
     @SubscribeEvent

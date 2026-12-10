@@ -534,6 +534,8 @@
   "entity.er.hydro_samachurl": "Hydro Samachurl",
   "entity.er.treasure_hoarders_scout": "Treasure Hoarders - Scout",
   "item.er.treasure_hoarders_scout_spawn_egg": "Treasure Hoarders Scout Spawn Egg",
+  "entity.er.blazing_axe_mitachurl": "Blazing Axe Mitachurl",
+  "item.er.blazing_axe_mitachurl_spawn_egg": "Blazing Axe Mitachurl Spawn Egg",
   "block.er.boss_spawner": "Boss Spawner",
   "effect.er.tiny_miracle": "Tiny Miracle RES",
   "item.er.seal_of_life": "Seal of Life",
@@ -583,6 +585,7 @@
   "death.attack.physical.player": "%1$s died whilst trying to escape %2$s",
   "death.attack.physical.item": "%1$s was killed by %2$s using %3$s",
   "item.er.wooden_club": "Wooden Club",
+  "item.er.great_axe": "Great Axe",
   "item.er.harbinger_of_dawn": "Harbinger of Dawn",
   "effect.er.vigorous": "Vigorous",
   "item.er.condensed_anemo": "Condensed Anemo",
@@ -645,5 +648,8 @@
   "er.lore.disorder": "Leyline Disorder",
   "er.lore.outcrop.attribute": "Mob\u0027s %s is increased by %s",
   "er.lore.outcrop.enchanter": "Mob is enchanted by %s",
-  "item.er.leyline_shovel": "Leyline Shovel"
+  "item.er.leyline_shovel": "Leyline Shovel",
+  "item.er.heavy_horn": "Heavy Horn",
+  "item.er.black_bronze_horn": "Black Bronze Horn",
+  "item.er.black_crystal_horn": "Black Crystal Horn"
 }

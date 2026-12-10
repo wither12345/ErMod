@@ -71,6 +71,10 @@ public class HydroSamachurl extends Samachurl {
     }
 
     @Override
+    public @Nullable LivingEntity getTarget() {
+        return this.brain.getMemory(MemoryModuleType.ATTACK_TARGET).orElse(null);
+    }
+    @Override
     @SuppressWarnings("deprecation")
     public @Nullable SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor accessor, @NotNull DifficultyInstance instance, @NotNull MobSpawnType spawnType, @Nullable SpawnGroupData groupData, CompoundTag tag) {
         this.setItemInHand(InteractionHand.MAIN_HAND, ErModItems.RAIN_PRAYER.get().getDefaultInstance());

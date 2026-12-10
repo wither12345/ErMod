@@ -10,6 +10,7 @@ import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.wither.er.item.data.ItemAuraContainer;
 import net.wither.er.item.data.artifactdata.ArtifactData;
 import net.wither.er.item.data.weapon.WeaponAbilityData;
 import net.wither.er.item.data.weapon.WeaponLevelData;
@@ -43,6 +44,9 @@ public class PutCapabilities {
             event.addCapability(WeaponAbilityData.LOCATION, new WeaponAbilityData.CapabilityProvider(Attributes.MAX_HEALTH,0.009,true));
         if(item instanceof Artifact artifact)
             event.addCapability(new ResourceLocation("er", "artifact"), new ArtifactData.CapabilityProvider(artifact.getSlot(), artifact.getEffect()));
+
+        if(event.getObject().is(ItemAuraContainer.TEMPORARY_AURA))
+            event.addCapability(new ResourceLocation("er", "aura_container"), new ItemAuraContainer.CapabilityProvider());
     }
 
     private static boolean hasLevelComponents(Item item){
