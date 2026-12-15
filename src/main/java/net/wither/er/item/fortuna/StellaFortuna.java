@@ -29,12 +29,14 @@ import net.wither.er.block.IBlockBehavior;
 import net.wither.er.elements.Element;
 import net.wither.er.elements.ElementSource;
 import net.wither.er.entity.IErEntity;
+import net.wither.er.init.ErAttributeRegister;
 import net.wither.er.item.ModifyTooltip;
 import net.wither.er.item.artifact_effect.ArtifactEffect;
 import net.wither.er.item.data.FortunaData;
 import net.wither.er.item.data.ability.OnBurstAbility;
 import net.wither.er.item.data.weapon.WeaponAbilityData;
 import net.wither.er.network.ErItemVariables;
+import net.wither.er.network.ErSyncGameRule;
 import net.wither.er.network.StellaFortunaData;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -90,6 +92,11 @@ public abstract class StellaFortuna extends Item {
 	public abstract void receiveMessage(LivingEntity entity, CompoundTag message);
 
     public void beAttacked(LivingEntity self, DamageSource source, EntityHurtEvent.DamageModifier modifier, float dmgAmount, FortunaData data){
+    }
+
+    protected double getStaminaCost(LivingEntity entity){
+        AttributeInstance instance = entity.getAttribute(ErAttributeRegister.STAMINA_COST.get());
+        return ErSyncGameRule.getStaminaConsumable() ? (instance == null ? 1 : instance.getValue()) : 0;
     }
 
     public boolean hasSkill(){

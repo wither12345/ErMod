@@ -102,7 +102,7 @@ public abstract class PlayerMixin extends LivingEntity implements IPlayer {
 		if (vars.burstCooldown > 0) {
 			vars.burstCooldown = Math.max(0f, vars.burstCooldown - 0.05f);
 		}
-		if (this.isSprinting() && ErSyncGameRule.getRunningStamina()) {
+		if (this.isSprinting() && ErSyncGameRule.getStaminaConsumable() && ErSyncGameRule.getRunningStamina()) {
 			vars.stamina -= this.getAttributeValue(ErAttributeRegister.STAMINA_COST.get());
 			if (vars.stamina <= 0) {
 				this.setSprinting(false);

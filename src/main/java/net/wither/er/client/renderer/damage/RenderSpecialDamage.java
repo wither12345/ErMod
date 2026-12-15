@@ -49,7 +49,7 @@ public class RenderSpecialDamage {
     }
 
     private static void renderChar(IShadeGlyph bakedGlyph, boolean p_254262_, float x, float y, Matrix4f matrix4f, VertexConsumer vertexConsumer, float r, float g, float b, float a, int p_253905_, RenderDamageAmount.Display type, boolean shadow) {
-        int count = ERClientConfig.DAMAGE_CUTTING.get();
+        int count = ERClientConfig.DAMAGE_SHADE.get();
         if(shadow){
             bakedGlyph.er$render(0, 1, p_254262_, x, y, matrix4f, vertexConsumer,
                     shadow(r),

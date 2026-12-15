@@ -28,14 +28,8 @@ public class DamageSourceMixin implements ElementSourceInterface , DamageModifie
     }
 
     @Override
-    public boolean er$oriEmpty() {
-        if(er$savedSource != null) {
-            this.er$source = er$savedSource;
-            return false;
-        }
-        if(er$source == null) return true;
-        er$savedSource = er$source.copy();
-        return false;
+    public boolean er$containElement() {
+        return this.er$source != null;
     }
 
     @Override

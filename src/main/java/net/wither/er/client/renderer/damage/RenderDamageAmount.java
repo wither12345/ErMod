@@ -2,7 +2,6 @@ package net.wither.er.client.renderer.damage;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mcreator.er.ERClientConfig;
 import net.mcreator.er.ErMod;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -37,10 +36,6 @@ public class RenderDamageAmount {
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
-        if(!ERClientConfig.DAMAGE_DISPLAY.get()){
-            DISPLAY_MESSAGES.clear();
-            return;
-        }
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
             if(Minecraft.getInstance().level == null) return;
             float pTick = event.getPartialTick();

@@ -38,7 +38,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import net.wither.er.client.renderer.damage.RenderDamageAmount;
-import net.wither.er.player.combat.DamageModifierInterface;
 import net.wither.er.elements.Element;
 import net.wither.er.elements.ElementSource;
 import net.wither.er.elements.ElementSourceInterface;
@@ -60,6 +59,7 @@ import net.wither.er.item.fortuna.StellaFortuna;
 import net.wither.er.network.DamageDisplayMessage;
 import net.wither.er.network.ErItemVariables;
 import net.wither.er.network.MuteShakeData;
+import net.wither.er.player.combat.DamageModifierInterface;
 import net.wither.er.shield.ShieldStack;
 
 import javax.annotation.Nullable;
@@ -124,48 +124,19 @@ public class EntityHurtEvent {
         modifyReaction(damagesource);
         if(damagesource instanceof DamageModifierInterface modifierInterface && damagesource instanceof ElementSourceInterface elementSourceInterface && entity instanceof IAuraContainerOwner containerOwner) {
             DamageModifier modifier = modifierInterface.er$getModifier();
-            if(sourceentity instanceof IErEntity erEntity){
-                Object2IntMap<ArtifactEffect> map = erEntity.er$getEffectMap();
-                for(Object2IntMap.Entry<ArtifactEffect> effect : map.object2IntEntrySet()){
-                    if(effect.getKey() instanceof DamageAbility damageAbility){
-                        damageAbility.onHurt(damagesource, entity, modifier, effect.getIntValue());
-                    }
-                }
-            }
-            if(sourceentity instanceof LivingEntity living) {
-                ItemStack itemStack = living.getMainHandItem();
-                itemStack.getCapability(WeaponAbilityData.WEAPON_ABILITY).ifPresent(weaponAbility -> {
-                    if(weaponAbility.ability().get() instanceof DamageAbility damageAbility) {
-                        CompoundTag tag = itemStack.getOrCreateTag();
-                        int refinement = tag.contains("refinement") ? tag.getInt("refinement") : 1 ;
-                        damageAbility.onHurt(damagesource, entity, modifier, refinement);
-                    }
-                });
-            }
+            handleArtifactWeaponAttack(damagesource, entity, modifier);
+
             double elemental_mastery = 0 ;
             if (sourceentity instanceof LivingEntity living && living.getAttribute(ErModAttributes.ELEMENTAL_MASTERY.get()) != null)
                 elemental_mastery = living.getAttributeValue(ErModAttributes.ELEMENTAL_MASTERY.get());
             ElementSource source = elementSourceInterface.er$getSource();
             if(source != null && source.getElement() != null) {
-                handleItemInHand(entity, source, modifier, InteractionHand.MAIN_HAND);
-                handleItemInHand(entity, source, modifier, InteractionHand.OFF_HAND);
-                containerOwner.er$getAuraContainer().addAura(containerOwner, source, modifier, sourceentity);
+                handleItemInHand(entity, source.copy(), modifier, InteractionHand.MAIN_HAND);
+                handleItemInHand(entity, source.copy(), modifier, InteractionHand.OFF_HAND);
+                containerOwner.er$getAuraContainer().addAura(containerOwner, source.copy(), modifier, sourceentity);
+
                 ApplyElementMultiply(source.getElement(), entity, sourceentity, modifier);
-                if(sourceentity instanceof LivingEntity living){
-                    Vision.getOptDelusion(living).ifPresent(data -> {
-                        modifier.crit_multiply += data.critMulti;
-                        modifier.common_multiply += data.dmgMulti;
-                        float dmg = amount * data.healthConsume;
-                        if(living instanceof ServerPlayer player) {
-                            AdvancementTriggerRegister.DELUSION.trigger(player, dmg);
-                            ErMod.PACKET_HANDLER.sendTo(new MuteShakeData(), player.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
-                        }
-                        if(living.getHealth() >= dmg)
-                            living.setHealth(living.getHealth() - dmg);
-                        else
-                            living.hurt(new DamageSource(entity.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.WITHER)), living.getMaxHealth() * 20);
-                    });
-                }
+                handleDelusion(sourceentity, entity, modifier, amount);
             }
             else {
                 if (entity.getAttribute(ErAttributeRegister.PHYSICAL_RES.get()) != null)
@@ -186,25 +157,7 @@ public class EntityHurtEvent {
 
 
             if (entity instanceof IErEntity anInterface) {
-                entity.getCapability(ErItemVariables.PLAYER_VARIABLES).ifPresent(data -> {
-                    if(data.Stella_Fortuna.getItem() instanceof StellaFortuna fortuna)
-                        fortuna.beAttacked(entity, damagesource, modifier, amount, FortunaData.get(data.Stella_Fortuna));
-                });
-                Object2IntMap<ArtifactEffect> map = anInterface.er$getEffectMap();
-                for(Object2IntMap.Entry<ArtifactEffect> effect : map.object2IntEntrySet()){
-                    if(effect.getKey() instanceof BeAttackedAbility ability){
-                        ability.beAttacked(entity, damagesource, modifier, amount, effect.getIntValue());
-                    }
-                }
-                ItemStack itemStack = entity.getMainHandItem();
-                itemStack.getCapability(WeaponAbilityData.WEAPON_ABILITY).ifPresent(weaponAbility -> {
-                    if(weaponAbility.ability().get() instanceof BeAttackedAbility ability) {
-                        CompoundTag tag = itemStack.getOrCreateTag();
-                        int refinement = tag.contains("refinement") ? tag.getInt("refinement") : 1 ;
-                        ability.beAttacked(entity, damagesource, modifier, amount, refinement);
-                    }
-                });
-
+                handleArtifactWeaponBeAttacked(damagesource, entity, modifier, amount);
 
                 float final_amount = modifier.calculate(amount, elemental_mastery);
                 List<ShieldStack> shields = anInterface.er$getShieldStacks();
@@ -259,6 +212,74 @@ public class EntityHurtEvent {
     }
 
     /**
+     * 处理圣遗物，武器的能力。
+     * @param damagesource 伤害来源
+     * @param entity 受伤害实体
+     * @param modifier 伤害修改器
+     */
+    private static void handleArtifactWeaponAttack(DamageSource damagesource, LivingEntity entity, DamageModifier modifier){
+        Entity sourceentity = damagesource.getEntity();
+        if(sourceentity instanceof LivingEntity living){
+            Object2IntMap<ArtifactEffect> map = ((IErEntity)living).er$getEffectMap();
+            for(Object2IntMap.Entry<ArtifactEffect> effect : map.object2IntEntrySet()){
+                if(effect.getKey() instanceof DamageAbility damageAbility){
+                    damageAbility.onHurt(damagesource, entity, modifier, effect.getIntValue());
+                }
+            }
+            ItemStack itemStack = living.getMainHandItem();
+            itemStack.getCapability(WeaponAbilityData.WEAPON_ABILITY).ifPresent(weaponAbility -> {
+                if(weaponAbility.ability().get() instanceof DamageAbility damageAbility) {
+                    CompoundTag tag = itemStack.getOrCreateTag();
+                    int refinement = tag.contains("refinement") ? tag.getInt("refinement") : 1 ;
+                    damageAbility.onHurt(damagesource, entity, modifier, refinement);
+                }
+            });
+        }
+    }
+
+    private static void handleArtifactWeaponBeAttacked(DamageSource damagesource, LivingEntity entity, DamageModifier modifier, float amount){
+        entity.getCapability(ErItemVariables.PLAYER_VARIABLES).ifPresent(data -> {
+            if(data.Stella_Fortuna.getItem() instanceof StellaFortuna fortuna)
+                fortuna.beAttacked(entity, damagesource, modifier, amount, FortunaData.get(data.Stella_Fortuna));
+        });
+        Object2IntMap<ArtifactEffect> map = ((IErEntity)entity).er$getEffectMap();
+        for(Object2IntMap.Entry<ArtifactEffect> effect : map.object2IntEntrySet()){
+            if(effect.getKey() instanceof BeAttackedAbility ability){
+                ability.beAttacked(entity, damagesource, modifier, amount, effect.getIntValue());
+            }
+        }
+        ItemStack itemStack = entity.getMainHandItem();
+        itemStack.getCapability(WeaponAbilityData.WEAPON_ABILITY).ifPresent(weaponAbility -> {
+            if(weaponAbility.ability().get() instanceof BeAttackedAbility ability) {
+                CompoundTag tag = itemStack.getOrCreateTag();
+                int refinement = tag.contains("refinement") ? tag.getInt("refinement") : 1 ;
+                ability.beAttacked(entity, damagesource, modifier, amount, refinement);
+            }
+        });
+    }
+
+    /**
+     * 处理邪眼增伤烧血
+     */
+    private static void handleDelusion(Entity sourceentity, LivingEntity entity, DamageModifier modifier, float amount){
+        if(sourceentity instanceof LivingEntity living){
+            Vision.getOptDelusion(living).ifPresent(data -> {
+                modifier.crit_multiply += data.critMulti;
+                modifier.common_multiply += data.dmgMulti;
+                float dmg = amount * data.healthConsume;
+                if(living instanceof ServerPlayer player) {
+                    AdvancementTriggerRegister.DELUSION.trigger(player, dmg);
+                    ErMod.PACKET_HANDLER.sendTo(new MuteShakeData(), player.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
+                }
+                if(living.getHealth() >= dmg)
+                    living.setHealth(living.getHealth() - dmg);
+                else
+                    living.hurt(new DamageSource(entity.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.WITHER)), living.getMaxHealth() * 20);
+            });
+        }
+    }
+
+    /**
      * 初始化并修正伤害来源 ({@link DamageSource}) 的元素附着与修饰状态。
      * <p>
      * 若本次伤害的目标不是当前实体，会重置修饰器（{@link DamageModifierInterface#er$reset()}）。
@@ -285,7 +306,7 @@ public class EntityHurtEvent {
         }
         ElementSourceInterface elementSourceInterface = (ElementSourceInterface) source;
 
-        if (!damageModifierInterface.er$oriEmpty())
+        if (!damageModifierInterface.er$containElement())
             return;
 
         for(Element.Category category : Element.Category.values()){

@@ -294,7 +294,7 @@ public class MemoryOfRovingGalesItem extends StellaFortuna {
 			ErCombatVariables.PlayerVariables vars = entity.getCapability(ErCombatVariables.PLAYER_VARIABLES).orElseGet(ErCombatVariables.PlayerVariables::new);
             AttributeInstance instance = entity.getAttribute(ErAttributeRegister.STAMINA_COST.get());
 
-            double multi = instance == null ? 1 : instance.getValue();
+            double multi = this.getStaminaCost(entity);
             if (vars.stamina >= this.getChargedAttackCost(entity) * multi) {
 				vars.stamina -= this.getChargedAttackCost(entity) * multi;
 				vars.animationId = 10;

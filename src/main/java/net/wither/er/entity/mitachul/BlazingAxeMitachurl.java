@@ -45,8 +45,6 @@ public class BlazingAxeMitachurl extends AbstractMitachurl {
 		super(entityType, level);
 	}
 
-	// ==================== 生成与脑 ====================
-
 	@Override
 	@SuppressWarnings("deprecation")
 	public @Nullable SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData, CompoundTag tag) {

@@ -1,7 +1,6 @@
-package net.wither.er.mixins;
+package net.wither.er.mixins.client;
 
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.wither.er.client.models.IHumanoidModel;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,8 +22,7 @@ public class HumanoidModelMixin implements IHumanoidModel {
 
     @Inject(method = "copyPropertiesTo", at = @At("HEAD"))
     public void copyPropertiesTo(HumanoidModel<?> model, CallbackInfo ci) {
-        if((Object)this instanceof PlayerModel<?>)
-            ((IHumanoidModel)model).er$getRoot().copyFrom(this.er$root);
+        ((IHumanoidModel)model).er$getRoot().copyFrom(this.er$root);
     }
 
     @Override

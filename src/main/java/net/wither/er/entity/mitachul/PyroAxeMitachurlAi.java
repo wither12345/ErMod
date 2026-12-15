@@ -2,6 +2,7 @@ package net.wither.er.entity.mitachul;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
+import net.mcreator.er.ErMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -31,7 +32,7 @@ import java.util.Optional;
  */
 public class PyroAxeMitachurlAi {
     public static final TagKey<EntityType<?>> HILICHURL_TAG = TagKey.create(
-            Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("er", "hilichurl")
+            Registries.ENTITY_TYPE, new ResourceLocation(ErMod.MODID, "hilichurl")
     );
 
     /** 感知器扫描半径（格）。 */

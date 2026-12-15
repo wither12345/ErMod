@@ -12,6 +12,12 @@ public class DamageDisplay extends DisplayMessage {
     }
 
     @Override
+    public boolean check(long nowTime) {
+        return super.check(nowTime) && ERClientConfig.DAMAGE_DISPLAY.get();
+    }
+
+
+    @Override
     public String getDisplayText() {
         return String.valueOf(damage);
     }

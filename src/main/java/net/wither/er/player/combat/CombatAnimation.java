@@ -1,5 +1,6 @@
 package net.wither.er.player.combat;
 
+import net.mcreator.er.ERConfig;
 import net.mcreator.er.ErMod;
 import net.wither.er.item.fortuna.StellaFortuna;
 import net.minecraft.client.Minecraft;
@@ -23,35 +24,25 @@ import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber
 public class CombatAnimation {
-	private static int presstime = -1;
-
-	/*
-	@SubscribeEvent
-	public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-		Minecraft.getInstance().player.getCapability(ErCombatVariables.PLAYER_VARIABLES).ifPresent(cap -> {
-			cap.syncPlayerVariables(event.getEntity());
-		});
-	}
-
-	 */
+	private static int pressTime = -1;
 
 	@SubscribeEvent
 	public static void onAttack(AttackEntityEvent event) {
-		if (SwingAnimation(event.getEntity()))
+		if (canUseAnimation(event.getEntity()) && SwingAnimation(event.getEntity()))
 			event.setCanceled(true);
 	}
 
 	@SubscribeEvent
 	public static void onLeftClick(PlayerInteractEvent.LeftClickEmpty event) {
-		ErMod.PACKET_HANDLER.sendToServer(new AnimationMessage());
+		if(canUseAnimation(event.getEntity())){
+			ErMod.PACKET_HANDLER.sendToServer(new AnimationMessage());
+		}
 	}
 
     @SubscribeEvent
     public static void onLeftBlock(PlayerInteractEvent.LeftClickBlock event){
         Player player = event.getEntity();
-        if(player.getCapability(ErItemVariables.PLAYER_VARIABLES).orElse(new ErItemVariables.PlayerVariables()).Stella_Fortuna.getItem() instanceof StellaFortuna fortunas &&
-            fortunas.hasAnimation(player)
-        ){
+        if(canUseAnimation(player)){
             event.setCanceled(true);
             ErMod.PACKET_HANDLER.sendToServer(new AnimationMessage());
         }
@@ -59,9 +50,9 @@ public class CombatAnimation {
 
 	@SubscribeEvent
 	public static void onClientTick(TickEvent.ClientTickEvent event) {
-		if (presstime > 0) {
-			presstime--;
-			if (presstime == 0)
+		if (pressTime > 0) {
+			pressTime--;
+			if (pressTime == 0)
 				ErMod.PACKET_HANDLER.sendToServer(new ChargedAttackMessage());
 		}
 	}
@@ -70,10 +61,16 @@ public class CombatAnimation {
 	public static void onMouseButtonPressed(InputEvent.MouseButton.Post event) {
 		if (Minecraft.getInstance().level != null && Minecraft.getInstance().screen == null && event.getButton() == 0) {
 			if (event.getAction() == 1)
-				presstime = 10;
+				pressTime = 10;
 			if (event.getAction() == 0)
-				presstime = -1;
+				pressTime = -1;
 		}
+	}
+
+	private static boolean canUseAnimation(Player player) {
+		return ERConfig.ATTACK_ANIMATION.get() &&
+				player.getCapability(ErItemVariables.PLAYER_VARIABLES).map(var ->
+						var.Stella_Fortuna.getItem() instanceof StellaFortuna fortuna && fortuna.hasAnimation(player)).orElse(false);
 	}
 
 	public static boolean SwingAnimation(LivingEntity entity) {

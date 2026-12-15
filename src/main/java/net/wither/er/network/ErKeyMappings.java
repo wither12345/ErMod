@@ -12,7 +12,7 @@ import org.lwjgl.glfw.GLFW;
 
 @Mod.EventBusSubscriber(value = {Dist.CLIENT})
 public class ErKeyMappings {
-	public static final KeyMapping SkillKey = new KeyMapping("key.er.key_r", GLFW.GLFW_KEY_R, "key.categories.misc") {
+	public static final KeyMapping SKILL_KEY = new KeyMapping("key.er.key_r", GLFW.GLFW_KEY_R, "key.categories.misc") {
 		private boolean isDownOld = false;
 
 		@Override
@@ -29,7 +29,7 @@ public class ErKeyMappings {
 			isDownOld = isDown;
 		}
 	};
-	public static final KeyMapping BurstKey = new KeyMapping("key.er.key_c", GLFW.GLFW_KEY_C, "key.categories.misc") {
+	public static final KeyMapping BURST_KEY = new KeyMapping("key.er.key_c", GLFW.GLFW_KEY_C, "key.categories.misc") {
 		private boolean isDownOld = false;
 
 		@Override
@@ -49,7 +49,8 @@ public class ErKeyMappings {
 
 	@SubscribeEvent
 	public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
-		event.register(SkillKey);
+		event.register(SKILL_KEY);
+		event.register(BURST_KEY);
 	}
 
 	@Mod.EventBusSubscriber({Dist.CLIENT})
@@ -57,7 +58,8 @@ public class ErKeyMappings {
 		@SubscribeEvent
 		public static void onClientTick(TickEvent.ClientTickEvent event) {
 			if (Minecraft.getInstance().screen == null) {
-				SkillKey.consumeClick();
+				SKILL_KEY.consumeClick();
+				BURST_KEY.consumeClick();
 			}
 		}
 	}
