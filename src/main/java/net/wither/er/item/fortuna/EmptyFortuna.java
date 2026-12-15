@@ -5,11 +5,9 @@ import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.item.SwordItem;
 import net.wither.er.client.animations.TravelerAnimation;
 import net.wither.er.elements.Element;
-import net.wither.er.init.ErAttributeRegister;
 import net.wither.er.item.data.FortunaData;
 import net.wither.er.item.data.SkillData;
 import net.wither.er.network.ErCombatVariables;
@@ -135,9 +133,8 @@ public class EmptyFortuna extends StellaFortuna {
 
         if (time <= this.getFinishTick(entity, animationId) && animationId <= this.getNormal(entity) && entity.getPersistentData().getBoolean("WaitingChargeAttack")) {
             ErCombatVariables.PlayerVariables vars = entity.getData(ErCombatVariables.PLAYER_VARIABLES);
-            AttributeInstance instance = entity.getAttribute(ErAttributeRegister.STAMINA_COST);
 
-            double multi = instance == null ? 1 : instance.getValue();
+            double multi = this.getStaminaCost(entity);
             if (vars.stamina >= this.getChargedAttackCost(entity) * multi) {
                 vars.stamina -= this.getChargedAttackCost(entity) * multi;
                 vars.animationId = 10;

@@ -131,11 +131,11 @@ public class ErModEntities {
 	public static final DeferredHolder<EntityType<?>, EntityType<FlowEntity>> FLOW_ENTITY = register("flow_entity",
 			EntityType.Builder.<FlowEntity>of(FlowEntity::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).noSave().setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 1.5f));
 	public static final DeferredHolder<EntityType<?>, EntityType<TreasureHoardersScout>> TREASURE_HOARDERS_SCOUT = register("treasure_hoarders_scout",
-			EntityType.Builder.of(TreasureHoardersScout::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 1.5f));
+			EntityType.Builder.of(TreasureHoardersScout::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 1.8f));
 	public static final DeferredHolder<EntityType<?>, EntityType<ThrownKnife>> THROWN_KNIFE = register("thrown_knife",
 			EntityType.Builder.<ThrownKnife>of(ThrownKnife::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
 	public static final DeferredHolder<EntityType<?>, EntityType<BlazingAxeMitachurl>> BLAZING_AXE_MITACHURL = register("blazing_axe_mitachurl",
-			EntityType.Builder.of(BlazingAxeMitachurl::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 2f));
+			EntityType.Builder.of(BlazingAxeMitachurl::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).sized(0.8f, 2.5f));
 	public static final DeferredHolder<EntityType<?>, EntityType<MitachurlThrownSlime>> MITACHURL_THROWN_SLIME = register("mitachurl_thrown_slime",
 			EntityType.Builder.<net.wither.er.entity.mitachul.MitachurlThrownSlime>of(MitachurlThrownSlime::new, MobCategory.MISC).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
 

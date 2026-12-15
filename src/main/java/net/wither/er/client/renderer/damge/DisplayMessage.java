@@ -22,8 +22,8 @@ public abstract class DisplayMessage {
         this.type = type;
     }
 
-    public boolean check(long now_time) {
-        return added_tick + MAX_TIME < now_time;
+    public boolean check(long nowTime) {
+        return added_tick + MAX_TIME < nowTime || nowTime < added_tick;
     }
 
     public abstract String getDisplayText();

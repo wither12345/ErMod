@@ -14,7 +14,6 @@
     "ItemMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
-    "LocalPlayerMixin",
     "PlayerMixin",
     "ProjectileMixin",
     "ProjectileWeaponItemMixin",
@@ -22,13 +21,15 @@
     "RangedAttributeAccessor",
     "ServerPlayerMixin",
     "VillagerMixin",
-    "WanderingTraderMixin"
+    "WanderingTraderMixin",
+    "client.LocalPlayerMixin"
   ],
   "client": [
-    "AgeableListModelMixin",
     "BakedGlyphMixin",
-    "HumanoidModelMixin",
-    "PlayerModelMixin"
+    "client.AgeableListModelMixin",
+    "client.HumanoidModelMixin",
+    "client.LivingEntityRenderMixin",
+    "client.PlayerModelMixin"
   ],
   "minVersion": "0.8"
 }

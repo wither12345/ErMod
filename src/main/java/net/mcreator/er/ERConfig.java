@@ -36,6 +36,7 @@ public class ERConfig {
 	private static final List<String> flower_of_life_main = List.of("minecraft:generic.max_health,14,0") ;
 
 	public static final ModConfigSpec.ConfigValue<Boolean> ARMOR_RULE_MODIFY;
+	public static final ModConfigSpec.ConfigValue<Boolean> ATTACK_ANIMATION;
 	/*
 	 * dmg : 1:7
 	 * hp  : 1:45-1：50
@@ -132,7 +133,9 @@ public class ERConfig {
 		BUILDER.pop();
 		BUILDER.pop();
 		BUILDER.push("combat");
-		ARMOR_RULE_MODIFY = BUILDER.comment("This will change armor calculation rules").define("armor rule modify", true);
+		ARMOR_RULE_MODIFY = BUILDER.comment("This will change armor calculation rules").define("armor_rule", true);
+		ATTACK_ANIMATION = BUILDER.comment("When open, attack animation will be played").define("attack_animation", true);
+
 		BUILDER.pop();
 		SPEC = BUILDER.build();
 	}

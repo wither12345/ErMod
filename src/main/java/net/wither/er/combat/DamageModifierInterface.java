@@ -6,7 +6,7 @@ import net.minecraft.world.entity.Entity;
 public interface DamageModifierInterface {
     EntityHurtEvent.DamageModifier er$getModifier() ;
     void er$reset();
-    boolean er$oriEmpty();
+    boolean er$containElement();
     Entity er$getTarget();
     void er$setTarget(Entity entity);
 }

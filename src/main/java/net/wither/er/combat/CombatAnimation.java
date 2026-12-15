@@ -1,7 +1,7 @@
 package net.wither.er.combat;
 
+import net.mcreator.er.ERConfig;
 import net.mcreator.er.ErMod;
-import net.wither.er.item.fortuna.StellaFortuna;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -23,13 +23,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.wither.er.item.fortuna.StellaFortuna;
 import net.wither.er.network.ErCombatVariables;
 import net.wither.er.network.ErItemVariables;
 import org.jetbrains.annotations.NotNull;
 
 @EventBusSubscriber
 public class CombatAnimation {
-	private static int presstime = -1;
+	private static int pressTime = -1;
 
 	@SubscribeEvent
 	public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
@@ -39,19 +40,21 @@ public class CombatAnimation {
 
 	@SubscribeEvent
 	public static void onAttack(AttackEntityEvent event) {
-		if (SwingAnimation(event.getEntity()))
+		if (canUseAnimation(event.getEntity()) && SwingAnimation(event.getEntity()))
 			event.setCanceled(true);
 	}
 
 	@SubscribeEvent
 	public static void onLeftClick(PlayerInteractEvent.LeftClickEmpty event) {
-		PacketDistributor.sendToServer(new AnimationMessage());
+		if (canUseAnimation(event.getEntity())) {
+			PacketDistributor.sendToServer(new AnimationMessage());
+		}
 	}
 
     @SubscribeEvent
     public static void onLeftBlock(PlayerInteractEvent.LeftClickBlock event){
         Player player = event.getEntity();
-        if(player.getData(ErItemVariables.PLAYER_VARIABLES).Stella_Fortuna.getItem() instanceof StellaFortuna fortunas && fortunas.hasAnimation(player)){
+        if(canUseAnimation(player)){
             event.setCanceled(true);
             PacketDistributor.sendToServer(new AnimationMessage());
         }
@@ -59,9 +62,9 @@ public class CombatAnimation {
 
 	@SubscribeEvent
 	public static void onClientTick(ClientTickEvent.Post event) {
-		if (presstime > 0) {
-			presstime--;
-			if (presstime == 0)
+		if (pressTime > 0) {
+			pressTime--;
+			if (pressTime == 0)
 				PacketDistributor.sendToServer(new ChargedAttackMessage());
 		}
 	}
@@ -70,10 +73,16 @@ public class CombatAnimation {
 	public static void onMouseButtonPressed(InputEvent.MouseButton.Post event) {
 		if (Minecraft.getInstance().level != null && Minecraft.getInstance().screen == null && event.getButton() == 0) {
 			if (event.getAction() == 1)
-				presstime = 10;
+				pressTime = 10;
 			if (event.getAction() == 0)
-				presstime = -1;
+				pressTime = -1;
 		}
+	}
+
+	private static boolean canUseAnimation(Player player) {
+		return ERConfig.ATTACK_ANIMATION.get() &&
+				player.getData(ErItemVariables.PLAYER_VARIABLES).Stella_Fortuna.getItem() instanceof StellaFortuna fortunas &&
+				fortunas.hasAnimation(player);
 	}
 
 	public static boolean SwingAnimation(LivingEntity entity) {

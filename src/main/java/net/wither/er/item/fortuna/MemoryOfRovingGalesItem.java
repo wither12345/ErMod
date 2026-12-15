@@ -35,7 +35,6 @@ import net.wither.er.elements.ElementSource;
 import net.wither.er.elements.IAuraContainerOwner;
 import net.wither.er.entity.EnergyOrb;
 import net.wither.er.init.ElementRegistry;
-import net.wither.er.init.ErAttributeRegister;
 import net.wither.er.item.data.FortunaData;
 import net.wither.er.network.ErCombatVariables;
 
@@ -292,9 +291,8 @@ public class MemoryOfRovingGalesItem extends StellaFortuna {
 
         if (time <= this.getFinishTick(entity, animationId) && animationId < this.getNormal(entity) && entity.getPersistentData().getBoolean("WaitingChargeAttack")) {
 			ErCombatVariables.PlayerVariables vars = entity.getData(ErCombatVariables.PLAYER_VARIABLES);
-            AttributeInstance instance = entity.getAttribute(ErAttributeRegister.STAMINA_COST);
 
-            double multi = instance == null ? 1 : instance.getValue();
+            double multi = this.getStaminaCost(entity);
             if (vars.stamina >= this.getChargedAttackCost(entity) * multi) {
 				vars.stamina -= this.getChargedAttackCost(entity) * multi;
 				vars.animationId = 10;

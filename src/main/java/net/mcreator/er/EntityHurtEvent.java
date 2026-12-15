@@ -127,10 +127,10 @@ public class EntityHurtEvent {
 				elemental_mastery = living.getAttributeValue(ErModAttributes.ELEMENTAL_MASTERY);
             ElementSource source = elementSourceInterface.er$getSource();
 			if(source != null) {
-                handleItemInHand(entity, source, modifier, InteractionHand.MAIN_HAND);
-                handleItemInHand(entity, source, modifier, InteractionHand.OFF_HAND);
+                handleItemInHand(entity, source.copy(), modifier, InteractionHand.MAIN_HAND);
+                handleItemInHand(entity, source.copy(), modifier, InteractionHand.OFF_HAND);
+                auraOwner.er$getAuraContainer().addAura(auraOwner, source.copy(), modifier, sourceentity);
 
-                auraOwner.er$getAuraContainer().addAura(auraOwner, source, modifier, sourceentity);
                 applyElementMultiply(source.getElement(), entity, sourceentity, modifier);
                 handleDelusion(sourceentity, entity, modifier, amount);
             }
@@ -189,13 +189,12 @@ public class EntityHurtEvent {
      */
     private static void handleArtifactWeaponAttack(DamageSource damagesource, LivingEntity entity, DamageModifier modifier){
         Entity sourceentity = damagesource.getEntity();
-        Object2IntMap<Holder<ArtifactEffect>> map = ((IErEntity)entity).er$getEffectMap();
-        for(Object2IntMap.Entry<Holder<ArtifactEffect>> effect : map.object2IntEntrySet()){
-            if(effect.getKey().value() instanceof DamageAbility damageAbility){
-                damageAbility.onHurt(damagesource, entity, modifier, effect.getIntValue());
-            }
-        }
         if(sourceentity instanceof LivingEntity living) {
+            Object2IntMap<Holder<ArtifactEffect>> map = ((IErEntity)living).er$getEffectMap();
+            for(Object2IntMap.Entry<Holder<ArtifactEffect>> effect : map.object2IntEntrySet()){
+                if(effect.getKey().value() instanceof DamageAbility damageAbility)
+                    damageAbility.onHurt(damagesource, entity, modifier, effect.getIntValue());
+            }
             WeaponRefinement refinement = living.getMainHandItem().get(DataComponentsRegister.WEAPON_REFINEMENT.get());
             if (refinement != null && refinement.getAbility() instanceof DamageAbility damageAbility)
                 damageAbility.onHurt(damagesource, entity, modifier, refinement.refineLevel());
@@ -291,7 +290,7 @@ public class EntityHurtEvent {
         }
         ElementSourceInterface elementSourceInterface = (ElementSourceInterface) source;
 
-        if (!damageModifierInterface.er$oriEmpty())
+        if (damageModifierInterface.er$containElement())
             return;
 
         for(Element.Category category : Element.Category.values()){

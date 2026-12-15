@@ -16,6 +16,11 @@ public class ReactionDisplay extends DisplayMessage {
     }
 
     @Override
+    public boolean check(long nowTime) {
+        return super.check(nowTime) && ERClientConfig.REACTION_DISPLAY.get();
+    }
+
+    @Override
     public String getDisplayText() {
         return displayText;
     }

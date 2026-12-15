@@ -36,7 +36,7 @@ public class ErConfigRegister {
 		*/
 	@SubscribeEvent
 	public static void commonSetup(FMLConstructModEvent event) {
-		ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, ERConfig.SPEC, "er-common.toml");
+		ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.SERVER, ERConfig.SPEC, "er-common.toml");
 		ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.CLIENT, ERClientConfig.SPEC, "er-client.toml");
 	}
 

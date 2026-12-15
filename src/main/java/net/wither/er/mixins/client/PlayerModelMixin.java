@@ -1,4 +1,4 @@
-package net.wither.er.mixins;
+package net.wither.er.mixins.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HierarchicalModel;

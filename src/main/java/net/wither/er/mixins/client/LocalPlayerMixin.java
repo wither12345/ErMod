@@ -1,4 +1,4 @@
-package net.wither.er.mixins;
+package net.wither.er.mixins.client;
 
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.Minecraft;
