@@ -40,8 +40,6 @@ repo/
 !**/src/**/repo/
 
 ###self###
-generater.py
-registers.xlsx
 er.mcreator
 /.mcreator/
 /extract/

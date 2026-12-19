@@ -2,7 +2,9 @@ package net.wither.er.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mcreator.er.ERClientConfig;
 import net.mcreator.er.EntityHurtEvent;
+import net.mcreator.er.ErMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.EntityModel;
@@ -10,11 +12,14 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityAttachment;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -35,7 +40,9 @@ import java.util.List;
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(value = {Dist.CLIENT})
 public class ErRenderers {
-    @SubscribeEvent
+	private static final TagKey<EntityType<?>> BYPASSES_LEVEL_DISPLAY = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ErMod.MODID, "bypasses_level_display"));
+
+	@SubscribeEvent
 	public static void onEntityRender(RenderLivingEvent.Pre<? extends LivingEntity, ? extends EntityModel<?>> event) {
 		LivingEntity entity = event.getEntity();
 		PoseStack poseStack = event.getPoseStack();
@@ -77,6 +84,9 @@ public class ErRenderers {
 	}
 
 	private static void renderLevel(Entity entity, PoseStack posestack, MultiBufferSource bufferSource, LivingEntityRenderer<? extends LivingEntity, ? extends EntityModel<?>> renderer, int packedLight, float partialTick) {
+		if(entity.getType().is(BYPASSES_LEVEL_DISPLAY))
+			return;
+
 		Vec3 vec3 = entity.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, entity.getViewYRot(partialTick));
 		if (vec3 != null) {
 			boolean flag = !entity.isDiscrete();
@@ -88,7 +98,7 @@ public class ErRenderers {
 			Matrix4f matrix4f = posestack.last().pose();
 			float f = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
 			int j = (int) (f * 255.0F) << 24;
-			Component level = Component.literal("level." + EntityHurtEvent.getEntityLevel(entity));
+			Component level = Component.literal(ERClientConfig.LEVEL_DISPLAY.get().replaceFirst("<lv>" , Integer.toString(EntityHurtEvent.getEntityLevel(entity))));
 			Font font = renderer.getFont();
 			float f1 = (float) (-font.width(level) / 2);
 			font.drawInBatch(level, f1, 0, 553648127, false, matrix4f, bufferSource, flag ? Font.DisplayMode.SEE_THROUGH : Font.DisplayMode.NORMAL, j, packedLight);

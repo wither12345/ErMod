@@ -7,6 +7,7 @@ public class ERClientConfig {
 	public static final ModConfigSpec SPEC;
 	public static final ModConfigSpec.EnumValue<HealthBarEnum> PLAYER_HEALTH;
 
+	public static final ModConfigSpec.ConfigValue<String> LEVEL_DISPLAY;
 	public static final ModConfigSpec.BooleanValue DAMAGE_DISPLAY;
 	public static final ModConfigSpec.BooleanValue REACTION_DISPLAY;
     public static final ModConfigSpec.DoubleValue DAMAGE_SCALE;
@@ -14,6 +15,9 @@ public class ERClientConfig {
     public static final ModConfigSpec.DoubleValue REACTION_SCALE;
     public static final ModConfigSpec.IntValue DAMAGE_SHADE;
 	static {
+		BUILDER.push("level");
+		LEVEL_DISPLAY = BUILDER.comment("Enable level display").define("display_level" , "level.<lv>");
+		BUILDER.pop();
 		BUILDER.push("health_bar");
 		PLAYER_HEALTH = BUILDER.comment("This will change health bar's display").defineEnum("player_health_bar" , HealthBarEnum.Bar , HealthBarEnum.values());
 		BUILDER.pop();

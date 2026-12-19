@@ -6,36 +6,23 @@
 
 ## 1. 工作区性质
 
-这是一个 **MCreator + IDE 混合开发**的 Minecraft Mod 工作区。MCreator 为过去使用，以及部分简单逻辑，IDE 用于手写复杂逻辑。因此：
-- **不要随意重构 MCreator 自动生成的文件**，否则下次 MCreator 重新生成时会被覆盖。
-- **手写逻辑应尽量放在独立于 MCreator 生成目录的包中**。
-- 修改前先确认目标文件是「MCreator 生成」还是「用户手写」。
-
----
+这是一个 **NeoForge 1.21.1 Mod 工作区**，已脱离 MCreator：
+- 所有源码均为手写维护，可自由修改与重构。
+- 构建由 Gradle（net.neoforged.moddev 插件）直接完成，产物名格式：`er-<version>-neoforge-1.21.1.jar`。
+- 常见的 `// Start of user code block` 注释是 MCreator 遗留标记，仅作历史遗留，不再要求遵守。
 
 ## 2. 语言文件规范
 
-语言文件**不要**写到 `src/main/resources/assets/<modid>/lang/` 下。
-
-**统一写在 er.mcreator 文件中：**
-- .mcreator为类似Json的格式，内部有zh_cn en_us两个key
-- 写在这两下面
-- 防止mcreator覆盖语言文件
-
-**要求**：
-- 格式为标准 JSON。
+语言文件统一写在 `src/main/resources/assets/er/lang/` 下：
+- `zh_cn.json`、`en_us.json`
 - 新增翻译键时，zh_cn 与 en_us 必须同时添加，避免缺失。
 - 不要删除已有的翻译键，除非明确要求。
 
-## 3. 注册代码规范（MCreator 自动生成相关）
-### 有部分注册是和mcr公用一个.java。如:[ErModEntities.java](src/main/java/net/mcreator/er/init/ErModEntities.java)
-- 这些修改需位于如
-- // Start of user code block custom entities
-- // End of user code block custom entities
-- 的注释之间
-### 若无，则先观察是否有另外的注册文件于net.wither.er包下 
-- 若有，则在该文件中添加注册代码
-- 若无，则创建一个新的注册文件，不需添加//Start/End注释
+## 3. 注册代码规范
+
+- 历史遗留的 `net.mcreator.er` 包（init、block、item、entity 等）仍为有效源码，可直接编辑。
+- 手写逻辑放在 `net.wither.er` 包下。
+- 新增注册时，先在 `net.wither.er.init` 下查找是否有对应注册文件；没有则新建。
 
 ## 4. 反编译 / 解码临时文件
 ### 需要临时反编译、解码、查看原版或其他 Mod 的实现时：
@@ -45,26 +32,27 @@
 - 读取 extract/ 下内容时，仅作为参考，不要直接复制粘贴到正式源码中，需根据实际工作区版本适配。
 
 ## 5. 版本与依赖
-- Minecraft 版本：以 gradle.properties / build.gradle 中的实际配置为准（常见 1.20.1 / 1.21.1）。
-- 加载器：Forge / NeoForge，以实际构建配置为准。
+- Minecraft 版本：1.21.1
+- 加载器：NeoForge，版本以 `build.gradle` 中 `neoForge.version` 为准（当前 21.1.190）。
+- 依赖（JEI、Xaero 系列等）在 `build.gradle` 中声明。
 - 修改代码前，请先确认目标 API 是否存在于当前版本。
 
 ## 6. Agent 行为约定
-1. 先确认，后修改：不确定文件是否由 MCreator 生成时，先询问或搜索文件头部注释。
-2. 最小改动：只改必要的部分，避免大范围重构。
-3. 保留用户代码块：任何情况下不得删除或破坏 // Start of user code block 标记。
-4. 语言文件双写：修改翻译时 zh_cn 与 en_us 同步。
-5. 反编译资料：需要查阅原版/其他 Mod 实现时，优先在 extract/ 下查找，没有则说明需要用户提供。或自己反编译到 extract/ 下。
-6. 生成代码保护：若必须修改 MCreator 生成的非用户代码块部分，先明确告知用户风险并等待确认。
+1. 先确认，后修改：不确定影响面时先搜索或询问。
+2. 最小改动：只改必要的部分，避免无关重构。
+3. 语言文件双写：修改翻译时 zh_cn 与 en_us 同步。
+4. MCreator 遗留标记：`// Start of user code block ... // End of user code block` 标记可以保留也可以移除，但不得破坏标记内的有效代码。
+5. 反编译资料：需要查阅原版/其他 Mod 实现时，优先在 extract/ 下查找，没有则说明需要用户提供，或自己反编译到 extract/ 下。
 
-## 7. 快速检查清单
-### 修改前：
-- [ ] 目标文件是否在 MCreator 生成目录（net.mcreator.er.init 等）？
-- [ ] 若是，改动是否在 // Start of user code block 内？
-- [ ] 语言文件是否写在 er.mcreator/zh_cn.json 和 en_us.json？
-- [ ] 是否需要参考原版/其他 Mod？→ 去 extract/ 找。
-- [ ] 版本与加载器是否与 build.gradle 一致？
+## 7. 构建与产物
+- 常用命令（在工作区根目录执行）：
+  - `./gradlew build`：完整构建
+  - `./gradlew jar`：仅打包
+  - `./gradlew runClient`：启动客户端
+- 产物路径：`build/libs/er-<version>-neoforge-1.21.1.jar`
+
+## 8. 快速检查清单
 ### 修改后：
-- [ ] 未破坏任何 MCreator 用户代码块标记。
 - [ ] zh_cn 与 en_us 翻译键一一对应。
 - [ ] 未在正式源码目录留下临时反编译文件。
+- [ ] 版本号与构建配置一致。

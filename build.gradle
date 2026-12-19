@@ -3,10 +3,38 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.141'
 }
 
-version = '1.0'
-base.archivesName = "modid"
+version = '1.2.10'
+base.archivesName = "er"
+
+def modVersion = project.version.toString()
+
+tasks.named('jar', Jar) {
+    archiveClassifier = 'neoforge-1.21.1'
+}
+
+processResources {
+    inputs.property 'mod_version', modVersion
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand 'mod_version': modVersion
+    }
+}
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven {
+        name = "Progwml6's maven"
+        url = "https://dvs1.progwml6.com/files/maven/"
+    }
+    maven {
+        name = "Jared's maven"
+        url = "https://maven.blamejared.com/"
+    }
+    maven {
+        name = "ModMaven"
+        url = "https://modmaven.dev"
+    }
+}
 
 neoForge {
     version = "21.1.190"
@@ -14,13 +42,6 @@ neoForge {
     runs {
         client {
             client()
-
-            def mcreatorJvmOptions = System.getenv('MCREATOR_JVM_OPTIONS')
-            if (mcreatorJvmOptions) {
-                mcreatorJvmOptions.split("\\s+").findAll { it.trim() }.each { arg ->
-                    jvmArgument(arg)
-                }
-            }
         }
         server {
             server()
@@ -33,7 +54,7 @@ neoForge {
     }
 
     mods {
-        mcreator {
+        er {
             sourceSet sourceSets.main
         }
     }
@@ -43,4 +64,17 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
-apply from: 'mcreator.gradle'
+dependencies {
+    compileOnly files(
+        'libs/xaerominimap-neoforge-1.21.1-26.6.0.jar',
+        'libs/xaeroworldmap-neoforge-1.21.1-1.47.0.jar'
+    )
+    runtimeOnly files(
+            'libs/xaerominimap-neoforge-1.21.1-26.6.0.jar',
+            'libs/xaeroworldmap-neoforge-1.21.1-1.47.0.jar'
+    )
+
+    compileOnly("mezz.jei:jei-1.21.1-common-api:19.21.0.247")
+    compileOnly("mezz.jei:jei-1.21.1-neoforge-api:19.21.0.247")
+    runtimeOnly("mezz.jei:jei-1.21.1-neoforge:19.21.0.247")
+}

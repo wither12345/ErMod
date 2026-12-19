@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft:mace",
     "er:polar_star"
   ]
 }

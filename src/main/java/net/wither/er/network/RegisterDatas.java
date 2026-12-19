@@ -25,6 +25,7 @@ public class RegisterDatas {
 	    registrar.commonToServer(LineMechanismMessage.TYPE, LineMechanismMessage.STREAM_CODEC, LineMechanismMessage::handle);
 	    registrar.commonToClient(MuteShakeData.TYPE, MuteShakeData.STREAM_CODEC, MuteShakeData::handle);
         registrar.playToClient(PreviewBlossomData.TYPE, PreviewBlossomData.STREAM_CODEC, PreviewBlossomData::handle);
+        registrar.playToClient(LeyLineWaypointActivated.TYPE, LeyLineWaypointActivated.STREAM_CODEC, LeyLineWaypointActivated::handle);
         registrar.commonToServer(StartBlossom.TYPE, StartBlossom.STREAM_CODEC, StartBlossom::handle);
     }
 }

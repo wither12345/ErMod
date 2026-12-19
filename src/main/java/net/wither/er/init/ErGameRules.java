@@ -28,6 +28,5 @@ public class ErGameRules {
             }
             ErSyncGameRule.update(value.get() ? 0b0011 : 0b0001);
         }));
-
     }
 }
