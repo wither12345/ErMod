@@ -119,17 +119,6 @@ public class ERConfig {
 					"er:crit_damage,0.0777,0",
 					"er:crit_rate,0.0389,0"
 				), ele -> ele instanceof String);
-		
-		/*
-		FLOWER_OF_LIFE_MAIN_ATTR = BUILDER.comment("This control Flower of Life's main attribute").define("flower_of_life_main", "minecraft:generic.max_health,14,0");
-		PLUME_OF_DEATH_ATTR = BUILDER.comment("This control Plume of Death's main attribute").define("plume_of_death_main", "minecraft:generic.attack_damage,3,0");
-		SANDS_OF_EON_ATTR = BUILDER.comment("This control Sands of Eon's main attribute").define("sands_of_eon_main",
-				"minecraft:generic.max_health,0.07,1;minecraft:generic.attack_damage,0.07,1;minecraft:generic.armor,0.087,1;er:elemental_mastery,28,0;er:energy_recharge,7.8,0");
-		GOBLET_OF_EONOTHEM_ATTR = BUILDER.comment("This control Goblet of Eonothem's main attribute").define("goblet_of_eonothem_main",
-				"minecraft:generic.max_health,0.07,1; minecraft:generic.attack_damage,0.07,1; minecraft:generic.armor,0.087,1; er:elemental_mastery,28,0; er:elemental_mastery,28,0; er:anemo_dmg_bonus,0.07,1; er:cryo_dmg_bonus,0.07,1; er:dendro_dmg_bonus,0.07,1; er:electro_dmg_bonus,0.07,1; er:geo_dmg_bonus,0.07,1; er:hydro_dmg_bonus,0.07,1; er:pyro_dmg_bonus,0.07,1; er:physical_dmg_bonus,8.7,1");
-		CIRCLET_OF_LOGOS_ATTR = BUILDER.comment("This control Circlet of Logos' main attribute").define("circlet_of_logos_main",
-				"minecraft:generic.max_health,0.07,1; minecraft:generic.attack_damage,0.07,1; minecraft:generic.armor,0.087,1;er:elemental_mastery,28,0; er:elemental_mastery,28,0; er:crit_damage,0.093,1;");
-				*/
 		BUILDER.pop();
 		BUILDER.pop();
 		BUILDER.push("combat");

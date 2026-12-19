@@ -11,25 +11,30 @@
     "DamageSourceMixin",
     "ExplosionDamageCalculatorMixin",
     "FireworkPocketEntityMixin",
-    "ItemMixin",
-    "ItemStackMixin",
     "LivingEntityMixin",
     "PlayerMixin",
     "ProjectileMixin",
-    "ProjectileWeaponItemMixin",
     "RangedAttackGoalAccessor",
     "RangedAttributeAccessor",
     "ServerPlayerMixin",
     "VillagerMixin",
     "WanderingTraderMixin",
-    "client.LocalPlayerMixin"
+    "client.LocalPlayerMixin",
+    "item.ItemMixin",
+    "item.ItemStackMixin",
+    "item.MaceItemMixin",
+    "item.MapItemMixin",
+    "item.MapItemSavedDataMixin",
+    "item.ProjectileWeaponItemMixin",
+    "network.ClientboundMapItemDataPacketMixin"
   ],
   "client": [
     "BakedGlyphMixin",
     "client.AgeableListModelMixin",
     "client.HumanoidModelMixin",
     "client.LivingEntityRenderMixin",
-    "client.PlayerModelMixin"
+    "client.PlayerModelMixin",
+    "xaero.WaypointTeleportMixin"
   ],
   "minVersion": "0.8"
 }

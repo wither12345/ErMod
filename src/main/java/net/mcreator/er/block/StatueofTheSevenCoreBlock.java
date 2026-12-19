@@ -115,7 +115,7 @@ public class StatueofTheSevenCoreBlock extends Block implements SimpleWaterlogge
                 ItemHandlerHelper.giveItemToPlayer(entity, new ItemStack(ErModItems.MEMORY_OF_ROVING_GALES.get()));
         }
         if (entity.getMainHandItem().is(ErModItems.LEY_LINE_MAP)) {
-            LeyLineMapItem.putWaypoint(entity.getMainHandItem(), entity.level(), x, y, z, true);
+            LeyLineMapItem.putWaypoint(entity.getMainHandItem(), entity.level(), pos, true, entity);
         }
 		return InteractionResult.SUCCESS;
 	}
