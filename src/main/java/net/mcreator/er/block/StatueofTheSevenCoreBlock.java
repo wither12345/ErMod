@@ -116,7 +116,7 @@ public class StatueofTheSevenCoreBlock extends Block implements SimpleWaterlogge
             });
         }
         if (entity.getMainHandItem().is(ErModItems.LEY_LINE_MAP.get()))
-            LeyLineMapItem.putWaypoint(entity.getMainHandItem(), entity.level(), x, y, z, true);
+            LeyLineMapItem.putWaypoint(entity.getMainHandItem(), entity.level(), pos, true, entity);
 		return InteractionResult.SUCCESS;
 	}
 

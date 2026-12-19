@@ -7,6 +7,9 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.TickTask;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
+import net.wither.er.client.gui.ErConfigScreens;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -75,6 +78,7 @@ public class ErMod {
 		GlobalModifiers.MODIFIERS.register(bus);
 		context.registerConfig(ModConfig.Type.CLIENT, ERClientConfig.SPEC);
 		context.registerConfig(ModConfig.Type.SERVER, ERConfig.SPEC);
+		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ErConfigScreens::register);
 		// End of user code block mod init
 	}
 

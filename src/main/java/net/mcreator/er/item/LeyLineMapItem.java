@@ -1,33 +1,33 @@
 package net.mcreator.er.item;
 
-import org.jetbrains.annotations.NotNull;
-
-import net.wither.er.world.inventory.LeyLineMapGuiMenu;
-
-import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.item.MapItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.mcreator.er.init.ErModItems;
-import net.mcreator.er.init.ErModBlocks;
-
 import io.netty.buffer.Unpooled;
+import net.mcreator.er.ErMod;
+import net.mcreator.er.init.ErModBlocks;
+import net.mcreator.er.init.ErModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import net.minecraftforge.network.PacketDistributor;
+import net.wither.er.item.data.IMapItemSavedData;
+import net.wither.er.item.data.MapWaypoint;
+import net.wither.er.network.LeyLineWaypointActivated;
+import net.wither.er.world.inventory.LeyLineMapGuiMenu;
+import org.jetbrains.annotations.NotNull;
 
 public class LeyLineMapItem extends MapItem {
 	public LeyLineMapItem() {
@@ -57,8 +57,8 @@ public class LeyLineMapItem extends MapItem {
 	public @NotNull InteractionResult useOn(@NotNull UseOnContext context) {
 		super.useOn(context);
 		BlockPos locate = context.getClickedPos();
-		if ((context.getLevel().getBlockState(BlockPos.containing(locate.getX(), locate.getY(), locate.getZ()))).getBlock() == ErModBlocks.TELEPORT_WAYPOINT.get())
-			putWaypoint(context.getItemInHand(), context.getLevel(), context.getClickedPos().getX(), context.getClickedPos().getY(), context.getClickedPos().getZ(), false);
+		if (context.getLevel().getBlockState(locate).getBlock() == ErModBlocks.TELEPORT_WAYPOINT.get())
+			putWaypoint(context.getItemInHand(), context.getLevel(), locate, false, context.getPlayer());
 		return InteractionResult.SUCCESS;
 	}
 
@@ -87,18 +87,18 @@ public class LeyLineMapItem extends MapItem {
 		return getSavedData(mapid, level);
 	}
 
-	public static void putWaypoint(ItemStack map, Level level, int x, int y, int z, boolean type) {
+	public static void putWaypoint(ItemStack map, Level level, BlockPos pos, boolean type, Player player) {
 		//0 teleport 1 statue
 		if (map.getItem() instanceof LeyLineMapItem) {
 			MapItemSavedData data = getMapData(map, level);
 			if (data.dimension != level.dimension())
 				return;
 			int range = 64 << data.scale;
-			if (x <= data.centerX - range || x >= data.centerX + range || z <= data.centerZ - range || z >= data.centerZ + range)
+			if (pos.getX() <= data.centerX - range || pos.getX() >= data.centerX + range || pos.getZ() <= data.centerZ - range || pos.getZ() >= data.centerZ + range)
 				return;
-			CompoundTag tag = map.getOrCreateTag().getCompound("WayPoints");
-			tag.putByte(x + "," + y + "," + z, type ? (byte) 2 : (byte) 1);
-			map.getOrCreateTag().put("WayPoints", tag);
+			((IMapItemSavedData)data).er$addWayPoint(new MapWaypoint(type, pos));
+			if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer)
+				ErMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new LeyLineWaypointActivated(pos.getX(), pos.getY(), pos.getZ(), type ? 2 : 1));
 		}
 	}
 
