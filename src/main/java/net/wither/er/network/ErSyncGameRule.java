@@ -28,6 +28,8 @@ public record ErSyncGameRule(int values) {
 
 
 	public static void handle(final ErSyncGameRule data, final Supplier<NetworkEvent.Context> contextSupplier) {
+		if (Minecraft.getInstance().level == null)
+			return;
 		if (!Minecraft.getInstance().level.isClientSide())
 			return;
 		contextSupplier.get().enqueueWork(() -> {

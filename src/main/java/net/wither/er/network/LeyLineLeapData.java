@@ -17,6 +17,10 @@ public record LeyLineLeapData(int x, int y, int z) {
 		this(buffer.readInt(), buffer.readInt(), buffer.readInt());
 	}
 
+	public LeyLineLeapData(BlockPos pos) {
+		this(pos.getX(), pos.getY(), pos.getZ());
+	}
+
 	public static void buffer(LeyLineLeapData message, FriendlyByteBuf buffer) {
 		buffer.writeInt(message.x());
 		buffer.writeInt(message.y());

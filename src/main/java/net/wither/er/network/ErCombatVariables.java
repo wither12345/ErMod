@@ -32,19 +32,19 @@ public class ErCombatVariables {
 		@SubscribeEvent
 		public static void onPlayerLoggedInSyncPlayerVariables(PlayerEvent.PlayerLoggedInEvent event) {
 			if (event.getEntity() instanceof ServerPlayer player)
-				player.getCapability(PLAYER_VARIABLES).ifPresent(capability -> capability.syncPlayerVariables(player));
+				VariableHandlers.scheduleSync(player);
 		}
 
 		@SubscribeEvent
 		public static void onPlayerRespawnedSyncPlayerVariables(PlayerEvent.PlayerRespawnEvent event) {
 			if (event.getEntity() instanceof ServerPlayer player)
-                player.getCapability(PLAYER_VARIABLES).ifPresent(capability -> capability.syncPlayerVariables(player));
+				VariableHandlers.scheduleSync(player);
 		}
 
 		@SubscribeEvent
 		public static void onPlayerChangedDimensionSyncPlayerVariables(PlayerEvent.PlayerChangedDimensionEvent event) {
 			if (event.getEntity() instanceof ServerPlayer player)
-                player.getCapability(PLAYER_VARIABLES).ifPresent(capability -> capability.syncPlayerVariables(player));
+				VariableHandlers.scheduleSync(player);
 		}
 
 

@@ -39,6 +39,7 @@ public class RegisterDatas {
         ErMod.addNetworkMessage(MuteShakeData.class, MuteShakeData::buffer, MuteShakeData::new, MuteShakeData::handle);
         ErMod.addNetworkMessage(PreviewBlossomData.class, PreviewBlossomData::buffer, PreviewBlossomData::new, PreviewBlossomData::handle);
         ErMod.addNetworkMessage(StartBlossom.class, StartBlossom::buffer, StartBlossom::new, StartBlossom::handle);
+		ErMod.addNetworkMessage(LeyLineWaypointActivated.class, LeyLineWaypointActivated::buffer, LeyLineWaypointActivated::new, LeyLineWaypointActivated::handle);
 	}
 
 	@SubscribeEvent

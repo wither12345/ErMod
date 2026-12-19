@@ -6,7 +6,6 @@
   "mixins": [
     "AbstractSkeletonMixin",
     "BlockBehaviorMixin",
-    "BowItemMixin",
     "CombatRulesMixin",
     "CreeperMixin",
     "CropBlockMixin",
@@ -15,26 +14,32 @@
     "ExplosionMixin",
     "FireworkPocketEntityMixin",
     "InventoryMixin",
-    "ItemMixin",
-    "ItemStackMixin",
     "LivingEntityMixin",
     "PlayerMixin",
     "ProjectileMixin",
-    "ProjectileWeaponItemMixin",
+    "item.ProjectileWeaponItemMixin",
     "RangedAttackGoalAccessor",
     "RangedAttributeAccessor",
     "ServerPlayerMixin",
     "VillagerMixin",
-    "WanderingTraderMixin"
+    "WanderingTraderMixin",
+    "item.BowItemMixin",
+    "item.ItemMixin",
+    "item.ItemStackMixin",
+    "item.MapItemMixin",
+    "item.MapItemSavedDataMixin",
+    "network.ClientboundMapItemDataPacketMixin"
   ],
   "client": [
     "BakedGlyphMixin",
     "FontMixin",
     "client.AgeableListModelMixin",
     "client.HumanoidModelMixin",
+    "client.ItemInHandRendererMixin",
     "client.LivingEntityRenderMixin",
     "client.LocalPlayerMixin",
-    "client.PlayerModelMixin"
+    "client.PlayerModelMixin",
+    "xaero.WaypointTeleportMixin"
   ],
   "minVersion": "0.8"
 }

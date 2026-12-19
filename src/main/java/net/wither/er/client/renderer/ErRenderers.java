@@ -2,7 +2,9 @@ package net.wither.er.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mcreator.er.ERClientConfig;
 import net.mcreator.er.EntityHurtEvent;
+import net.mcreator.er.ErMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -10,18 +12,21 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.wither.er.elements.IAuraContainerOwner;
 import net.wither.er.elements.Element;
+import net.wither.er.elements.IAuraContainerOwner;
 import net.wither.er.entity.IErEntity;
 import net.wither.er.shield.ErShield;
 import net.wither.er.shield.RenderShield;
@@ -33,7 +38,7 @@ import java.util.List;
 @OnlyIn(Dist.CLIENT)
 @Mod.EventBusSubscriber(value = {Dist.CLIENT})
 public class ErRenderers {
-	private static final ResourceLocation pyro = new ResourceLocation("er:textures/mob_effect/pyro.png");
+	private static final TagKey<EntityType<?>> BYPASSES_LEVEL_DISPLAY = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(ErMod.MODID, "bypasses_level_display"));
 
 	@SubscribeEvent
 	public static void onEntityRender(RenderLivingEvent.Post<?,?> event) {
@@ -84,8 +89,12 @@ public class ErRenderers {
 	}
 
 	private static void renderLevel(Entity entity, PoseStack posestack, MultiBufferSource bufferSource, LivingEntityRenderer<?,?> renderer, int packedLight, float partialTick) {
+		if(entity.getType().is(BYPASSES_LEVEL_DISPLAY))
+			return;
+
+
 		EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-        Component level = Component.literal("level." + EntityHurtEvent.getEntityLevel(entity));
+		Component level = Component.literal(ERClientConfig.LEVEL_DISPLAY.get().replaceFirst("<lv>" , Integer.toString(EntityHurtEvent.getEntityLevel(entity))));
         boolean flag = !entity.isDiscrete();
         float f = entity.getNameTagOffsetY();
         posestack.pushPose();
