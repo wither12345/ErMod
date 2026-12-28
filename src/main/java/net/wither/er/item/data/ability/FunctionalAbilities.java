@@ -15,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.wither.er.elements.Element;
 import net.wither.er.elements.ElementSource;
+import net.wither.er.elements.IElementSource;
 import net.wither.er.elements.IAuraContainerOwner;
 import net.wither.er.init.ElementRegistry;
 import net.wither.er.init.MobEffectRegister;
@@ -93,5 +94,18 @@ public class FunctionalAbilities {
         MobEffectInstance instance = entity.getEffect(MobEffectRegister.VIGOROUS.get());
         if((instance == null || instance.getDuration() < 5) && entity.getHealth() > 0.9 * entity.getMaxHealth())
             entity.addEffect(new MobEffectInstance(MobEffectRegister.VIGOROUS.get(), 40, level - 1, false, false, false));
+    }
+
+    public static void ironSting(DamageSource source, LivingEntity entity, EntityHurtEvent.DamageModifier modifier, int level){
+        Entity sourceEntity = source.getEntity() ;
+        if(!(sourceEntity instanceof LivingEntity living)) return;
+        MobEffectInstance instance = living.getEffect(MobEffectRegister.INFUSION_STINGER.get());
+        boolean hasEffect = instance != null;
+        if(hasEffect)
+            modifier.common_multiply += (0.045f + 0.015f * level) * (1 + instance.getAmplifier());
+        if(hasEffect && instance.getDuration() >= 100) return;
+        if (((IElementSource) source).er$getSource() != null){
+            living.addEffect(new MobEffectInstance(MobEffectRegister.INFUSION_STINGER.get(), 120, hasEffect ? 1 : 0));
+        }
     }
 }

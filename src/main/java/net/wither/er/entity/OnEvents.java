@@ -30,7 +30,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.wither.er.elements.ElementSourceInterface;
+import net.wither.er.elements.IElementSource;
 import net.wither.er.init.ElementRegistry;
 import net.wither.er.init.ErGameRules;
 import net.wither.er.item.Vision;
@@ -96,21 +96,21 @@ public class OnEvents {
         Entity entity = event.getEntity();
         if (entity instanceof Projectile pro) {
             if (pro.getOwner() instanceof Stray) {
-                ((ElementSourceInterface) pro).er$setElement(ElementRegistry.CRYO.get(), PROJECTILE_ELEMENT, 1);
+                ((IElementSource) pro).er$setElement(ElementRegistry.CRYO.get(), PROJECTILE_ELEMENT, 1);
             }
             if (pro.getOwner() instanceof ElectroCicinEntity) {
-                ((ElementSourceInterface) pro).er$setElement(ElementRegistry.ELECTRO.get(), PROJECTILE_ELEMENT, 1);
+                ((IElementSource) pro).er$setElement(ElementRegistry.ELECTRO.get(), PROJECTILE_ELEMENT, 1);
             }
             if (pro.getOwner() instanceof TartagliaEntity) {
-                ((ElementSourceInterface) pro).er$setElement(ElementRegistry.HYDRO.get(), PROJECTILE_ELEMENT, 1);
+                ((IElementSource) pro).er$setElement(ElementRegistry.HYDRO.get(), PROJECTILE_ELEMENT, 1);
             } else if (entity instanceof Arrow && pro.getOwner() instanceof Player player) {
                 player.getCapability(ErItemVariables.PLAYER_VARIABLES).ifPresent(playerVariables -> {
                     if (playerVariables.Vision.getItem() instanceof Vision vision)
-                        ((ElementSourceInterface) pro).er$setElement(vision.getCategory().getDefault(), PROJECTILE_ELEMENT, 1);
+                        ((IElementSource) pro).er$setElement(vision.getCategory().getDefault(), PROJECTILE_ELEMENT, 1);
                 });
             }
             if (entity instanceof SmallFireball || entity instanceof LargeFireball) {
-                ((ElementSourceInterface) pro).er$setElement(ElementRegistry.PYRO.get(), PROJECTILE_ELEMENT, 1);
+                ((IElementSource) pro).er$setElement(ElementRegistry.PYRO.get(), PROJECTILE_ELEMENT, 1);
             }
         } else if (entity instanceof LivingEntity && !entity.getType().is(NO_LEVEL)) {
             if (!entity.getPersistentData().contains("erLevel") && !(entity instanceof Player) && entity.level() instanceof ServerLevel) {

@@ -248,6 +248,8 @@ public class ErModItems {
 			() -> new AbilitySword(ErTiers.STAR_3, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.GASH, ErModItems.FILLET_BLADE, Attributes.ATTACK_DAMAGE, 0.0765, true)));
 	public static final RegistryObject<Item> HARBINGER_OF_DAWN = REGISTRY.register("harbinger_of_dawn",
 			() -> new AbilitySword(ErTiers.STAR_3, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.VIGOROUS, ErModItems.HARBINGER_OF_DAWN, ErModAttributes.CRIT_DAMAGE.get(), 0.102, false)));
+	public static final RegistryObject<Item> IRON_STING = REGISTRY.register("iron_sting",
+			() -> new AbilitySword(ErTiers.STAR_4, 3, -2.4f, new Item.Properties(), () -> new WeaponAbilityData.CapabilityProvider(WeaponAbilityRegister.INFUSION_STINGER, ErModItems.IRON_STING, ErModAttributes.ELEMENTAL_MASTERY.get(), 36, false)));
 	//Visions
 	public static final RegistryObject<Item> UNOWNED_VISION = REGISTRY.register("unowned_vision", EmptyVision::new);
 	public static final RegistryObject<Item> PYRO_VISION = REGISTRY.register("pyro_vision", () -> new Vision(Element.Category.PYRO));
@@ -382,6 +384,8 @@ public class ErModItems {
 			registerWeapon(SKYRIDER_SWORD.get());
 			registerWeapon(FILLET_BLADE.get());
 			registerWeapon(HARBINGER_OF_DAWN.get());
+			registerWeapon(IRON_STING.get());
+
 			registerVision(UNOWNED_VISION.get());
 			registerVision(PYRO_VISION.get());
 			registerVision(CRYO_VISION.get());

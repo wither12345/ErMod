@@ -91,7 +91,6 @@ public record WeaponAbilityData(Supplier<Object> ability, Supplier<Item> ascensi
             return cap == WEAPON_ABILITY ? instance.cast() : LazyOptional.empty();
         }
 
-        //@Override
         public CompoundTag serializeNBT() {
             CompoundTag tag = new CompoundTag();
             tag.putString("ability", WeaponAbilityRegister.ABILITY_REGISTRY.getKey(data.ability().get()).toString());
@@ -102,7 +101,6 @@ public record WeaponAbilityData(Supplier<Object> ability, Supplier<Item> ascensi
             return tag;
         }
 
-        //@Override
         public void deserializeNBT(CompoundTag tag) {
             Builder builder = new Builder(this.data);
             if(tag.contains("ability")) {

@@ -1,5 +1,6 @@
 package net.wither.er.item.data.weapon;
 
+import net.mcreator.er.ErMod;
 import net.mcreator.er.init.ErModItems;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -19,8 +20,12 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Objects;
 
 public final class WeaponLevelData {
-    public static final Capability<WeaponLevelData> WEAPON_LEVEL = CapabilityManager.get(new CapabilityToken<>() {
-    });
+    private static final TagKey<Item> TWO_STAR = ItemTags.create(new ResourceLocation(ErMod.MODID, "two_star_weapon"));
+    private static final TagKey<Item> THREE_STAR = ItemTags.create(new ResourceLocation(ErMod.MODID, "three_star_weapon"));
+    private static final TagKey<Item> FOUR_STAR = ItemTags.create(new ResourceLocation(ErMod.MODID, "four_star_weapon"));
+    private static final TagKey<Item> FIVE_STAR = ItemTags.create(new ResourceLocation(ErMod.MODID, "five_star_weapon"));
+
+    public static final Capability<WeaponLevelData> WEAPON_LEVEL = CapabilityManager.get(new CapabilityToken<>() {});
     public static final TagKey<Item> NOT_ENHANCEABLE = ItemTags.create(new ResourceLocation("er:not_enhanceable"));
 
     private int level;
@@ -99,14 +104,10 @@ public final class WeaponLevelData {
     }
 
     public static int getItemWeaponStar(ItemStack stack) {
-        if (stack.is(ItemTags.create(new ResourceLocation("er:five_star_weapon"))))
-            return 5;
-        if (stack.is(ItemTags.create(new ResourceLocation("er:four_star_weapon"))))
-            return 4;
-        if (stack.is(ItemTags.create(new ResourceLocation("er:three_star_weapon"))))
-            return 3;
-        if (stack.is(ItemTags.create(new ResourceLocation("er:two_star_weapon"))))
-            return 2;
+        if (stack.is(FIVE_STAR)) return 5;
+        if (stack.is(FOUR_STAR)) return 4;
+        if (stack.is(THREE_STAR)) return 3;
+        if (stack.is(TWO_STAR)) return 2;
         return 1;
     }
 

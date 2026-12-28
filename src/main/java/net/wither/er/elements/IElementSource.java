@@ -2,7 +2,7 @@ package net.wither.er.elements;
 
 import net.minecraft.resources.ResourceLocation;
 
-public interface ElementSourceInterface {
+public interface IElementSource {
     ElementSource er$getSource();
 
     Object er$setElement(ElementSource source);

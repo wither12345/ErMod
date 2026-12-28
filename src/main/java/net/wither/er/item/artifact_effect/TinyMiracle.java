@@ -6,7 +6,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.wither.er.elements.ElementSource;
-import net.wither.er.elements.ElementSourceInterface;
+import net.wither.er.elements.IElementSource;
 import net.wither.er.init.ErAttributeRegister;
 import net.wither.er.init.MobEffectRegister;
 import net.wither.er.item.data.ability.BeAttackedAbility;
@@ -32,7 +32,7 @@ public class TinyMiracle extends AttrArtifactEffect implements BeAttackedAbility
 
     @Override
     public void beAttacked(LivingEntity self, DamageSource source, EntityHurtEvent.DamageModifier modifier, float damageAmount, int level) {
-        if(level > 3 && !self.hasEffect(MobEffectRegister.TINY_MIRACLE.get()) && source instanceof ElementSourceInterface sourceInterface){
+        if(level > 3 && !self.hasEffect(MobEffectRegister.TINY_MIRACLE.get()) && source instanceof IElementSource sourceInterface){
             ElementSource elementSource = sourceInterface.er$getSource();
             if(elementSource != null){
                 int index = elementSource.getCategory().ordinal();

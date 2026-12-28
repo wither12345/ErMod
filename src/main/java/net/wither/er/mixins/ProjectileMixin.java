@@ -7,7 +7,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.wither.er.elements.Element;
 import net.wither.er.elements.ElementSource;
-import net.wither.er.elements.ElementSourceInterface;
+import net.wither.er.elements.IElementSource;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Projectile.class)
-public abstract class ProjectileMixin extends Entity implements ElementSourceInterface {
+public abstract class ProjectileMixin extends Entity implements IElementSource {
     @Unique
     ElementSource er$source;
 

@@ -40,7 +40,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.wither.er.client.renderer.damage.RenderDamageAmount;
 import net.wither.er.elements.Element;
 import net.wither.er.elements.ElementSource;
-import net.wither.er.elements.ElementSourceInterface;
+import net.wither.er.elements.IElementSource;
 import net.wither.er.elements.IAuraContainerOwner;
 import net.wither.er.entity.IErEntity;
 import net.wither.er.entity.slimes.DendroSlime;
@@ -122,14 +122,14 @@ public class EntityHurtEvent {
 
         modifyDamageSource(damagesource, entity) ;
         modifyReaction(damagesource);
-        if(damagesource instanceof DamageModifierInterface modifierInterface && damagesource instanceof ElementSourceInterface elementSourceInterface && entity instanceof IAuraContainerOwner containerOwner) {
+        if(damagesource instanceof DamageModifierInterface modifierInterface && damagesource instanceof IElementSource elementSource && entity instanceof IAuraContainerOwner containerOwner) {
             DamageModifier modifier = modifierInterface.er$getModifier();
             handleArtifactWeaponAttack(damagesource, entity, modifier);
 
             double elemental_mastery = 0 ;
             if (sourceentity instanceof LivingEntity living && living.getAttribute(ErModAttributes.ELEMENTAL_MASTERY.get()) != null)
                 elemental_mastery = living.getAttributeValue(ErModAttributes.ELEMENTAL_MASTERY.get());
-            ElementSource source = elementSourceInterface.er$getSource();
+            ElementSource source = elementSource.er$getSource();
             if(source != null && source.getElement() != null) {
                 handleItemInHand(entity, source.copy(), modifier, InteractionHand.MAIN_HAND);
                 handleItemInHand(entity, source.copy(), modifier, InteractionHand.OFF_HAND);
@@ -163,8 +163,8 @@ public class EntityHurtEvent {
                 List<ShieldStack> shields = anInterface.er$getShieldStacks();
                 float shield_absorb = 0f;
                 for (ShieldStack shield : shields) {
-                    if(elementSourceInterface.er$getSource() != null)
-                        shield_absorb = Math.max(shield_absorb, shield.getShield().onHurt(shield, entity, damagesource, final_amount, elementSourceInterface.er$getSource().getCategory().getId()));
+                    if(elementSource.er$getSource() != null)
+                        shield_absorb = Math.max(shield_absorb, shield.getShield().onHurt(shield, entity, damagesource, final_amount, elementSource.er$getSource().getCategory().getId()));
                     else
                         shield_absorb = Math.max(shield_absorb, shield.getShield().onHurt(shield, entity, damagesource, final_amount, 0));
                 }
@@ -180,7 +180,7 @@ public class EntityHurtEvent {
      * 成就（{@link AdvancementTriggerRegister#CRITICAL_DAMAGE}），并向所有玩家
      * 广播伤害数字展示消息 {@link DamageDisplayMessage}（客户端据此绘制飘字）。
      * <p>
-     * 处理完毕后会清空伤害来源上暂存的元素信息（{@link ElementSourceInterface#er$setElement}），
+     * 处理完毕后会清空伤害来源上暂存的元素信息（{@link IElementSource#er$setElement}），
      * 避免污染下一次伤害计算。
      *
      * @param event Forge 的伤害结算事件对象
@@ -197,7 +197,7 @@ public class EntityHurtEvent {
             }
 			ErMod.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), new DamageDisplayMessage(dmg, event.getEntity().getId(), getARGB(source), modifier.critical, modifier.type));
 		}
-        ((ElementSourceInterface)source).er$setElement(null);
+        ((IElementSource)source).er$setElement(null);
 	}
 
     private static void handleItemInHand(LivingEntity entity, ElementSource elementSource, DamageModifier modifier, InteractionHand hand){
@@ -294,7 +294,7 @@ public class EntityHurtEvent {
      * @param source 当前伤害来源
      * @param entity 受到伤害的实体
      * @see ElementSource
-     * @see ElementSourceInterface#er$setElement(ElementSource)
+     * @see IElementSource#er$setElement(ElementSource)
      */
     private static void modifyDamageSource(DamageSource source, Entity entity){
         float gauge ;
@@ -304,7 +304,7 @@ public class EntityHurtEvent {
             damageModifierInterface.er$setTarget(entity);
             damageModifierInterface.er$reset();
         }
-        ElementSourceInterface elementSourceInterface = (ElementSourceInterface) source;
+        IElementSource elementSource = (IElementSource) source;
 
         if (!damageModifierInterface.er$containElement())
             return;
@@ -313,22 +313,22 @@ public class EntityHurtEvent {
             if(category.match(source)){
                 gauge = category.getAura(source);
                 Element element = category.getDefault();
-                elementSourceInterface.er$setElement(new ElementSource(element, new ResourceLocation("er:default"), gauge, element.isApplicable()));
+                elementSource.er$setElement(new ElementSource(element, new ResourceLocation("er:default"), gauge, element.isApplicable()));
                 return;
             }
         }
 
-        if(source.getDirectEntity() instanceof ElementSourceInterface elementSourceInterface1){
+        if(source.getDirectEntity() instanceof IElementSource elementSourceInterface1){
             ElementSource source1 = elementSourceInterface1.er$getSource();
             if(source1 == null) return;
-            elementSourceInterface.er$setElement(source1) ;
+            elementSourceInterface1.er$setElement(source1) ;
         }
 
         if(source.getEntity() != null &&
-                elementSourceInterface.er$getSource() == null &&
+                elementSource.er$getSource() == null &&
                 source.is(NORMAL_ATTACK) &&
                 source.getEntity() == source.getDirectEntity())
-            elementSourceInterface.er$setElement(getElementSource(source.getEntity().level(), source.getEntity(), source.getDirectEntity()));
+            elementSource.er$setElement(getElementSource(source.getEntity().level(), source.getEntity(), source.getDirectEntity()));
     }
 
     /**
@@ -368,8 +368,8 @@ public class EntityHurtEvent {
      * @see ElementSource#getCategory()
      */
 	private static int getARGB(DamageSource source){
-		if(source instanceof ElementSourceInterface elementSourceInterface && elementSourceInterface.er$getSource() != null){
-			return elementSourceInterface.er$getSource().getCategory().getColor() ;
+		if(source instanceof IElementSource elementSource && elementSource.er$getSource() != null){
+			return elementSource.er$getSource().getCategory().getColor() ;
 		}
 		return 0xffffffff ;
 	}
