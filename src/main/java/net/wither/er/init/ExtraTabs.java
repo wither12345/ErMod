@@ -210,6 +210,7 @@ public class ExtraTabs {
             tabData.accept(SKYRIDER_SWORD);
             tabData.accept(FILLET_BLADE);
             tabData.accept(HARBINGER_OF_DAWN);
+            tabData.accept(IRON_STING);
 		} else if(tabData.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS){
             tabData.accept(SWEET_FLOWER);
             tabData.accept(BURNING_DIRT);

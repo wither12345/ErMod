@@ -10,7 +10,8 @@ import org.jetbrains.annotations.NotNull;
 public enum ErTiers implements Tier {
     STAR_1(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 131, 2.0F, 0.0F, 10),
     STAR_2(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 250, 4.0F, 1.5F, 15),
-    STAR_3(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 250, 6.0F, 3F, 18);
+    STAR_3(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 250, 6.0F, 3F, 18),
+    STAR_4(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 1561, 8.0F, 4.5F, 18);
 
     private final TagKey<Block> incorrectBlocksForDrops;
     private final int uses;

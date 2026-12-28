@@ -561,6 +561,8 @@
   "item.er.skyrider_sword": "飞天御剑",
   "effect.er.gash": "决",
   "item.er.fillet_blade": "吃虎鱼刀",
+  "item.er.iron_sting": "铁蜂刺",
+  "effect.er.infusion_stinger": "注能之刺",
   "death.attack.physical": "%1$s死了",
   "death.attack.physical.player": "%1$s被%2$s杀死了",
   "death.attack.physical.item": "%1$s被%2$s使用%3$s杀死了",

@@ -255,6 +255,10 @@ public class ErModItems {
 	public static final DeferredItem<Item> HARBINGER_OF_DAWN = REGISTRY.register("harbinger_of_dawn",
 			() -> new SwordItem(ErTiers.STAR_3, new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.VIGOROUS, ErModItems.HARBINGER_OF_DAWN, 1))
 					.component(DataComponentsRegister.WEAPON_ATTR.get(), new WeaponAttributeData(ErModAttributes.CRIT_DAMAGE, 0.102, false)).attributes(SwordItem.createAttributes(ErTiers.STAR_3, 3f, -2.4f))));
+	public static final DeferredItem<Item> IRON_STING = REGISTRY.register("iron_sting",
+			() -> new SwordItem(ErTiers.STAR_4, new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.INFUSION_STINGER, ErModItems.IRON_STING, 1))
+					.component(DataComponentsRegister.WEAPON_ATTR.get(), new WeaponAttributeData(ErModAttributes.ELEMENTAL_MASTERY, 36, false)).attributes(SwordItem.createAttributes(ErTiers.STAR_3, 3f, -2.4f))));
+
 	//visions
 	public static final DeferredItem<Item> UNOWNED_VISION = REGISTRY.register("unowned_vision", () -> new EmptyVision());
 	public static final DeferredItem<Item> PYRO_VISION = REGISTRY.register("pyro_vision", () -> new Vision(Element.Category.PYRO));
@@ -388,6 +392,8 @@ public class ErModItems {
 			registerWeapon(SKYRIDER_SWORD.get());
 			registerWeapon(FILLET_BLADE.get());
 			registerWeapon(HARBINGER_OF_DAWN.get());
+			registerWeapon(IRON_STING.get());
+
 			ItemProperties.register(GREAT_AXE.get(), ResourceLocation.parse("er:aura"), ItemAuraContainer::checkItem);
 			ItemProperties.register(WOODEN_CLUB.get(), ResourceLocation.parse("er:aura"), ItemAuraContainer::checkItem);
 			registerVision(UNOWNED_VISION.get());

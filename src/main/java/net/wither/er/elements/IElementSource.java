@@ -5,7 +5,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 
-public interface ElementSourceInterface {
+public interface IElementSource {
     @Nullable ElementSource er$getSource();
 
     Object er$setElement(@Nullable ElementSource source);

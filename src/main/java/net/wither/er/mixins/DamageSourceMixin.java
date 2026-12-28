@@ -5,12 +5,12 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.wither.er.combat.DamageModifierInterface;
 import net.wither.er.elements.ElementSource;
-import net.wither.er.elements.ElementSourceInterface;
+import net.wither.er.elements.IElementSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(DamageSource.class)
-public class DamageSourceMixin implements ElementSourceInterface , DamageModifierInterface {
+public class DamageSourceMixin implements IElementSource, DamageModifierInterface {
     @Unique private ElementSource er$source = null;
     @Unique private EntityHurtEvent.DamageModifier er$modifier = new EntityHurtEvent.DamageModifier();
     @Unique private Entity er$target ;
@@ -21,7 +21,7 @@ public class DamageSourceMixin implements ElementSourceInterface , DamageModifie
     }
 
     @Override
-    public ElementSourceInterface er$setElement(ElementSource source) {
+    public IElementSource er$setElement(ElementSource source) {
         this.er$source = source ;
         return this ;
     }

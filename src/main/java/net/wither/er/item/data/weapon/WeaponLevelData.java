@@ -2,6 +2,7 @@ package net.wither.er.item.data.weapon;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.mcreator.er.ErMod;
 import net.mcreator.er.init.ErModItems;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -14,7 +15,12 @@ import net.minecraft.world.item.ItemStack;
 import net.wither.er.init.DataComponentsRegister;
 
 public record WeaponLevelData(int level, int ascension, int experience, int total_experience) {
-    public static final TagKey<Item> not_enhanceable =  ItemTags.create(ResourceLocation.parse("er:not_enhanceable")) ;
+    public static final TagKey<Item> TWO_STAR = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ErMod.MODID, "two_star_weapon"));
+    public static final TagKey<Item> THREE_STAR = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ErMod.MODID, "three_star_weapon"));
+    public static final TagKey<Item> FOUR_STAR = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ErMod.MODID, "four_star_weapon"));
+    public static final TagKey<Item> FIVE_STAR = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ErMod.MODID, "five_star_weapon"));
+
+    public static final TagKey<Item> not_enhanceable =  ItemTags.create(ResourceLocation.fromNamespaceAndPath(ErMod.MODID, "not_enhanceable")) ;
 
     public static final Codec<WeaponLevelData> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
@@ -74,13 +80,13 @@ public record WeaponLevelData(int level, int ascension, int experience, int tota
     }
 
     public static int getItemWeaponStar(ItemStack stack){
-        if(stack.is(ItemTags.create(ResourceLocation.parse("er:five_star_weapon"))))
+        if(stack.is(FIVE_STAR))
             return 5;
-        if(stack.is(ItemTags.create(ResourceLocation.parse("er:four_star_weapon"))))
+        if(stack.is(FOUR_STAR))
             return 4;
-        if(stack.is(ItemTags.create(ResourceLocation.parse("er:three_star_weapon"))))
+        if(stack.is(THREE_STAR))
             return 3;
-        if(stack.is(ItemTags.create(ResourceLocation.parse("er:two_star_weapon"))))
+        if(stack.is(TWO_STAR))
             return 2;
         return 1 ;
     }
