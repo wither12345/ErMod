@@ -27,6 +27,7 @@ public class MobEffectRegister {
     public static final RegistryObject<MobEffect> GASH = REGISTRY.register("gash", EffectHarmful::new);
     public static final RegistryObject<MobEffect> VIGOROUS = REGISTRY.register("vigorous", Vigorous::new);
     public static final RegistryObject<MobEffect> INFUSION_STINGER = REGISTRY.register("infusion_stinger", () -> new EffectBeneficial(0xCCCCCC));
+    public static final RegistryObject<MobEffect> SMASHED_STONE = REGISTRY.register("smashed_stone", SmashedStone::new);
 
     static {
         if(ModList.get().isLoaded("teyvatdelight")){

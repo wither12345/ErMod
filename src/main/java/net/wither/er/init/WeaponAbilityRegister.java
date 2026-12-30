@@ -51,4 +51,5 @@ public class WeaponAbilityRegister {
     public static final RegistryObject<Object> GASH = ABILITIES.register("gash", () -> (DamageAbility) (FunctionalAbilities::filletBlade));
     public static final RegistryObject<Object> VIGOROUS = ABILITIES.register("vigorous", () -> (TickAbility) (FunctionalAbilities::harbingerOfDawn));
     public static final RegistryObject<Object> INFUSION_STINGER = ABILITIES.register("infusion_stinger", () -> (DamageAbility) (FunctionalAbilities::ironSting));
+    public static final RegistryObject<Object> SMASHED_STONE = ABILITIES.register("smashed_stone", () -> (DamageAbility) (FunctionalAbilities::prototypeRancour));
 }

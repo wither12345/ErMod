@@ -7,14 +7,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.UUID;
-
 public class AdeptusTemptation extends MobEffect {
-    private static final UUID ADEPTUS = UUID.fromString("26FB5933-DE05-0A2E-8ABF-CD8D77BCE160");
+    private static final String ADEPTUS = "26FB5933-DE05-0A2E-8ABF-CD8D77BCE160";
     public AdeptusTemptation() {
         super(MobEffectCategory.BENEFICIAL, 0xffffbb88);
-        this.addAttributeModifier(Attributes.ATTACK_DAMAGE, "26FB5933-DE05-0A2E-8ABF-CD8D77BCE160", 37, AttributeModifier.Operation.ADDITION);
-        this.addAttributeModifier(ErModAttributes.CRIT_RATE.get(), "26FB5933-DE05-0A2E-8ABF-CD8D77BCE161", 0.09, AttributeModifier.Operation.ADDITION);
+        this.addAttributeModifier(Attributes.ATTACK_DAMAGE, ADEPTUS, 37, AttributeModifier.Operation.ADDITION);
+        this.addAttributeModifier(ErModAttributes.CRIT_RATE.get(), ADEPTUS, 0.09, AttributeModifier.Operation.ADDITION);
     }
 
     @Override

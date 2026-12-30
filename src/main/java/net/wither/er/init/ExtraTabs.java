@@ -227,6 +227,7 @@ public class ExtraTabs {
             tabData.accept(FILLET_BLADE);
             tabData.accept(HARBINGER_OF_DAWN);
             tabData.accept(IRON_STING);
+            tabData.accept(PROTOTYPE_RANCOUR);
         } else if(tabData.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS){
             tabData.accept(BURNING_DIRT);
             tabData.accept(SWEET_FLOWER);

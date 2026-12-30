@@ -108,4 +108,15 @@ public class FunctionalAbilities {
             living.addEffect(new MobEffectInstance(MobEffectRegister.INFUSION_STINGER.get(), 120, hasEffect ? 1 : 0));
         }
     }
+
+    public static void prototypeRancour(DamageSource source, LivingEntity entity, EntityHurtEvent.DamageModifier modifier, int level){
+        Entity sourceEntity = source.getEntity() ;
+        if(!(sourceEntity instanceof LivingEntity living)) return;
+        MobEffectInstance instance = living.getEffect(MobEffectRegister.SMASHED_STONE.get());
+        if(instance != null && instance.getDuration() >= 114) return;
+
+        int nextAmp = Math.min(instance == null ? level - 1 : instance.getAmplifier() + (level + 3), (level + 2) * 4) ;
+
+        living.addEffect(new MobEffectInstance(MobEffectRegister.SMASHED_STONE.get(), 120, nextAmp));
+    }
 }
