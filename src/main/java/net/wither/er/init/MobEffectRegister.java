@@ -8,7 +8,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.wither.er.effect.*;
 
-public class EffectRegister {
+public class MobEffectRegister {
     public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(Registries.MOB_EFFECT, ErMod.MODID);
 
     public static final Holder<MobEffect> OVERLOADED = REGISTRY.register("overloaded", OverloadEffect::new);
@@ -28,6 +28,7 @@ public class EffectRegister {
     public static final Holder<MobEffect> GASH = REGISTRY.register("gash", EffectHarmful::new);
     public static final Holder<MobEffect> VIGOROUS = REGISTRY.register("vigorous", Vigorous::new);
     public static final Holder<MobEffect> INFUSION_STINGER = REGISTRY.register("infusion_stinger", () -> new EffectBeneficial(0xCCCCCC));
+    public static final Holder<MobEffect> SMASHED_STONE = REGISTRY.register("smashed_stone", SmashedStone::new);
 
     static {
         if(ModList.get().isLoaded("teyvatdelight")){

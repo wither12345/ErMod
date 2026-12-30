@@ -26,7 +26,7 @@ import net.wither.er.combat.VacuumField;
 import net.wither.er.elements.Element;
 import net.wither.er.elements.ElementSource;
 import net.wither.er.elements.IAuraContainerOwner;
-import net.wither.er.init.EffectRegister;
+import net.wither.er.init.MobEffectRegister;
 import net.wither.er.init.ElementRegistry;
 import net.wither.er.item.data.FortunaData;
 import net.wither.er.item.fortuna.StellaFortuna;
@@ -155,7 +155,7 @@ public class TravelerTornadoEntity extends Monster implements OwnableEntity {
                                     (float) ((living.getAttributeValue(Attributes.ATTACK_DAMAGE)) * MemoryOfRovingGalesItem.DamageMulti(30, 1, data)));
                         }
                         if(data.constellation() >= 6)
-                            entity.addEffect(new MobEffectInstance(EffectRegister.GUST_SURGE_REDUCE_RES, 600, absorption));
+                            entity.addEffect(new MobEffectInstance(MobEffectRegister.GUST_SURGE_REDUCE_RES, 600, absorption));
                     });
                 }
             }

@@ -257,7 +257,10 @@ public class ErModItems {
 					.component(DataComponentsRegister.WEAPON_ATTR.get(), new WeaponAttributeData(ErModAttributes.CRIT_DAMAGE, 0.102, false)).attributes(SwordItem.createAttributes(ErTiers.STAR_3, 3f, -2.4f))));
 	public static final DeferredItem<Item> IRON_STING = REGISTRY.register("iron_sting",
 			() -> new SwordItem(ErTiers.STAR_4, new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.INFUSION_STINGER, ErModItems.IRON_STING, 1))
-					.component(DataComponentsRegister.WEAPON_ATTR.get(), new WeaponAttributeData(ErModAttributes.ELEMENTAL_MASTERY, 36, false)).attributes(SwordItem.createAttributes(ErTiers.STAR_3, 3f, -2.4f))));
+					.component(DataComponentsRegister.WEAPON_ATTR.get(), new WeaponAttributeData(ErModAttributes.ELEMENTAL_MASTERY, 36, false)).attributes(SwordItem.createAttributes(ErTiers.STAR_4, 3f, -2.4f))));
+	public static final DeferredItem<Item> PROTOTYPE_RANCOUR = REGISTRY.register("prototype_rancour",
+			() -> new SwordItem(ErTiers.STAR_4, new Item.Properties().component(DataComponentsRegister.WEAPON_REFINEMENT.get(), new WeaponRefinement(WeaponAbilityRegister.SMASHED_STONE, ErModItems.PROTOTYPE_RANCOUR, 1))
+					.component(DataComponentsRegister.WEAPON_ATTR.get(), new WeaponAttributeData(ErModAttributes.PHYSICAL_DMG_BONUS, 0.075, true)).attributes(SwordItem.createAttributes(ErTiers.STAR_4, 3f, -2.4f))));
 
 	//visions
 	public static final DeferredItem<Item> UNOWNED_VISION = REGISTRY.register("unowned_vision", () -> new EmptyVision());
@@ -393,6 +396,7 @@ public class ErModItems {
 			registerWeapon(FILLET_BLADE.get());
 			registerWeapon(HARBINGER_OF_DAWN.get());
 			registerWeapon(IRON_STING.get());
+			registerWeapon(PROTOTYPE_RANCOUR.get());
 
 			ItemProperties.register(GREAT_AXE.get(), ResourceLocation.parse("er:aura"), ItemAuraContainer::checkItem);
 			ItemProperties.register(WOODEN_CLUB.get(), ResourceLocation.parse("er:aura"), ItemAuraContainer::checkItem);

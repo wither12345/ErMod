@@ -74,7 +74,7 @@ public class ErMod {
 		ErMenus.REGISTRY.register(modEventBus);
 		ArtifactEffectRegistry.ARTIFACT_EFFECTS.register(modEventBus);
 		WeaponAbilityRegister.WEAPON_ABILITIES.register(modEventBus);
-		EffectRegister.REGISTRY.register(modEventBus);
+		MobEffectRegister.REGISTRY.register(modEventBus);
 		ExtraTabs.REGISTRY.register(modEventBus);
 		RecipeSerializerRegister.RECIPE_SERIALIZERS.register(modEventBus);
 		ErAttributeRegister.REGISTRY.register(modEventBus);

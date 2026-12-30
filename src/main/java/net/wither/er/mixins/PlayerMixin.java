@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.wither.er.init.DataComponentsRegister;
-import net.wither.er.init.EffectRegister;
+import net.wither.er.init.MobEffectRegister;
 import net.wither.er.init.ErAttributeRegister;
 import net.wither.er.item.data.FortunaData;
 import net.wither.er.item.data.SkillData;
@@ -57,7 +57,7 @@ public abstract class PlayerMixin extends LivingEntity implements IPlayer {
 
     @Inject(method = "canEat", at = @At("RETURN"), cancellable = true)
     public void canEatInject(boolean b, CallbackInfoReturnable<Boolean> cir){
-        cir.setReturnValue(cir.getReturnValue() || this.hasEffect(EffectRegister.APPETIZER));
+        cir.setReturnValue(cir.getReturnValue() || this.hasEffect(MobEffectRegister.APPETIZER));
     }
 
     @Inject(method = "getAttackStrengthScale", at = @At("HEAD"), cancellable = true)

@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.141'
 }
 
-version = '1.2.10'
+version = '1.2.11'
 base.archivesName = "er"
 
 def modVersion = project.version.toString()

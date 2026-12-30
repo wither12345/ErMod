@@ -8,7 +8,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.wither.er.init.EffectRegister;
+import net.wither.er.init.MobEffectRegister;
 import net.wither.er.item.data.ErFoodData;
 import net.wither.er.item.data.ErFoodDataListener;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,10 +22,10 @@ public abstract class ItemMixin {
     public void finishInject(ItemStack stack, Level level, LivingEntity livingEntity, CallbackInfoReturnable<ItemStack> cir){
         FoodProperties properties = stack.get(DataComponents.FOOD);
         if(livingEntity instanceof Player player && !player.getFoodData().needsFood() && properties != null && !properties.canAlwaysEat()){
-            MobEffectInstance instance = livingEntity.getEffect(EffectRegister.APPETIZER);
+            MobEffectInstance instance = livingEntity.getEffect(MobEffectRegister.APPETIZER);
             if(instance != null){
-                MobEffectInstance newInstance = new MobEffectInstance(EffectRegister.APPETIZER, instance.getDuration(), instance.getAmplifier() - 1, instance.isAmbient(), instance.isVisible(), instance.showIcon());
-                livingEntity.removeEffect(EffectRegister.APPETIZER);
+                MobEffectInstance newInstance = new MobEffectInstance(MobEffectRegister.APPETIZER, instance.getDuration(), instance.getAmplifier() - 1, instance.isAmbient(), instance.isVisible(), instance.showIcon());
+                livingEntity.removeEffect(MobEffectRegister.APPETIZER);
                 if(instance.getAmplifier() > 0)
                     livingEntity.addEffect(newInstance);
             }

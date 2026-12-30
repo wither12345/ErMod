@@ -15,7 +15,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.wither.er.elements.*;
 import net.wither.er.init.DataComponentsRegister;
-import net.wither.er.init.EffectRegister;
+import net.wither.er.init.MobEffectRegister;
 import net.wither.er.init.ElementRegistry;
 import net.wither.er.item.fortuna.StellaFortuna;
 
@@ -60,7 +60,7 @@ public class FunctionalAbilities {
 
     public static void darkIronSword(IAuraContainerOwner container, ElementSource elementToAdd, Element.Category elementReacted, EntityHurtEvent.DamageModifier damageModifier, Entity applier, int level){
         if(applier instanceof LivingEntity livingEntity && (elementReacted == Element.Category.ELECTRO || elementToAdd.getCategory() == Element.Category.ELECTRO)){
-            livingEntity.addEffect(new MobEffectInstance(EffectRegister.OVERLOADED, 240, level - 1));
+            livingEntity.addEffect(new MobEffectInstance(MobEffectRegister.OVERLOADED, 240, level - 1));
         }
     }
 
@@ -69,12 +69,12 @@ public class FunctionalAbilities {
     }
 
     public static void skyriderSword(LivingEntity entity, StellaFortuna stellaFortuna, int level){
-        entity.addEffect(new MobEffectInstance(EffectRegister.DETERMINATION, 300, level - 1));
+        entity.addEffect(new MobEffectInstance(MobEffectRegister.DETERMINATION, 300, level - 1));
     }
 
     public static void filletBlade(DamageSource source, LivingEntity entity, EntityHurtEvent.DamageModifier modifier, int level){
-        if(source.getEntity() instanceof LivingEntity living && !living.hasEffect(EffectRegister.GASH) && living.getRandom().nextBoolean()){
-            living.addEffect(new MobEffectInstance(EffectRegister.GASH, 320 - 20 * level, 0));
+        if(source.getEntity() instanceof LivingEntity living && !living.hasEffect(MobEffectRegister.GASH) && living.getRandom().nextBoolean()){
+            living.addEffect(new MobEffectInstance(MobEffectRegister.GASH, 320 - 20 * level, 0));
             AttributeInstance instance = living.getAttribute(Attributes.ATTACK_DAMAGE);
             if(instance != null)
                 entity.hurt(living.damageSources().source(PHYSICAL, living), (float) instance.getValue() * (2 + 0.4f * level));
@@ -82,9 +82,9 @@ public class FunctionalAbilities {
     }
 
     public static void harbingerOfDawn(LivingEntity entity, int level){
-        MobEffectInstance instance = entity.getEffect(EffectRegister.VIGOROUS);
+        MobEffectInstance instance = entity.getEffect(MobEffectRegister.VIGOROUS);
         if((instance == null || instance.getDuration() < 5) && entity.getHealth() > 0.9 * entity.getMaxHealth())
-            entity.addEffect(new MobEffectInstance(EffectRegister.VIGOROUS, 40, level - 1, false, false, false));
+            entity.addEffect(new MobEffectInstance(MobEffectRegister.VIGOROUS, 40, level - 1, false, false, false));
     }
 
     public static ElementSource pyroContainerWeapon(ItemStack itemstack, Entity entity, int level){
@@ -96,13 +96,24 @@ public class FunctionalAbilities {
     public static void ironSting(DamageSource source, LivingEntity entity, EntityHurtEvent.DamageModifier modifier, int level){
         Entity sourceEntity = source.getEntity() ;
         if(!(sourceEntity instanceof LivingEntity living)) return;
-        MobEffectInstance instance = living.getEffect(EffectRegister.INFUSION_STINGER);
+        MobEffectInstance instance = living.getEffect(MobEffectRegister.INFUSION_STINGER);
         boolean hasEffect = instance != null;
         if(hasEffect)
             modifier.common_multiply += (0.045f + 0.015f * level) * (1 + instance.getAmplifier());
         if(hasEffect && instance.getDuration() >= 100) return;
         if (((IElementSource) source).er$getSource() != null){
-            living.addEffect(new MobEffectInstance(EffectRegister.INFUSION_STINGER, 120, hasEffect ? 1 : 0));
+            living.addEffect(new MobEffectInstance(MobEffectRegister.INFUSION_STINGER, 120, hasEffect ? 1 : 0));
         }
+    }
+
+    public static void prototypeRancour(DamageSource source, LivingEntity entity, EntityHurtEvent.DamageModifier modifier, int level){
+        Entity sourceEntity = source.getEntity() ;
+        if(!(sourceEntity instanceof LivingEntity living)) return;
+        MobEffectInstance instance = living.getEffect(MobEffectRegister.SMASHED_STONE);
+        if(instance != null && instance.getDuration() >= 114) return;
+
+        int nextAmp = Math.min(instance == null ? level - 1 : instance.getAmplifier() + (level + 3), (level + 2) * 4) ;
+
+        living.addEffect(new MobEffectInstance(MobEffectRegister.SMASHED_STONE, 120, nextAmp));
     }
 }

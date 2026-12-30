@@ -120,7 +120,7 @@ public abstract class Element {
     }
 
     public static boolean isLunar(Entity entity){
-        return (entity instanceof LivingEntity living && living.hasEffect(EffectRegister.LUNAR_BLESS)) ||
+        return (entity instanceof LivingEntity living && living.hasEffect(MobEffectRegister.LUNAR_BLESS)) ||
                 (entity instanceof Player player &&
                 player.getData(ErItemVariables.PLAYER_VARIABLES).Vision.get(DataComponentsRegister.VISION_FRAME) == Vision.Frame.MOON_WHEEL);
     }

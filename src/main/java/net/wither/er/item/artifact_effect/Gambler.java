@@ -6,7 +6,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.wither.er.init.EffectRegister;
+import net.wither.er.init.MobEffectRegister;
 import net.wither.er.item.data.ability.KillAbility;
 import net.wither.er.network.ErCombatVariables;
 
@@ -19,10 +19,10 @@ public class Gambler extends AttrArtifactEffect implements KillAbility {
 
     @Override
     public void onKill(DamageSource source, LivingEntity entity, int level) {
-        if(level > 3 && source.getEntity() instanceof LivingEntity living && living.hasData(ErCombatVariables.PLAYER_VARIABLES) && !living.hasEffect(EffectRegister.GAMBLER_CD)) {
+        if(level > 3 && source.getEntity() instanceof LivingEntity living && living.hasData(ErCombatVariables.PLAYER_VARIABLES) && !living.hasEffect(MobEffectRegister.GAMBLER_CD)) {
             ErCombatVariables.PlayerVariables playerVariables = living.getData(ErCombatVariables.PLAYER_VARIABLES);
             if (playerVariables.skillCooldown > 0) {
-                living.addEffect(new MobEffectInstance(EffectRegister.GAMBLER_CD, 300, 0));
+                living.addEffect(new MobEffectInstance(MobEffectRegister.GAMBLER_CD, 300, 0));
                 playerVariables.skillCooldown = 0;
                 playerVariables.syncWithId(living, 0b00_0010_0000);
             }

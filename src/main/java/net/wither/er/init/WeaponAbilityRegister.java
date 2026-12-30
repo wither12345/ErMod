@@ -24,4 +24,6 @@ public class WeaponAbilityRegister {
     public static final Holder<Object> GASH = WEAPON_ABILITIES.register("gash", () -> (DamageAbility) (FunctionalAbilities::filletBlade));
     public static final Holder<Object> VIGOROUS = WEAPON_ABILITIES.register("vigorous", () -> (TickAbility) (FunctionalAbilities::harbingerOfDawn));
     public static final Holder<Object> INFUSION_STINGER = WEAPON_ABILITIES.register("infusion_stinger", () -> (DamageAbility) (FunctionalAbilities::ironSting));
+    public static final Holder<Object> SMASHED_STONE = WEAPON_ABILITIES.register("smashed_stone", () -> (DamageAbility) (FunctionalAbilities::prototypeRancour));
+
 }

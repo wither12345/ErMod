@@ -1,0 +1,107 @@
+{
+  "item" : "er:prototype_rancour",
+  "ascension" : [
+    {
+      "mora": 5000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 3
+        },
+        {
+          "item": "er:mist_grass_pollen",
+          "count": 3
+        },
+        {
+          "item": "er:whopperflower_nectar",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "mora": 15000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 9
+        },
+        {
+          "item": "er:mist_grass_pollen",
+          "count": 12
+        },
+        {
+          "item": "er:whopperflower_nectar",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "mora": 20000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 18
+        },
+        {
+          "item": "er:mist_grass",
+          "count": 6
+        },
+        {
+          "item": "er:shimmering_nectar",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "mora": 30000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_block",
+          "count": 3
+        },
+        {
+          "item": "er:mist_grass",
+          "count": 12
+        },
+        {
+          "item": "er:shimmering_nectar",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "mora": 35000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_block",
+          "count": 6
+        },
+        {
+          "item": "er:mist_grass_wick",
+          "count": 9
+        },
+        {
+          "item": "er:energy_nectar",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "mora": 45000,
+      "ingredient": [
+        {
+          "item": "minecraft:iron_block",
+          "count": 12
+        },
+        {
+          "item": "er:mist_grass_wick",
+          "count": 18
+        },
+        {
+          "item": "er:energy_nectar",
+          "count": 12
+        }
+      ]
+    }
+  ]
+}
