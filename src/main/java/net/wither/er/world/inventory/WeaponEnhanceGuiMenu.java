@@ -58,6 +58,7 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
             public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
                 super.onTake(player, stack);
                 if (player.containerMenu instanceof WeaponEnhanceGuiMenu menu) {
+                    Either<AscensionRecipe.@NotNull Single, @NotNull ForgeBlueprintData> recipe = menu.recipe;
                     if(recipe == null || recipe.left().isPresent())
                         menu.getSlot(1).set(ItemStack.EMPTY);
                     ItemStack mora_bag = WeaponEnhanceGuiMenu.this.getSlot(0).getItem();
@@ -270,15 +271,14 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
         int test = 0;
         for (int j = 0; j < 3; j++) {//slot
             shrink[j] = 0;
-            for(int i = 0; i < 3; i ++){//recipe$input id
+            for(int i = 0; i < 3; i ++){//recipe$input id=
                 AscensionRecipe.Input input = ascension.getInput(i);
-                if(input == null){
-                    shrink[j] = 0;
+                if(input == null)
                     test |= 1 << i;
-                }
                 else if(ascension.getInput(i).match(this.getSlot(j + 2).getItem())) {
                     shrink[j] = ascension.getInput(i).getCount();
                     test |= 1 << i;
+                    break;
                 }
             }
         }
