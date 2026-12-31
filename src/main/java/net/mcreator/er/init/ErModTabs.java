@@ -34,6 +34,10 @@ public class ErModTabs {
 				tabData.accept(ErModItems.IRON_CHUNK.get());
 				tabData.accept(ErModItems.WHITE_IRON_CHUNK.get());
 				tabData.accept(ErModItems.CRYSTAL_CHUNK.get());
+				tabData.accept(ErModItems.NORTHLANDER_SWORD_BILLET.get());
+				tabData.accept(ErModItems.IRON_STING_BLUEPRINT.get());
+				tabData.accept(ErModItems.PROTOTYPE_RANCOUR_BLUEPRINT.get());
+
 				tabData.accept(ErModItems.SUNSETTIA.get());
 				tabData.accept(ErModBlocks.CRAFTING_BENCH.get().asItem());
 				tabData.accept(ErModItems.EMPTY_LEY_LINE_MAP.get());

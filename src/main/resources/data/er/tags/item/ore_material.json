@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "er:iron_chunk",
+    "er:white_iron_chunk",
+    "er:crystal_chunk"
+  ]
+}

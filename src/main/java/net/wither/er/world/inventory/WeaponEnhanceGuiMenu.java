@@ -1,5 +1,6 @@
 package net.wither.er.world.inventory;
 
+import com.mojang.datafixers.util.Either;
 import net.mcreator.er.init.ErModItems;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -16,11 +17,13 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import net.wither.er.init.DataComponentsRegister;
 import net.wither.er.init.ErMenus;
+import net.wither.er.item.data.weapon.ForgeBlueprintData;
 import net.wither.er.item.data.weapon.WeaponLevelData;
 import net.wither.er.item.data.weapon.WeaponRefinement;
 import net.wither.er.recipe.ascension.AscensionRecipe;
 import net.wither.er.recipe.ascension.AscensionRecipeListener;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import static net.wither.er.item.data.weapon.WeaponLevelData.getMaxLevel;
 import static net.wither.er.item.data.weapon.WeaponLevelData.not_enhanceable;
@@ -29,7 +32,8 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
     public final Level world;
     public final Player entity;
     private final Container container = new TransientCraftingContainer(this,5,1);
-    private AscensionRecipe.Single ascensionRecipe ;
+    @Nullable
+    private Either<AscensionRecipe.@NotNull Single, @NotNull ForgeBlueprintData> recipe;
     private int mora_use ;
     private final int[] shrink = {0, 0, 0};
 
@@ -49,10 +53,11 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
             public void onTake(@NotNull Player player, @NotNull ItemStack stack) {
                 super.onTake(player, stack);
                 if (player.containerMenu instanceof WeaponEnhanceGuiMenu menu) {
-                    menu.getSlot(1).set(ItemStack.EMPTY);
+                    if(recipe == null || recipe.left().isPresent())
+                        menu.getSlot(1).set(ItemStack.EMPTY);
                     ItemStack mora_bag = WeaponEnhanceGuiMenu.this.getSlot(0).getItem();
 
-                    if(ascensionRecipe == null) {
+                    if(recipe == null) {
                         for (int index0 = 2; index0 < 5; index0++) {
                             menu.getSlot(index0).set(ItemStack.EMPTY);
                         }
@@ -169,7 +174,7 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
             }
             if(this.getSlot(2).getItem().getItem() == ErModItems.ENCHANTED_MYSTIC_ENHANCEMENT_ORE.get()){
                 mora_use = 0 ;
-                ascensionRecipe = null ;
+                recipe = null ;
 
                 if(AscensionRecipeListener.getWeapon(item_0.getItem()) != null)
                     while(AscensionRecipeListener.getWeapon(item_0.getItem()).getRecipe(ascension) != null) ascension ++;
@@ -183,7 +188,7 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
             }
             else if(level < getMaxLevel(ascension)) {
                 mora_use = 0 ;
-                ascensionRecipe = null ;
+                recipe = null ;
                 for (int index2 = 2; index2 <= 4; index2++) {
                     ItemStack slotItem = this.getSlot(index2).getItem() ;
                     int exp = WeaponLevelData.getBasicExperience(slotItem) * this.getSlot(index2).getItem().getCount();
@@ -209,19 +214,33 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
                 }
             }
             else {
-                if(AscensionRecipeListener.getWeapon(item_0.getItem()) != null)
-                    ascensionRecipe = AscensionRecipeListener.getWeapon(item_0.getItem()).getRecipe(ascension);
-                else ascensionRecipe = null ;
-                if(test()){
-                    ascension ++ ;
-                    output = item_0.copy();
-                    final int final_level = level;
-                    final int final_experience = experience;
-                    final int final_total_experience = total_experience;
-                    final int final_ascension = ascension;
-                    output.update(DataComponentsRegister.WEAPON_LEVEL.get(), weaponLevelData, d -> new WeaponLevelData(final_level, final_ascension, final_experience, final_total_experience));
+                if(AscensionRecipeListener.getWeapon(item_0.getItem()) != null) {
+                    AscensionRecipe.Single ascensionRecipe = AscensionRecipeListener.getWeapon(item_0.getItem()).getRecipe(ascension);
+                    recipe = Either.left(ascensionRecipe);
+
+                    if(ascensionRecipe != null && this.testAscension(ascensionRecipe)) {
+                        ascension++;
+                        output = item_0.copy();
+                        final int final_level = level;
+                        final int final_experience = experience;
+                        final int final_total_experience = total_experience;
+                        final int final_ascension = ascension;
+                        output.update(DataComponentsRegister.WEAPON_LEVEL.get(), weaponLevelData, d -> new WeaponLevelData(final_level, final_ascension, final_experience, final_total_experience));
+                    }
+                }
+                else recipe = null ;
+            }
+        }
+        else {
+            ForgeBlueprintData blueprint = item_0.get(DataComponentsRegister.FORGE_BLUEPRINT);
+            if (blueprint != null) {
+                recipe = Either.right(blueprint);
+                if (this.testForgeBlueprint(blueprint)) {
+                    output = blueprint.result().value().getDefaultInstance();
+                    mora_use = blueprint.moraCost();
                 }
             }
+            else recipe = null;
         }
         if(refine > 0){
             if(output == ItemStack.EMPTY)
@@ -233,17 +252,15 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
         this.broadcastChanges();
     }
 
-    private boolean test(){
-        if(ascensionRecipe == null)
-            return false ;
+    private boolean testAscension(@NotNull AscensionRecipe.Single ascension){
         ItemStack mora_bag = this.getSlot(0).getItem();
-        if (ascensionRecipe.getMora() > mora_bag.getOrDefault(DataComponentsRegister.MORA_BAG, 0))
+        if (ascension.getMora() > mora_bag.getOrDefault(DataComponentsRegister.MORA_BAG, 0))
             return false ;
         int test = 0;
         for (int j = 0; j < 3; j++) {//slot
             shrink[j] = 0;
             for(int i = 0; i < 3; i ++){//recipe$input id
-                AscensionRecipe.Input input = ascensionRecipe.getInput(i);
+                AscensionRecipe.Input input = ascension.getInput(i);
                 if(input == null){
                     shrink[j] = 0;
                     test |= 1 << i;
@@ -254,6 +271,26 @@ public class WeaponEnhanceGuiMenu extends AbstractContainerMenu {
                 }
             }
         }
+        return test == 7 ;
+    }
+
+    private boolean testForgeBlueprint(@NotNull ForgeBlueprintData blueprint){
+        ItemStack mora_bag = this.getSlot(0).getItem();
+        if (blueprint.moraCost() > mora_bag.getOrDefault(DataComponentsRegister.MORA_BAG, 0))
+            return false ;
+
+        int test = 0;
+        for (int j = 0; j < 3; j++) {//slot
+            shrink[j] = 0;
+            for(int i = 0; i < 3; i ++){//recipe$input id
+                ForgeBlueprintData.Input input = blueprint.getInput(i);
+                if(input.match(this.getSlot(j + 2).getItem())) {
+                    shrink[j] = input.count();
+                    test |= 1 << i;
+                }
+            }
+        }
+
         return test == 7 ;
     }
 }

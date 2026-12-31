@@ -34,9 +34,7 @@ public class AdditionalTrades {
             event.getTrades().get(3).add(new BasicItemListing(new ItemStack(Items.EMERALD, 48), new ItemStack(ErModItems.MORA.get(), 64), new ItemStack(ErModItems.TRAVELERS_HANDY_SWORD.get()), 1, 35, 0.05f));
             event.getTrades().get(3).add(new BasicItemListing(new ItemStack(Items.EMERALD, 48), new ItemStack(ErModItems.MORA.get(), 64), new ItemStack(ErModItems.SKYRIDER_SWORD.get()), 1, 35, 0.05f));
             event.getTrades().get(3).add(new BasicItemListing(new ItemStack(Items.EMERALD, 48), new ItemStack(ErModItems.MORA.get(), 64), new ItemStack(ErModItems.FILLET_BLADE.get()), 1, 35, 0.05f));
-            event.getTrades().get(3).add(new BasicItemListing(new ItemStack(Items.EMERALD, 48), new ItemStack(ErModItems.MORA.get(), 64), new ItemStack(ErModItems.HARBINGER_OF_DAWN.get()), 1, 35, 0.05f));
-            event.getTrades().get(4).add(new BasicItemListing(new ItemStack(Items.EMERALD_BLOCK, 16), new ItemStack(ErModItems.MORA.get(), 64), new ItemStack(ErModItems.IRON_STING.get()), 1, 65, 0.05f));
-            event.getTrades().get(4).add(new BasicItemListing(new ItemStack(Items.EMERALD_BLOCK, 16), new ItemStack(ErModItems.MORA.get(), 64), new ItemStack(ErModItems.PROTOTYPE_RANCOUR.get()), 1, 65, 0.05f));
+            event.getTrades().get(4).add(new BasicItemListing(new ItemStack(Items.EMERALD_BLOCK, 32), new ItemStack(ErModItems.MORA.get(), 64), new ItemStack(ErModItems.NORTHLANDER_SWORD_BILLET.get()), 3, 65, 0.05f));
         }
     }
 }

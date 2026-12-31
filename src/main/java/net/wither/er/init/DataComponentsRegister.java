@@ -9,10 +9,14 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.wither.er.elements.AuraContainer;
 import net.wither.er.item.Vision;
-import net.wither.er.item.data.*;
+import net.wither.er.item.data.DelusionData;
+import net.wither.er.item.data.ErFoodData;
+import net.wither.er.item.data.FortunaData;
+import net.wither.er.item.data.NREData;
 import net.wither.er.item.data.artifactdata.ArtifactData;
 import net.wither.er.item.data.artifactdata.MainAffix;
 import net.wither.er.item.data.artifactdata.MinorAffix;
+import net.wither.er.item.data.weapon.ForgeBlueprintData;
 import net.wither.er.item.data.weapon.WeaponAttributeData;
 import net.wither.er.item.data.weapon.WeaponLevelData;
 import net.wither.er.item.data.weapon.WeaponRefinement;
@@ -39,6 +43,13 @@ public class DataComponentsRegister {
                     .persistent(WeaponRefinement.BASIC_CODEC)
                     .networkSynchronized(WeaponRefinement.STREAM_CODEC)
     );
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ForgeBlueprintData>> FORGE_BLUEPRINT = REGISTRAR.registerComponentType(
+            "forge_blueprint",
+            builder -> builder
+                    .persistent(ForgeBlueprintData.CODEC)
+                    .networkSynchronized(ForgeBlueprintData.STREAM_CODEC)
+    );
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ArtifactData>> ARTIFACT = REGISTRAR.registerComponentType(
             "artifact",
             builder -> builder

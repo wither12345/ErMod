@@ -3,6 +3,7 @@
 */
 package net.mcreator.er.init;
 
+import net.wither.er.item.data.weapon.ForgeBlueprintData;
 import net.wither.er.item.weapons.ErTiers;
 import net.wither.er.item.weapons.ElementalTiers;
 import net.wither.er.item.weapons.Claymore;
@@ -288,6 +289,15 @@ public class ErModItems {
 	public static final DeferredItem<Item> ANEMO_HOE = REGISTRY.register("anemo_hoe", () -> new ElementalHoe(Element.Category.ANEMO));
 	public static final DeferredItem<Item> DENDRO_HOE = REGISTRY.register("dendro_hoe", () -> new ElementalHoe(Element.Category.DENDRO));
 	public static final DeferredItem<Item> HYDRO_HOE = REGISTRY.register("hydro_hoe", () -> new ElementalHoe(Element.Category.HYDRO));
+	//blueprints
+	public static final DeferredItem<Item> IRON_STING_BLUEPRINT = REGISTRY.register("iron_sting_blueprint",
+			() -> new Item(new Item.Properties().component(DataComponentsRegister.FORGE_BLUEPRINT.get(),
+					new ForgeBlueprintData(ErModItems.NORTHLANDER_SWORD_BILLET, ErModItems.CRYSTAL_CHUNK, ErModItems.WHITE_IRON_CHUNK, ErModItems.IRON_STING))));
+	public static final DeferredItem<Item> PROTOTYPE_RANCOUR_BLUEPRINT = REGISTRY.register("prototype_rancour_blueprint",
+			() -> new Item(new Item.Properties().component(DataComponentsRegister.FORGE_BLUEPRINT.get(),
+					new ForgeBlueprintData(ErModItems.NORTHLANDER_SWORD_BILLET, ErModItems.CRYSTAL_CHUNK, ErModItems.WHITE_IRON_CHUNK, ErModItems.PROTOTYPE_RANCOUR))));
+
+
 	public static final DeferredItem<Item> FIRM_ARROWHEAD = REGISTRY.register("firm_arrowhead", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> SHARP_ARROWHEAD = REGISTRY.register("sharp_arrowhead", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> WEATHERED_ARROWHEAD = REGISTRY.register("weathered_arrowhead", () -> new Item(new Item.Properties()));
@@ -357,27 +367,28 @@ public class ErModItems {
 	public static final DeferredItem<Item> LANTERN_OF_LIFE = REGISTRY.register("lantern_of_life", () -> new Item(new Item.Properties().stacksTo(1).durability(32)));
 	public static final DeferredItem<Item> NRE = REGISTRY.register("nre_menu_30", NREItem::new);
 	public static final DeferredItem<Item> FORTUNA_ENHANCER = block(ErModBlocks.FORTUNA_ENHANCER);
-	public static final DeferredItem<Item> MYSTIC_ENHANCEMENT_ORE = REGISTRY.register("mystic_enhancement_ore", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> FINE_ENHANCEMENT_ORE = REGISTRY.register("fine_enhancement_ore", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> ENHANCEMENT_ORE = REGISTRY.register("enhancement_ore", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> MYSTIC_ENHANCEMENT_ORE = REGISTRY.registerSimpleItem("mystic_enhancement_ore");
+	public static final DeferredItem<Item> FINE_ENHANCEMENT_ORE = REGISTRY.registerSimpleItem("fine_enhancement_ore");
+	public static final DeferredItem<Item> ENHANCEMENT_ORE = REGISTRY.registerSimpleItem("enhancement_ore");
 	public static final DeferredItem<Item> EMPTY_FORTUNA = REGISTRY.register("empty_fortuna", EmptyFortuna::new);
 	public static final DeferredItem<Item> MEMORY_OF_ROVING_GALES = REGISTRY.register("memory_of_roving_gales", MemoryOfRovingGalesItem::new);
-	public static final DeferredItem<Item> DAMAGED_MASK = REGISTRY.register("damaged_mask", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> STAINED_MASK = REGISTRY.register("stained_mask", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> OMINOUS_MASK = REGISTRY.register("ominous_mask", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> MIST_GRASS_POLLEN = REGISTRY.register("mist_grass_pollen", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> MIST_GRASS = REGISTRY.register("mist_grass", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> MIST_GRASS_WICK = REGISTRY.register("mist_grass_wick", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> DAMAGED_MASK = REGISTRY.registerSimpleItem("damaged_mask");
+	public static final DeferredItem<Item> STAINED_MASK = REGISTRY.registerSimpleItem("stained_mask");
+	public static final DeferredItem<Item> OMINOUS_MASK = REGISTRY.registerSimpleItem("ominous_mask");
+	public static final DeferredItem<Item> MIST_GRASS_POLLEN = REGISTRY.registerSimpleItem("mist_grass_pollen");
+	public static final DeferredItem<Item> MIST_GRASS = REGISTRY.registerSimpleItem("mist_grass");
+	public static final DeferredItem<Item> MIST_GRASS_WICK = REGISTRY.registerSimpleItem("mist_grass_wick");
 	public static final DeferredItem<Item> RAIN_PRAYER = REGISTRY.register("rain_prayer", (RainPrayer::new));
-	public static final DeferredItem<Item> DIVING_SCROLL = REGISTRY.register("divining_scroll", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> SEALED_SCROLL = REGISTRY.register("sealed_scroll", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> FORBIDDEN_CURSE_SCROLL = REGISTRY.register("forbidden_curse_scroll", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> DIVING_SCROLL = REGISTRY.registerSimpleItem("divining_scroll");
+	public static final DeferredItem<Item> SEALED_SCROLL = REGISTRY.registerSimpleItem("sealed_scroll");
+	public static final DeferredItem<Item> FORBIDDEN_CURSE_SCROLL = REGISTRY.registerSimpleItem("forbidden_curse_scroll");
 	public static final DeferredItem<Item> HYDRO_SAMACHURL_SPAWN_EGG = REGISTRY.register("hydro_samachurl_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.HYDRO_SAMACHURL, 0xffffff, 0xffffff, new Item.Properties()));
 	public static final DeferredItem<Item> TREASURE_HOARDERS_SPAWN_SPAWN_EGG = REGISTRY.register("treasure_hoarders_scout_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.TREASURE_HOARDERS_SCOUT, 0xffffff, 0xffffff, new Item.Properties()));
 	public static final DeferredItem<Item> BLAZING_AXE_MITACHURL_SPAWN_EGG = REGISTRY.register("blazing_axe_mitachurl_spawn_egg", () -> new DeferredSpawnEggItem(ErModEntities.BLAZING_AXE_MITACHURL, 0xffffff, 0xffffff, new Item.Properties()));
-	public static final DeferredItem<Item> HEAVY_HORN = REGISTRY.register("heavy_horn", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> BLACK_BRONZE_HORN = REGISTRY.register("black_bronze_horn", ErModItems::SimpeItem);
-	public static final DeferredItem<Item> BLACK_CRYSTAL_HORN = REGISTRY.register("black_crystal_horn", ErModItems::SimpeItem);
+	public static final DeferredItem<Item> HEAVY_HORN = REGISTRY.registerSimpleItem("heavy_horn");
+	public static final DeferredItem<Item> BLACK_BRONZE_HORN = REGISTRY.registerSimpleItem("black_bronze_horn");
+	public static final DeferredItem<Item> BLACK_CRYSTAL_HORN = REGISTRY.registerSimpleItem("black_crystal_horn");
+	public static final DeferredItem<Item> NORTHLANDER_SWORD_BILLET = REGISTRY.registerSimpleItem("northlander_sword_billet");
 
 	@EventBusSubscriber(value = Dist.CLIENT)
 	public static class BowItemsClientSideHandler {

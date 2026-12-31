@@ -52,6 +52,8 @@ public class ModifyTooltip {
         if(data != null){
             data.addTooltip(list);
         }
+
+        item.addToTooltip(DataComponentsRegister.FORGE_BLUEPRINT, event.getContext(), list::add, event.getFlags());
     }
 
     private static void addArtifactEffectId(List<Component> list, ArtifactEffect effect){
