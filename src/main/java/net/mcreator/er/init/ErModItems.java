@@ -3,6 +3,7 @@
 */
 package net.mcreator.er.init;
 
+import net.wither.er.item.data.weapon.ForgeBlueprintData;
 import net.wither.er.shield.ShieldRegistry;
 import net.wither.er.item.weapons.ErTiers;
 import net.wither.er.item.weapons.ElementalTiers;
@@ -280,6 +281,13 @@ public class ErModItems {
 	public static final RegistryObject<Item> ANEMO_HOE = REGISTRY.register("anemo_hoe", () -> new ElementalHoe(Element.Category.ANEMO));
 	public static final RegistryObject<Item> DENDRO_HOE = REGISTRY.register("dendro_hoe", () -> new ElementalHoe(Element.Category.DENDRO));
 	public static final RegistryObject<Item> HYDRO_HOE = REGISTRY.register("hydro_hoe", () -> new ElementalHoe(Element.Category.HYDRO));
+	//blueprints
+    public static final RegistryObject<Item> IRON_STING_BLUEPRINT = REGISTRY.register("iron_sting_blueprint",
+			() -> new ForgeBlueprintItem(new ForgeBlueprintData(ErModItems.NORTHLANDER_SWORD_BILLET, ErModItems.CRYSTAL_CHUNK, ErModItems.WHITE_IRON_CHUNK, ErModItems.IRON_STING)));
+	public static final RegistryObject<Item> PROTOTYPE_RANCOUR_BLUEPRINT = REGISTRY.register("prototype_rancour_blueprint",
+			() -> new ForgeBlueprintItem(new ForgeBlueprintData(ErModItems.NORTHLANDER_SWORD_BILLET, ErModItems.CRYSTAL_CHUNK, ErModItems.WHITE_IRON_CHUNK, ErModItems.PROTOTYPE_RANCOUR)));
+
+
 	public static final RegistryObject<Item> FIRM_ARROWHEAD = REGISTRY.register("firm_arrowhead", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> SHARP_ARROWHEAD = REGISTRY.register("sharp_arrowhead", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> WEATHERED_ARROWHEAD = REGISTRY.register("weathered_arrowhead", () -> new Item(new Item.Properties()));
@@ -371,6 +379,7 @@ public class ErModItems {
 	public static final RegistryObject<Item> HEAVY_HORN = REGISTRY.register("heavy_horn", ErModItems::SimpeItem);
 	public static final RegistryObject<Item> BLACK_BRONZE_HORN = REGISTRY.register("black_bronze_horn", ErModItems::SimpeItem);
 	public static final RegistryObject<Item> BLACK_CRYSTAL_HORN = REGISTRY.register("black_crystal_horn", ErModItems::SimpeItem);
+	public static final RegistryObject<Item> NORTHLANDER_SWORD_BILLET = REGISTRY.register("northlander_sword_billet", ErModItems::SimpeItem);
 
 	@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 	public static class BowItemsClientSideHandler {

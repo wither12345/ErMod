@@ -11,7 +11,7 @@ import net.wither.er.world.inventory.ErEquipmentGUIMenu;
 
 public class ErMenus {
     public static final DeferredRegister<MenuType<?>> REGISTRY = DeferredRegister.create(Registries.MENU, ErMod.MODID);
-    public static final RegistryObject<MenuType<WeaponEnhanceGuiMenu>> WEAPON_ENHANCE_GUI = REGISTRY.register("weapon_enhance_gui", () -> IForgeMenuType.create(WeaponEnhanceGuiMenu::new));
+    public static final RegistryObject<MenuType<WeaponEnhanceGuiMenu>> WEAPON_ENHANCE_GUI = REGISTRY.register("weapon_enhance_gui", () -> IForgeMenuType.create((id, inv, extraData) -> new WeaponEnhanceGuiMenu(id, inv)));
     public static final RegistryObject<MenuType<ArtifactTransmuterGuiMenu>> ARTIFACT_TRANSMUTER_GUI = REGISTRY.register("artifact_transmuter_gui", () -> IForgeMenuType.create(ArtifactTransmuterGuiMenu::new));
     public static final RegistryObject<MenuType<AlchemyGuiMenu>> ALCHEMY_GUI = REGISTRY.register("alchemy", () -> IForgeMenuType.create(AlchemyGuiMenu::new));
     public static final RegistryObject<MenuType<LeyLineMapGuiMenu>> LEY_LINE_MAP = REGISTRY.register("ley_line_map", () -> IForgeMenuType.create(LeyLineMapGuiMenu::new));

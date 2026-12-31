@@ -1,22 +1,17 @@
-/*
- *    MCreator note: This file will be REGENERATED on each build.
- */
 package net.mcreator.er.init;
 
-import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.network.chat.Component;
-import net.minecraft.core.registries.Registries;
-
 import net.mcreator.er.ErMod;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ErModTabs {
@@ -34,6 +29,10 @@ public class ErModTabs {
 				tabData.accept(ErModItems.IRON_CHUNK.get());
 				tabData.accept(ErModItems.WHITE_IRON_CHUNK.get());
 				tabData.accept(ErModItems.CRYSTAL_CHUNK.get());
+				tabData.accept(ErModItems.NORTHLANDER_SWORD_BILLET.get());
+				tabData.accept(ErModItems.IRON_STING_BLUEPRINT.get());
+				tabData.accept(ErModItems.PROTOTYPE_RANCOUR_BLUEPRINT.get());
+
 				tabData.accept(ErModItems.SUNSETTIA.get());
 				tabData.accept(ErModBlocks.CRAFTING_BENCH.get().asItem());
 				tabData.accept(ErModItems.EMPTY_LEY_LINE_MAP.get());
